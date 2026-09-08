@@ -80,7 +80,7 @@ export function Footer({ brand, contact, rera }: { brand: string; contact: SiteC
         </div>
 
         {/* SEO Directory & Programmatic Internal Link Mesh */}
-        <div className="mt-12 pt-8 border-t border-border/40 grid grid-cols-2 md:grid-cols-4 gap-6 text-[12px]">
+        <div className="mt-12 pt-8 border-t border-border/40 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 text-[12px]">
           <div>
             <p className="font-semibold text-ivory/90 mb-2.5 text-[11px] uppercase tracking-wider text-gold/90">Residences</p>
             <ul className="space-y-1.5 text-muted-foreground">
