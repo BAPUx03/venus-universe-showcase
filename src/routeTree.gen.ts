@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VenusUniverseNehrunagarRouteImport } from './routes/venus-universe-nehrunagar'
 import { Route as VenusUniverseAhmedabadRouteImport } from './routes/venus-universe-ahmedabad'
+import { Route as VenusProjectsAhmedabadRouteImport } from './routes/venus-projects-ahmedabad'
 import { Route as UnderConstructionProjectsAhmedabadRouteImport } from './routes/under-construction-projects-ahmedabad'
 import { Route as UltraLuxuryApartmentsAhmedabadRouteImport } from './routes/ultra-luxury-apartments-ahmedabad'
 import { Route as StudioRouteImport } from './routes/studio'
@@ -67,6 +68,11 @@ const VenusUniverseNehrunagarRoute = VenusUniverseNehrunagarRouteImport.update({
 const VenusUniverseAhmedabadRoute = VenusUniverseAhmedabadRouteImport.update({
   id: '/venus-universe-ahmedabad',
   path: '/venus-universe-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VenusProjectsAhmedabadRoute = VenusProjectsAhmedabadRouteImport.update({
+  id: '/venus-projects-ahmedabad',
+  path: '/venus-projects-ahmedabad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UnderConstructionProjectsAhmedabadRoute =
@@ -370,6 +376,7 @@ export interface FileRoutesByFullPath {
   '/studio': typeof StudioRoute
   '/ultra-luxury-apartments-ahmedabad': typeof UltraLuxuryApartmentsAhmedabadRoute
   '/under-construction-projects-ahmedabad': typeof UnderConstructionProjectsAhmedabadRoute
+  '/venus-projects-ahmedabad': typeof VenusProjectsAhmedabadRoute
   '/venus-universe-ahmedabad': typeof VenusUniverseAhmedabadRoute
   '/venus-universe-nehrunagar': typeof VenusUniverseNehrunagarRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -421,6 +428,7 @@ export interface FileRoutesByTo {
   '/studio': typeof StudioRoute
   '/ultra-luxury-apartments-ahmedabad': typeof UltraLuxuryApartmentsAhmedabadRoute
   '/under-construction-projects-ahmedabad': typeof UnderConstructionProjectsAhmedabadRoute
+  '/venus-projects-ahmedabad': typeof VenusProjectsAhmedabadRoute
   '/venus-universe-ahmedabad': typeof VenusUniverseAhmedabadRoute
   '/venus-universe-nehrunagar': typeof VenusUniverseNehrunagarRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -473,6 +481,7 @@ export interface FileRoutesById {
   '/studio': typeof StudioRoute
   '/ultra-luxury-apartments-ahmedabad': typeof UltraLuxuryApartmentsAhmedabadRoute
   '/under-construction-projects-ahmedabad': typeof UnderConstructionProjectsAhmedabadRoute
+  '/venus-projects-ahmedabad': typeof VenusProjectsAhmedabadRoute
   '/venus-universe-ahmedabad': typeof VenusUniverseAhmedabadRoute
   '/venus-universe-nehrunagar': typeof VenusUniverseNehrunagarRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -526,6 +535,7 @@ export interface FileRouteTypes {
     | '/studio'
     | '/ultra-luxury-apartments-ahmedabad'
     | '/under-construction-projects-ahmedabad'
+    | '/venus-projects-ahmedabad'
     | '/venus-universe-ahmedabad'
     | '/venus-universe-nehrunagar'
     | '/.mcp/list-tools'
@@ -577,6 +587,7 @@ export interface FileRouteTypes {
     | '/studio'
     | '/ultra-luxury-apartments-ahmedabad'
     | '/under-construction-projects-ahmedabad'
+    | '/venus-projects-ahmedabad'
     | '/venus-universe-ahmedabad'
     | '/venus-universe-nehrunagar'
     | '/.mcp/list-tools'
@@ -628,6 +639,7 @@ export interface FileRouteTypes {
     | '/studio'
     | '/ultra-luxury-apartments-ahmedabad'
     | '/under-construction-projects-ahmedabad'
+    | '/venus-projects-ahmedabad'
     | '/venus-universe-ahmedabad'
     | '/venus-universe-nehrunagar'
     | '/.mcp/list-tools'
@@ -680,6 +692,7 @@ export interface RootRouteChildren {
   StudioRoute: typeof StudioRoute
   UltraLuxuryApartmentsAhmedabadRoute: typeof UltraLuxuryApartmentsAhmedabadRoute
   UnderConstructionProjectsAhmedabadRoute: typeof UnderConstructionProjectsAhmedabadRoute
+  VenusProjectsAhmedabadRoute: typeof VenusProjectsAhmedabadRoute
   VenusUniverseAhmedabadRoute: typeof VenusUniverseAhmedabadRoute
   VenusUniverseNehrunagarRoute: typeof VenusUniverseNehrunagarRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -706,6 +719,13 @@ declare module '@tanstack/react-router' {
       path: '/venus-universe-ahmedabad'
       fullPath: '/venus-universe-ahmedabad'
       preLoaderRoute: typeof VenusUniverseAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/venus-projects-ahmedabad': {
+      id: '/venus-projects-ahmedabad'
+      path: '/venus-projects-ahmedabad'
+      fullPath: '/venus-projects-ahmedabad'
+      preLoaderRoute: typeof VenusProjectsAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/under-construction-projects-ahmedabad': {
@@ -1083,6 +1103,7 @@ const rootRouteChildren: RootRouteChildren = {
   UltraLuxuryApartmentsAhmedabadRoute: UltraLuxuryApartmentsAhmedabadRoute,
   UnderConstructionProjectsAhmedabadRoute:
     UnderConstructionProjectsAhmedabadRoute,
+  VenusProjectsAhmedabadRoute: VenusProjectsAhmedabadRoute,
   VenusUniverseAhmedabadRoute: VenusUniverseAhmedabadRoute,
   VenusUniverseNehrunagarRoute: VenusUniverseNehrunagarRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
