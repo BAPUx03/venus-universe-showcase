@@ -94,6 +94,53 @@ export function LandingPage({ config }: { config: LandingConfig }) {
         />
         <Contact contact={content.contact} />
 
+        {/* Page-end content section: portfolio context + diligence copy */}
+        <section className="py-14 bg-background border-t border-white/5">
+          <div className="container-luxe grid gap-8 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <h2 className="font-display text-2xl md:text-3xl text-ivory leading-tight">
+                About {config.breadcrumbLabel} and the wider Venus portfolio
+              </h2>
+              <div className="gold-divider my-5" />
+              <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed">
+                The Universe by Venus in Nehru Nagar is the group's flagship launch — ultra-luxury 4 BHK
+                residences with grade-level high-street retail, brochure-backed RERA carpet areas and a
+                global design team led by Hafeez Contractor. If your requirement is different, the wider
+                Venus portfolio covers other budgets, locations and possession timelines across Ahmedabad.
+              </p>
+              <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed">
+                Venus Pashmina in Bodakdev is ready to move with 4 and 5 BHK homes. The Planet by Venus
+                on Club O7 Road, Shela and Venus Deshna in Naranpura are planned as 3 BHK residences, and
+                Stratum @ Venus Grounds in Nehru Nagar offers ready commercial offices and retail.
+              </p>
+              <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed">
+                Whichever project you shortlist, compare RERA carpet area rather than saleable area, ask
+                for the approved plan and price sheet for the exact unit offered, and confirm the payment
+                schedule, possession timeline and statutory charges in writing before booking.
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow">Venus Projects</p>
+              <ul className="mt-5 space-y-2.5 text-[14px]">
+                {[
+                  { to: "/projects/the-universe-by-venus-nehrunagar", label: "The Universe by Venus, Nehru Nagar" },
+                  { to: "/projects/venus-pashmina-bodakdev", label: "Venus Pashmina, Bodakdev" },
+                  { to: "/projects/the-planet-by-venus-shela", label: "The Planet by Venus, Shela" },
+                  { to: "/projects/venus-deshna-naranpura", label: "Venus Deshna, Naranpura" },
+                  { to: "/projects/stratum-venus-grounds-nehrunagar", label: "Stratum @ Venus Grounds" },
+                  { to: "/venus-projects-ahmedabad", label: "All Venus projects in Ahmedabad" },
+                ].map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to as never} className="text-muted-foreground hover:text-gold transition">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* Internal linking hub for sibling programmatic pages */}
         <section className="py-12 bg-charcoal border-t border-white/5">
           <div className="container-luxe">

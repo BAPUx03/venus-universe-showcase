@@ -4,6 +4,7 @@ import { defaultContent } from "@/content/defaultContent";
 import { LANDING_SLUGS } from "@/lib/seo/landingPages";
 import { INSIGHT_SLUGS } from "@/content/insights";
 import { INSIGHTS } from "@/content/insights";
+import { PROJECT_SLUGS, PROJECT_HUB_SLUG } from "@/lib/seo/venusProjects";
 
 // Update this only after a meaningful change to the homepage or landing-page
 // content. Sitemap lastmod must describe the content, not the request date.
@@ -22,6 +23,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = [
           { loc: `${base}/`, lastmod: SITE_CONTENT_LAST_MODIFIED },
           ...LANDING_SLUGS.map((s) => ({ loc: `${base}/${s}`, lastmod: SITE_CONTENT_LAST_MODIFIED })),
+          { loc: `${base}/${PROJECT_HUB_SLUG}`, lastmod: "2026-09-08" },
+          ...PROJECT_SLUGS.map((s) => ({ loc: `${base}/projects/${s}`, lastmod: "2026-09-08" })),
           {
             loc: `${base}/insights`,
             lastmod: INSIGHT_SLUGS.reduce((latest, slug) => {

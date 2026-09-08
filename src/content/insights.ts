@@ -237,6 +237,43 @@ export const INSIGHTS: Record<string, InsightPost> = {
       { q: "Can two apartments be merged after possession?", a: "Merging should be planned at design stage where officially permitted, so that the approved plan, structural clearance and agreement all reflect the combined unit before booking." },
     ],
   },
+  "venus-projects-ahmedabad-comparison": {
+    slug: "venus-projects-ahmedabad-comparison",
+    title: "Venus Projects in Ahmedabad: Which One Fits You?",
+    h1: "Venus Projects in Ahmedabad — A Practical Comparison for Buyers",
+    description:
+      "Compare currently marketed Venus projects in Ahmedabad — The Universe, The Planet, Venus Deshna, Venus Pashmina and Stratum @ Venus Grounds.",
+    keywords:
+      "Venus projects Ahmedabad, Venus Group Ahmedabad, The Planet by Venus, Venus Deshna, Venus Pashmina, Stratum Venus Grounds, Venus new launch Ahmedabad",
+    category: "Buyer Guide",
+    date: "2026-09-08",
+    readMins: 7,
+    excerpt:
+      "Five Venus addresses, five very different buyers. Here is how location, configuration, possession timeline and budget separate them.",
+    body: [
+      { type: "p", text: "Venus markets several projects across Ahmedabad at any given time, and buyers often shortlist two or three before realising they serve completely different needs. The differences that actually matter are location, configuration, possession timeline and whether the asset is residential or commercial." },
+      { type: "h2", text: "The Universe by Venus, Nehru Nagar" },
+      { type: "p", text: "The flagship: a newly launched ten-block ultra-luxury residential community with grade-level high-street retail in central Nehru Nagar. Brochure-documented 4 BHK RERA carpet areas run from approximately 1,546 to 2,459 sq ft, with architecture by Hafeez Contractor, landscape by SWA Group and interiors by Hirsch Bedner Associates. It suits buyers who want a central address, pre-launch pricing and the largest amenity programme in the portfolio." },
+      { type: "h2", text: "The Planet by Venus, Shela" },
+      { type: "p", text: "A newly launched 3 BHK development with shops on Club O7 Road in Shela. South-west Ahmedabad has grown quickly on the back of SP Ring Road access, schools and retail, and pricing here is more accessible than the centre. This is the natural option if a well-planned 3 BHK matches your budget and family size better than a 4 BHK." },
+      { type: "h2", text: "Venus Deshna, Naranpura" },
+      { type: "p", text: "3 BHK premium residences under construction in Naranpura — a mature, end-user driven west Ahmedabad neighbourhood with metro access, established schools and everyday retail. Demand here comes largely from families who already live in the area and want a new building without leaving it." },
+      { type: "h2", text: "Venus Pashmina, Bodakdev" },
+      { type: "p", text: "Ready-to-move ultra-luxury 4 and 5 BHK residences behind Rajpath Club in Bodakdev. Ready inventory removes construction risk and lets you inspect the actual home, but completed stock is usually priced at market rather than at launch levels. Choose this if possession timing matters more than pre-launch pricing." },
+      { type: "h2", text: "Stratum @ Venus Grounds, Nehru Nagar" },
+      { type: "p", text: "Ready commercial offices and retail in Nehru Nagar. It is the portfolio's answer for professional firms, clinics, studios and brand retail that need a central Ahmedabad catchment, and for investors seeking a rent-yielding asset alongside a residence." },
+      { type: "h2", text: "How to decide" },
+      { type: "ul", items: ["Want central and ultra-luxury with pre-launch pricing: The Universe by Venus, Nehru Nagar", "Need possession now in prime west Ahmedabad: Venus Pashmina, Bodakdev", "Shortlisting a 3 BHK in a growing corridor: The Planet by Venus, Shela", "Want a new building inside a mature family locality: Venus Deshna, Naranpura", "Buying commercial or retail space: Stratum @ Venus Grounds, Nehru Nagar"] },
+      { type: "h2", text: "Diligence that applies to all of them" },
+      { type: "p", text: "Compare RERA carpet area rather than saleable area, ask for the approved plan and price sheet for the exact unit offered, and confirm the payment schedule, possession timeline and all statutory charges in writing. For commercial space, also verify carpet-to-chargeable ratio, power load, parking and permitted usage." },
+    ],
+    faq: [
+      { q: "Which Venus project in Ahmedabad is ready to move?", a: "Venus Pashmina in Bodakdev offers ready-to-move ultra-luxury 4 and 5 BHK residences, and Stratum @ Venus Grounds in Nehru Nagar is ready commercial space." },
+      { q: "Which Venus project is newly launched?", a: "The Universe by Venus in Nehru Nagar and The Planet by Venus in Shela are the newly launched projects." },
+      { q: "Does Venus have a commercial project in Ahmedabad?", a: "Yes. Stratum @ Venus Grounds in Nehru Nagar offers commercial offices and retail units, ready to move." },
+      { q: "Which Venus project offers 3 BHK homes?", a: "The Planet by Venus in Shela and Venus Deshna in Naranpura are planned as 3 BHK premium residences." },
+    ],
+  },
 };
 
 export const INSIGHT_SLUGS = Object.keys(INSIGHTS);
