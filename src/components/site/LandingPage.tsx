@@ -169,7 +169,7 @@ export function LandingPage({ config }: { config: LandingConfig }) {
       </main>
       <Footer brand={content.brand.name} contact={content.contact} rera={content.brand.rera} />
       <WhatsAppButton phone={content.contact.whatsapp} />
-      <LeadGate />
+      <LeadGate source={`lead_gate:${config.slug}`} />
     </div>
   );
 }
