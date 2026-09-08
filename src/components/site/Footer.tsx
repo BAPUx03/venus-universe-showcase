@@ -127,6 +127,17 @@ export function Footer({ brand, contact, rera }: { brand: string; contact: SiteC
               <li><Link to="/insights/$slug" params={{ slug: "stamp-duty-tds-nri-tax-guide-ahmedabad-property" }} className="hover:text-gold transition">Stamp Duty & TDS Guide</Link></li>
             </ul>
           </div>
+          <div>
+            <p className="font-semibold text-ivory/90 mb-2.5 text-[11px] uppercase tracking-wider text-gold/90">Venus Projects</p>
+            <ul className="space-y-1.5 text-muted-foreground">
+              <li><Link to="/venus-projects-ahmedabad" className="hover:text-gold transition">All Venus Projects</Link></li>
+              <li><Link to="/projects/the-universe-by-venus-nehrunagar" className="hover:text-gold transition">The Universe by Venus</Link></li>
+              <li><Link to="/projects/the-planet-by-venus-shela" className="hover:text-gold transition">The Planet by Venus, Shela</Link></li>
+              <li><Link to="/projects/venus-deshna-naranpura" className="hover:text-gold transition">Venus Deshna, Naranpura</Link></li>
+              <li><Link to="/projects/venus-pashmina-bodakdev" className="hover:text-gold transition">Venus Pashmina, Bodakdev</Link></li>
+              <li><Link to="/projects/stratum-venus-grounds-nehrunagar" className="hover:text-gold transition">Stratum @ Venus Grounds</Link></li>
+            </ul>
+          </div>
         </div>
 
         <div className="gold-divider my-10" />
