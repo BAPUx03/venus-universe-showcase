@@ -33,9 +33,9 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
   "the-universe-by-venus-nehrunagar": {
     slug: "the-universe-by-venus-nehrunagar",
     name: "The Universe by Venus",
-    title: "The Universe by Venus, Nehrunagar | Venus Projects",
+    title: "Luxury Flats in Ahmedabad — The Universe by Venus, Nehrunagar",
     description:
-      "The Universe by Venus, Nehrunagar — ultra-luxury 4 BHK residences with high-street retail, newly launched. RERA carpet areas, design team and pre-booking details.",
+      "Ultra-luxury 4 BHK flats in Ahmedabad at The Universe by Venus, Nehru Nagar — a newly launched under-construction project with RERA carpet areas from 1,546 sq ft and high-street retail.",
     h1: "The Universe by Venus, Nehru Nagar — Ultra-Luxury Residences & High-Street Retail",
     eyebrow: "Newly Launched · Nehru Nagar",
     location: "Nehru Nagar, Ahmedabad",
@@ -79,9 +79,9 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
   "the-planet-by-venus-shela": {
     slug: "the-planet-by-venus-shela",
     name: "The Planet by Venus",
-    title: "The Planet by Venus, Shela | 3 BHK Homes + Shops",
+    title: "Under Construction Projects in Ahmedabad — The Planet by Venus, Shela",
     description:
-      "The Planet by Venus on Club O7 Road, Shela — newly launched 3 BHK premium homes with retail shops. Location, configuration and enquiry details.",
+      "The Planet by Venus on Club O7 Road, Shela — a newly launched under-construction project in Ahmedabad with 3 BHK premium flats and high-street shops. Location, configuration and prices on request.",
     h1: "The Planet by Venus, Shela — 3 BHK Premium Homes with High-Street Shops",
     eyebrow: "Newly Launched · Shela / Club O7 Road",
     location: "Shela, Club O7 Road, Ahmedabad",
@@ -123,9 +123,9 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
   "venus-deshna-naranpura": {
     slug: "venus-deshna-naranpura",
     name: "Venus Deshna",
-    title: "Venus Deshna, Naranpura | 3 BHK Premium Residences",
+    title: "Venus Deshna, Naranpura — Under Construction 3 BHK Flats in Ahmedabad",
     description:
-      "Venus Deshna in Naranpura — 3 BHK premium residences under construction in one of west Ahmedabad's most established family neighbourhoods.",
+      "Venus Deshna is an under-construction project in Naranpura, west Ahmedabad, with 3 BHK premium flats near schools, clubs and metro access. Plans, carpet areas and prices on request.",
     h1: "Venus Deshna, Naranpura — 3 BHK Premium Residences Under Construction",
     eyebrow: "Under Construction · Naranpura",
     location: "Naranpura, Ahmedabad",
@@ -167,9 +167,9 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
   "venus-pashmina-bodakdev": {
     slug: "venus-pashmina-bodakdev",
     name: "Venus Pashmina",
-    title: "Venus Pashmina, Bodakdev | Ready 4 & 5 BHK Homes",
+    title: "Venus Pashmina, Bodakdev — Ready Luxury 4 & 5 BHK Flats in Ahmedabad",
     description:
-      "Venus Pashmina behind Rajpath Club, Bodakdev — ultra-luxury 4 and 5 BHK residences, ready to move. Location, configuration and enquiry details.",
+      "Ready-to-move luxury flats in Ahmedabad: Venus Pashmina behind Rajpath Club, Bodakdev offers ultra-luxury 4 and 5 BHK residences with immediate possession. Site visits on request.",
     h1: "Venus Pashmina, Bodakdev — Ready-to-Move Ultra-Luxury 4 & 5 BHK Residences",
     eyebrow: "Ready to Move · Bodakdev",
     location: "Bodakdev, behind Rajpath Club, Ahmedabad",
@@ -211,9 +211,9 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
   "stratum-venus-grounds-nehrunagar": {
     slug: "stratum-venus-grounds-nehrunagar",
     name: "Stratum @ Venus Grounds",
-    title: "Stratum @ Venus Grounds | Nehru Nagar Offices & Retail",
+    title: "Stratum @ Venus Grounds — Ready Office & Retail Space in Ahmedabad",
     description:
-      "Stratum @ Venus Grounds, Nehru Nagar — ready-to-move commercial offices and retail in central Ahmedabad. Location, use cases and enquiry details.",
+      "Stratum @ Venus Grounds, Nehru Nagar — ready-to-move office floors and retail units in central Ahmedabad, part of the Venus projects portfolio. Sizes and pricing on request.",
     h1: "Stratum @ Venus Grounds, Nehru Nagar — Ready Commercial Offices & Retail",
     eyebrow: "Ready to Move · Nehru Nagar",
     location: "Nehru Nagar, Ahmedabad",
@@ -343,9 +343,9 @@ export function buildProjectHead(slug: string) {
 
 export function buildProjectHubHead() {
   const url = projectHubUrl();
-  const title = "Venus Projects in Ahmedabad | Current & Recent Launches";
+  const title = "Luxury Flats & Under Construction Projects in Ahmedabad | Venus";
   const description =
-    "All currently marketed and recent Venus projects in Ahmedabad — The Universe, The Planet, Venus Deshna, Venus Pashmina and Stratum @ Venus Grounds.";
+    "Venus projects in Ahmedabad: luxury flats and under-construction launches across Nehru Nagar, Shela, Naranpura and Bodakdev — The Universe, The Planet, Deshna, Pashmina and Stratum.";
   const keywords =
     "Venus projects Ahmedabad, Venus Group projects, Venus infra Ahmedabad, new Venus launches Ahmedabad, Venus real estate Ahmedabad";
 
