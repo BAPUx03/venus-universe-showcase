@@ -35,6 +35,10 @@ function sourceLabel(s: string) {
     contact_form: "Contact Form",
     lead_gate: "Brochure / Lead Gate",
   };
+  if (s.startsWith("lead_gate:")) {
+    const page = s.slice("lead_gate:".length);
+    return `Lead Popup — /${page}`;
+  }
   return map[s] ?? s;
 }
 
