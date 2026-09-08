@@ -144,7 +144,7 @@ export function LeadGate({
     const lead: Lead = {
       ...rest,
       phone: `${country_code}${phone}`,
-      source: isComingSoon ? "coming_soon" : "lead_gate",
+      source: source ?? (isComingSoon ? "coming_soon" : "lead_gate"),
     };
     setPendingLead(lead);
     setOtpOpen(true);
