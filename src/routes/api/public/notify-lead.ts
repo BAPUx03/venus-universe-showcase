@@ -98,7 +98,22 @@ async function callBrevo(path: string, payload: Record<string, unknown>) {
   }
 }
 
+function isNriLead(lead: Lead) {
+  const haystack = `${lead.source} ${lead.requirement} ${lead.message}`.toLowerCase();
+  return haystack.includes("nri");
+}
+
+function brevoListIds(lead: Lead) {
+  const ids: number[] = [];
+  const general = Number(process.env.BREVO_LIST_ID);
+  const nri = Number(process.env.BREVO_NRI_LIST_ID);
+  if (Number.isFinite(general) && general > 0) ids.push(general);
+  if (isNriLead(lead) && Number.isFinite(nri) && nri > 0) ids.push(nri);
+  return ids;
+}
+
 async function saveBrevoContact(lead: Lead) {
+  const listIds = brevoListIds(lead);
   return callBrevo("contacts", {
     email: lead.email,
     attributes: {
@@ -106,6 +121,7 @@ async function saveBrevoContact(lead: Lead) {
       LASTNAME: lead.last_name,
       SMS: lead.phone,
     },
+    ...(listIds.length ? { listIds } : {}),
     updateEnabled: true,
   });
 }
