@@ -52,6 +52,11 @@ import { Route as R5bhkNehrunagarAhmedabadRouteImport } from './routes/5bhk-nehr
 import { Route as R4bhkNehrunagarAhmedabadRouteImport } from './routes/4bhk-nehrunagar-ahmedabad'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
+import { Route as ProjectsVenusPashminaBodakdevRouteImport } from './routes/projects/venus-pashmina-bodakdev'
+import { Route as ProjectsVenusDeshnaNaranpuraRouteImport } from './routes/projects/venus-deshna-naranpura'
+import { Route as ProjectsTheUniverseByVenusNehrunagarRouteImport } from './routes/projects/the-universe-by-venus-nehrunagar'
+import { Route as ProjectsThePlanetByVenusShelaRouteImport } from './routes/projects/the-planet-by-venus-shela'
+import { Route as ProjectsStratumVenusGroundsNehrunagarRouteImport } from './routes/projects/stratum-venus-grounds-nehrunagar'
 import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -296,6 +301,36 @@ const InsightsIndexRoute = InsightsIndexRouteImport.update({
   path: '/insights/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsVenusPashminaBodakdevRoute =
+  ProjectsVenusPashminaBodakdevRouteImport.update({
+    id: '/projects/venus-pashmina-bodakdev',
+    path: '/projects/venus-pashmina-bodakdev',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsVenusDeshnaNaranpuraRoute =
+  ProjectsVenusDeshnaNaranpuraRouteImport.update({
+    id: '/projects/venus-deshna-naranpura',
+    path: '/projects/venus-deshna-naranpura',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsTheUniverseByVenusNehrunagarRoute =
+  ProjectsTheUniverseByVenusNehrunagarRouteImport.update({
+    id: '/projects/the-universe-by-venus-nehrunagar',
+    path: '/projects/the-universe-by-venus-nehrunagar',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsThePlanetByVenusShelaRoute =
+  ProjectsThePlanetByVenusShelaRouteImport.update({
+    id: '/projects/the-planet-by-venus-shela',
+    path: '/projects/the-planet-by-venus-shela',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsStratumVenusGroundsNehrunagarRoute =
+  ProjectsStratumVenusGroundsNehrunagarRouteImport.update({
+    id: '/projects/stratum-venus-grounds-nehrunagar',
+    path: '/projects/stratum-venus-grounds-nehrunagar',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const InsightsSlugRoute = InsightsSlugRouteImport.update({
   id: '/insights/$slug',
   path: '/insights/$slug',
@@ -382,6 +417,11 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/projects/stratum-venus-grounds-nehrunagar': typeof ProjectsStratumVenusGroundsNehrunagarRoute
+  '/projects/the-planet-by-venus-shela': typeof ProjectsThePlanetByVenusShelaRoute
+  '/projects/the-universe-by-venus-nehrunagar': typeof ProjectsTheUniverseByVenusNehrunagarRoute
+  '/projects/venus-deshna-naranpura': typeof ProjectsVenusDeshnaNaranpuraRoute
+  '/projects/venus-pashmina-bodakdev': typeof ProjectsVenusPashminaBodakdevRoute
   '/insights/': typeof InsightsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/notify-lead': typeof ApiPublicNotifyLeadRoute
@@ -434,6 +474,11 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/projects/stratum-venus-grounds-nehrunagar': typeof ProjectsStratumVenusGroundsNehrunagarRoute
+  '/projects/the-planet-by-venus-shela': typeof ProjectsThePlanetByVenusShelaRoute
+  '/projects/the-universe-by-venus-nehrunagar': typeof ProjectsTheUniverseByVenusNehrunagarRoute
+  '/projects/venus-deshna-naranpura': typeof ProjectsVenusDeshnaNaranpuraRoute
+  '/projects/venus-pashmina-bodakdev': typeof ProjectsVenusPashminaBodakdevRoute
   '/insights': typeof InsightsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/notify-lead': typeof ApiPublicNotifyLeadRoute
@@ -487,6 +532,11 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/projects/stratum-venus-grounds-nehrunagar': typeof ProjectsStratumVenusGroundsNehrunagarRoute
+  '/projects/the-planet-by-venus-shela': typeof ProjectsThePlanetByVenusShelaRoute
+  '/projects/the-universe-by-venus-nehrunagar': typeof ProjectsTheUniverseByVenusNehrunagarRoute
+  '/projects/venus-deshna-naranpura': typeof ProjectsVenusDeshnaNaranpuraRoute
+  '/projects/venus-pashmina-bodakdev': typeof ProjectsVenusPashminaBodakdevRoute
   '/insights/': typeof InsightsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/notify-lead': typeof ApiPublicNotifyLeadRoute
@@ -541,6 +591,11 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/insights/$slug'
+    | '/projects/stratum-venus-grounds-nehrunagar'
+    | '/projects/the-planet-by-venus-shela'
+    | '/projects/the-universe-by-venus-nehrunagar'
+    | '/projects/venus-deshna-naranpura'
+    | '/projects/venus-pashmina-bodakdev'
     | '/insights/'
     | '/.mcp/invoke-tool/$tool'
     | '/api/public/notify-lead'
@@ -593,6 +648,11 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/insights/$slug'
+    | '/projects/stratum-venus-grounds-nehrunagar'
+    | '/projects/the-planet-by-venus-shela'
+    | '/projects/the-universe-by-venus-nehrunagar'
+    | '/projects/venus-deshna-naranpura'
+    | '/projects/venus-pashmina-bodakdev'
     | '/insights'
     | '/.mcp/invoke-tool/$tool'
     | '/api/public/notify-lead'
@@ -645,6 +705,11 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/insights/$slug'
+    | '/projects/stratum-venus-grounds-nehrunagar'
+    | '/projects/the-planet-by-venus-shela'
+    | '/projects/the-universe-by-venus-nehrunagar'
+    | '/projects/venus-deshna-naranpura'
+    | '/projects/venus-pashmina-bodakdev'
     | '/insights/'
     | '/.mcp/invoke-tool/$tool'
     | '/api/public/notify-lead'
@@ -698,6 +763,11 @@ export interface RootRouteChildren {
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
+  ProjectsStratumVenusGroundsNehrunagarRoute: typeof ProjectsStratumVenusGroundsNehrunagarRoute
+  ProjectsThePlanetByVenusShelaRoute: typeof ProjectsThePlanetByVenusShelaRoute
+  ProjectsTheUniverseByVenusNehrunagarRoute: typeof ProjectsTheUniverseByVenusNehrunagarRoute
+  ProjectsVenusDeshnaNaranpuraRoute: typeof ProjectsVenusDeshnaNaranpuraRoute
+  ProjectsVenusPashminaBodakdevRoute: typeof ProjectsVenusPashminaBodakdevRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiPublicNotifyLeadRoute: typeof ApiPublicNotifyLeadRoute
@@ -1008,6 +1078,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/venus-pashmina-bodakdev': {
+      id: '/projects/venus-pashmina-bodakdev'
+      path: '/projects/venus-pashmina-bodakdev'
+      fullPath: '/projects/venus-pashmina-bodakdev'
+      preLoaderRoute: typeof ProjectsVenusPashminaBodakdevRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/venus-deshna-naranpura': {
+      id: '/projects/venus-deshna-naranpura'
+      path: '/projects/venus-deshna-naranpura'
+      fullPath: '/projects/venus-deshna-naranpura'
+      preLoaderRoute: typeof ProjectsVenusDeshnaNaranpuraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/the-universe-by-venus-nehrunagar': {
+      id: '/projects/the-universe-by-venus-nehrunagar'
+      path: '/projects/the-universe-by-venus-nehrunagar'
+      fullPath: '/projects/the-universe-by-venus-nehrunagar'
+      preLoaderRoute: typeof ProjectsTheUniverseByVenusNehrunagarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/the-planet-by-venus-shela': {
+      id: '/projects/the-planet-by-venus-shela'
+      path: '/projects/the-planet-by-venus-shela'
+      fullPath: '/projects/the-planet-by-venus-shela'
+      preLoaderRoute: typeof ProjectsThePlanetByVenusShelaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/stratum-venus-grounds-nehrunagar': {
+      id: '/projects/stratum-venus-grounds-nehrunagar'
+      path: '/projects/stratum-venus-grounds-nehrunagar'
+      fullPath: '/projects/stratum-venus-grounds-nehrunagar'
+      preLoaderRoute: typeof ProjectsStratumVenusGroundsNehrunagarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights/$slug': {
       id: '/insights/$slug'
       path: '/insights/$slug'
@@ -1110,6 +1215,13 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   InsightsSlugRoute: InsightsSlugRoute,
+  ProjectsStratumVenusGroundsNehrunagarRoute:
+    ProjectsStratumVenusGroundsNehrunagarRoute,
+  ProjectsThePlanetByVenusShelaRoute: ProjectsThePlanetByVenusShelaRoute,
+  ProjectsTheUniverseByVenusNehrunagarRoute:
+    ProjectsTheUniverseByVenusNehrunagarRoute,
+  ProjectsVenusDeshnaNaranpuraRoute: ProjectsVenusDeshnaNaranpuraRoute,
+  ProjectsVenusPashminaBodakdevRoute: ProjectsVenusPashminaBodakdevRoute,
   InsightsIndexRoute: InsightsIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiPublicNotifyLeadRoute: ApiPublicNotifyLeadRoute,
