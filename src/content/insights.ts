@@ -239,12 +239,12 @@ export const INSIGHTS: Record<string, InsightPost> = {
   },
   "venus-projects-ahmedabad-comparison": {
     slug: "venus-projects-ahmedabad-comparison",
-    title: "Venus Projects in Ahmedabad: Which One Fits You?",
-    h1: "Venus Projects in Ahmedabad — A Practical Comparison for Buyers",
+    title: "Luxury Flats in Ahmedabad: Compare 5 Venus Projects (2026 Guide)",
+    h1: "Luxury Flats & Under Construction Projects in Ahmedabad — Venus Projects Compared",
     description:
-      "Compare currently marketed Venus projects in Ahmedabad — The Universe, The Planet, Venus Deshna, Venus Pashmina and Stratum @ Venus Grounds.",
+      "Compare luxury flats and under construction projects in Ahmedabad by Venus: The Universe Nehru Nagar, The Planet Shela, Venus Deshna, Venus Pashmina & Stratum. Prices, locations, possession — which fits you?",
     keywords:
-      "Venus projects Ahmedabad, Venus Group Ahmedabad, The Planet by Venus, Venus Deshna, Venus Pashmina, Stratum Venus Grounds, Venus new launch Ahmedabad",
+      "luxury flats in ahmedabad, under construction projects in ahmedabad, Venus projects Ahmedabad, luxury apartments ahmedabad, ready to move flats ahmedabad, The Universe by Venus, Venus Pashmina Bodakdev, Venus Deshna Naranpura, The Planet Venus Shela, Stratum Venus Grounds",
     category: "Buyer Guide",
     date: "2026-09-08",
     readMins: 7,
