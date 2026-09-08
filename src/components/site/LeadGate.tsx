@@ -74,7 +74,14 @@ const schema = z.object({
 
 type FormState = z.infer<typeof schema>;
 
-export function LeadGate({ mode = "site" }: { mode?: "site" | "coming_soon" }) {
+export function LeadGate({
+  mode = "site",
+  source,
+}: {
+  mode?: "site" | "coming_soon";
+  /** Overrides the lead source label so we can tell which page captured the lead. */
+  source?: string;
+}) {
   const isComingSoon = mode === "coming_soon";
   // Open immediately on first render in coming-soon mode so there is no flash.
   const [open, setOpen] = useState(isComingSoon);
@@ -137,7 +144,7 @@ export function LeadGate({ mode = "site" }: { mode?: "site" | "coming_soon" }) {
     const lead: Lead = {
       ...rest,
       phone: `${country_code}${phone}`,
-      source: isComingSoon ? "coming_soon" : "lead_gate",
+      source: source ?? (isComingSoon ? "coming_soon" : "lead_gate"),
     };
     setPendingLead(lead);
     setOtpOpen(true);
