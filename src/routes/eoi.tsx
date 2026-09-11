@@ -76,6 +76,9 @@ function EoiPage() {
         source: "eoi_form",
       };
       await notifyLead(payload);
+      if (typeof window !== "undefined" && (window as { fbq?: (...a: unknown[]) => void }).fbq) {
+        (window as { fbq?: (...a: unknown[]) => void }).fbq!("track", "Lead");
+      }
       setDone(true);
     } catch (e2) {
       setErr((e2 as Error).message);
