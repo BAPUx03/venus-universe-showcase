@@ -156,6 +156,9 @@ export function LeadGate({
     setSubmitting(true);
     try {
       await notifyLead(pendingLead);
+      if (typeof window !== "undefined" && (window as { fbq?: (...a: unknown[]) => void }).fbq) {
+        (window as { fbq?: (...a: unknown[]) => void }).fbq!("track", "Lead");
+      }
       localStorage.setItem(STORAGE_KEY, "1");
       setOpen(false);
       setSubmitted(false);

@@ -54,6 +54,9 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
     setStatus("sending");
     try {
       await notifyLead(pendingLead);
+      if (typeof window !== "undefined" && (window as { fbq?: (...a: unknown[]) => void }).fbq) {
+        (window as { fbq?: (...a: unknown[]) => void }).fbq!("track", "Lead");
+      }
     } catch {
       setStatus("error");
       setErr("Something went wrong. Please call us directly.");
