@@ -110,13 +110,6 @@ export function LeadGate({
       return;
     }
     setOpen(false);
-    let alreadyVerified = false;
-    try {
-      alreadyVerified = window.localStorage.getItem(STORAGE_KEY) === "1";
-    } catch {
-      // Private browsing or blocked storage — fall through and show the gate.
-    }
-    if (alreadyVerified) return;
     const timer = setTimeout(() => setOpen(true), POPUP_DELAY_MS);
     return () => clearTimeout(timer);
   }, [isComingSoon]);
