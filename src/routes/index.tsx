@@ -227,7 +227,7 @@ export const Route = createFileRoute("/")({
   },
   component: Index,
   pendingMs: 0,
-  pendingComponent: () => <div className="fixed inset-0 bg-white" />,
+  pendingComponent: () => <div className="fixed inset-0 bg-background" />,
 });
 
 function Index() {
@@ -263,7 +263,7 @@ function Index() {
   // than to flash the full site.
   if (resolvedMode !== "site") {
     return (
-      <div className="fixed inset-0 overflow-hidden bg-white">
+      <div className="fixed inset-0 overflow-hidden bg-background">
         <LeadGate mode="coming_soon" />
       </div>
     );

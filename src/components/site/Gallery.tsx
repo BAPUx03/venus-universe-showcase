@@ -46,7 +46,7 @@ export function Gallery({ items }: { items: SiteContent["gallery"] }) {
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-deep/80 via-transparent to-transparent opacity-60 group-hover:opacity-90 transition" />
               {isVideo && (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-14 h-14 rounded-full bg-gold/90 text-charcoal-deep flex items-center justify-center shadow-gold group-hover:scale-110 transition">
+                  <span className="w-14 h-14 rounded-full bg-gold/90 text-white flex items-center justify-center shadow-gold group-hover:scale-110 transition">
                     <Play size={22} fill="currentColor" />
                   </span>
                 </div>

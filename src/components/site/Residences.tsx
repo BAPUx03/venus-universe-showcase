@@ -56,7 +56,7 @@ export function Residences({ items }: { items: SiteContent["residences"] }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#contact"
-                className="px-5 py-3 bg-gradient-gold text-charcoal-deep font-semibold uppercase tracking-[0.2em] text-[11.5px] shadow-gold hover:brightness-110 transition"
+                className="px-5 py-3 bg-gradient-gold text-white font-semibold uppercase tracking-[0.2em] text-[11.5px] shadow-gold hover:brightness-110 transition"
               >
                 Request Floor Plan
               </a>

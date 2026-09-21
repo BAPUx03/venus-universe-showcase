@@ -10,7 +10,7 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
     <section
       id="home"
       className="relative min-h-[92svh] flex items-center overflow-hidden"
-      style={{ background: "oklch(0.18 0.02 25)" }}
+      style={{ background: "oklch(0.17 0.025 45)" }}
     >
       {/* Background */}
       <div className="absolute inset-0">
@@ -25,8 +25,8 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
           className="w-full h-full object-cover"
         />
         {/* Gradient overlays — softer for clean editorial look */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.12_0.03_35/0.9)] via-[oklch(0.16_0.035_35/0.45)] to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.05_25/0.72)] via-transparent to-transparent" />
       </div>
 
       {/* Content */}
@@ -44,7 +44,7 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
             </span>
           </div>
           <Heading className="font-display font-bold text-[clamp(1.75rem,4vw,3.5rem)] leading-[1.1] text-white tracking-tight">
-            Premium <span style={{ color: "oklch(0.78 0.18 25)" }}>4 BHK Residences</span> in Nehrunagar, Ahmedabad
+            Premium <span style={{ color: "#f3f1ea" }}>4 BHK Residences</span> in Nehrunagar, Ahmedabad
           </Heading>
           <p className="mt-5 text-[11px] font-semibold tracking-[0.22em] uppercase text-white/75">
             The Universe by Venus · Nehrunagar, Ahmedabad · Pre-Booking Open

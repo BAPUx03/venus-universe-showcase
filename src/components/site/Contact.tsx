@@ -119,7 +119,7 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="sm:col-span-2 mt-1 inline-flex items-center justify-center gap-2 py-3.5 bg-gradient-gold text-charcoal-deep font-semibold uppercase tracking-[0.22em] text-[12px] shadow-gold hover:brightness-110 disabled:opacity-60 transition"
+              className="sm:col-span-2 mt-1 inline-flex items-center justify-center gap-2 py-3.5 bg-gradient-gold text-white font-semibold uppercase tracking-[0.22em] text-[12px] shadow-gold hover:brightness-110 disabled:opacity-60 transition"
             >
               <Send size={14} /> {status === "sending" ? "Sending…" : "Send Enquiry"}
             </button>

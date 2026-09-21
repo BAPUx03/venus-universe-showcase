@@ -30,8 +30,8 @@ export function Header({ brand }: { brand: string }) {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "bg-white border-b border-border shadow-sm py-2"
-          : "bg-white py-3"
+          ? "bg-[oklch(0.985_0.012_84/0.94)] backdrop-blur-xl border-b border-border shadow-sm py-2"
+          : "bg-[oklch(0.985_0.012_84/0.9)] backdrop-blur-md py-3"
       }`}
     >
       <div className="container-luxe flex items-center justify-between gap-4">
@@ -85,7 +85,7 @@ export function Header({ brand }: { brand: string }) {
       <div
         className={`xl:hidden overflow-hidden transition-[max-height,opacity] duration-400 ${
           open ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
-        } bg-white border-t border-border`}
+        } bg-[oklch(0.985_0.012_84/0.98)] backdrop-blur-xl border-t border-border`}
       >
         <div className="container-luxe max-h-[calc(100svh-4.5rem)] overflow-y-auto py-3 grid gap-1">
           {NAV.map((n) => (
