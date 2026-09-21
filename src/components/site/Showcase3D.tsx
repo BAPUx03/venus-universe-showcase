@@ -11,8 +11,6 @@ import impact4 from "@/assets/impact3d/venus-universe-impact3d-4.jpg.asset.json"
 import facade from "@/assets/gallery-1.webp";
 import podium from "@/assets/gallery-7.webp";
 import skyDeck from "@/assets/gallery-6.webp";
-import clubhouse from "@/assets/gallery-3.webp";
-import pool from "@/assets/gallery-2.webp";
 import gardens from "@/assets/gallery-9.webp";
 import night from "@/assets/gallery-8.webp";
 
@@ -27,7 +25,7 @@ type Shot = {
 const SHOTS: Shot[] = [
   { src: impact2.url, alt: "Venus Universe twin towers at dusk with illuminated retail podium, Nehrunagar Ahmedabad", caption: "The Twin Towers · Dusk", eyebrow: "Facade", span: "big" },
   { src: impact1.url, alt: "Venus Universe tower elevation with retail arcade along the main road, Nehrunagar Ahmedabad", caption: "Street Elevation", eyebrow: "Architecture" },
-  { src: impact4.url, alt: "Venus Universe daylight tower facade with landscaped podium, Ahmedabad", caption: "Daylight Facade", eyebrow: "Elevation", span: "tall" },
+  { src: impact4.url, alt: "Venus Universe daylight tower facade with landscaped podium, Ahmedabad", caption: "Daylight Facade", eyebrow: "Elevation" },
   { src: impact3.url, alt: "Venus Universe retail arcade and landscaped podium entrance, Nehrunagar Ahmedabad", caption: "The Retail Arcade", eyebrow: "Podium", span: "wide" },
   { src: hero, alt: "The Universe by Venus premium residential development at twilight in Nehrunagar, Ahmedabad", caption: "The Landmark · Twilight", eyebrow: "Landmark" },
 
@@ -35,8 +33,6 @@ const SHOTS: Shot[] = [
   { src: night, alt: "Evening amenity view at The Universe by Venus", caption: "After Dark", eyebrow: "Night View", span: "tall" },
   { src: podium, alt: "Arrival and common-area experience at The Universe by Venus", caption: "Arrival Experience", eyebrow: "Entrance" },
   { src: skyDeck, alt: "Outdoor amenity deck for premium 4 BHK residences at The Universe by Venus", caption: "The Amenity Deck", eyebrow: "Amenities", span: "wide" },
-  { src: clubhouse, alt: "Clubhouse lobby at The Universe by Venus in Ahmedabad", caption: "The Clubhouse Lobby", eyebrow: "Interiors" },
-  { src: pool, alt: "Swimming pool amenity at The Universe by Venus in Nehrunagar", caption: "The Signature Pool", eyebrow: "Leisure" },
   { src: gardens, alt: "Outdoor landscaped amenity setting at The Universe by Venus", caption: "Landscaped Open Spaces", eyebrow: "Open Spaces" },
 ];
 
@@ -82,7 +78,7 @@ export function Showcase3D() {
             frame by frame.
           </>
         }
-        intro="Architectural visualisations of The Universe by Venus — premium 4 BHK residences across Blocks A–J in central Ahmedabad, with podium landscapes, clubhouse, pool and amenity spaces."
+        intro="Architectural visualisations of The Universe by Venus — premium 4 BHK residences across Blocks A–J in central Ahmedabad, with podium landscapes and amenity spaces."
         className="bg-charcoal-deep noise-overlay"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 auto-rows-[240px] sm:auto-rows-[200px] md:auto-rows-[220px]">
