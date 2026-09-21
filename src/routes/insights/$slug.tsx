@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -6,6 +6,9 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { INSIGHTS, INSIGHT_SLUGS, buildInsightHead } from "@/content/insights";
 
 export const Route = createFileRoute("/insights/$slug")({
+  beforeLoad: ({ params }) => {
+    if (!INSIGHTS[params.slug]) throw notFound();
+  },
   head: ({ params }) => buildInsightHead(params.slug),
   component: InsightPostPage,
 });

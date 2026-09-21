@@ -50,7 +50,7 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
             </span>
           </div>
           <Heading className="font-display font-bold text-[clamp(1.75rem,4vw,3.5rem)] leading-[1.1] text-white tracking-tight">
-            Premium <span style={{ color: "#f3f1ea" }}>4 BHK Residences</span> in Nehrunagar, Ahmedabad
+            Premium <span className="text-gradient-gold italic">4 BHK Residences</span> in Nehrunagar, Ahmedabad
           </Heading>
           <p className="mt-5 text-[11px] font-semibold tracking-[0.22em] uppercase text-white/75">
             The Universe by Venus · Nehrunagar, Ahmedabad · Now Live

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { notifyLead } from "@/lib/notifyLead";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OtpModal } from "./OtpModal";
 
@@ -110,6 +110,13 @@ export function LeadGate({
       return;
     }
     setOpen(false);
+    let alreadyVerified = false;
+    try {
+      alreadyVerified = window.localStorage.getItem(STORAGE_KEY) === "1";
+    } catch {
+      // Private browsing or blocked storage — fall through and show the gate.
+    }
+    if (alreadyVerified) return;
     const timer = setTimeout(() => setOpen(true), POPUP_DELAY_MS);
     return () => clearTimeout(timer);
   }, [isComingSoon]);
@@ -160,7 +167,11 @@ export function LeadGate({
       if (typeof window !== "undefined" && (window as { fbq?: (...a: unknown[]) => void }).fbq) {
         (window as { fbq?: (...a: unknown[]) => void }).fbq!("track", "Lead");
       }
-      localStorage.setItem(STORAGE_KEY, "1");
+      try {
+        localStorage.setItem(STORAGE_KEY, "1");
+      } catch {
+        // Storage unavailable; the gate simply reappears on the next visit.
+      }
       setOpen(false);
       setSubmitted(false);
       setPendingLead(null);
@@ -180,23 +191,14 @@ export function LeadGate({
       aria-label="See website price"
       className={`fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 ${isComingSoon ? "" : "animate-fade-up"}`}
     >
-      {/* This backdrop is intentionally non-dismissible; completion is the only exit. */}
+      {/* Intentionally non-dismissible: no backdrop click, no close button and
+          no Escape handler. Verifying the OTP is the only exit. */}
       <div
         className={`absolute inset-0 ${isComingSoon ? "bg-black" : "bg-black/80 backdrop-blur-md"}`}
       />
 
       <div className="relative w-full max-w-[480px] sm:max-w-[520px] max-h-[95vh] overflow-y-auto bg-background border border-gold/35 rounded-lg shadow-luxe">
         <div className="h-1 w-full bg-primary" aria-hidden="true" />
-        {!isComingSoon && (
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 bg-black/60 text-white/70 transition hover:border-gold hover:text-gold"
-            aria-label="Close price enquiry"
-          >
-            <X size={16} />
-          </button>
-        )}
         <div className="px-5 py-5 sm:px-7 sm:py-6">
           <div className="text-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Official project enquiry</p>

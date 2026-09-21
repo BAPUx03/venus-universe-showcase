@@ -284,7 +284,16 @@ export function insightUrl(slug: string): string {
 
 export function buildInsightHead(slug: string) {
   const p = INSIGHTS[slug];
-  if (!p) return { meta: [{ title: "Insights — Venus Universe" }], links: [], scripts: [] };
+  if (!p) {
+    return {
+      meta: [
+        { title: "Article not found — Venus Universe" },
+        { name: "robots", content: "noindex, follow" },
+      ],
+      links: [],
+      scripts: [],
+    };
+  }
   const url = insightUrl(slug);
 
   const meta: Array<Record<string, string>> = [

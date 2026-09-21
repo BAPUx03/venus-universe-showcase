@@ -17,8 +17,14 @@ type Lead = z.infer<typeof LeadSchema>;
 const SHEETS_GATEWAY = "https://connector-gateway.lovable.dev/google_sheets/v4";
 const BREVO_GATEWAY = "https://connector-gateway.lovable.dev/brevo";
 const BRAND = "Venus Universe Nehrunagar";
-const ACCENT = "#b4281e";
-const ACCENT_DEEP = "#7a1a13";
+const ACCENT = "#c9a75f";
+const ACCENT_DEEP = "#a98745";
+/** Readable on white — plain gold on white is about 2:1 and fails WCAG. */
+const ACCENT_INK = "#6f5622";
+/** Text placed on a gold fill, matching --primary-foreground on the site. */
+const ON_ACCENT = "#090908";
+const CHARCOAL = "#0f0f0e";
+const CHARCOAL_DEEP = "#070706";
 
 function escapeHtml(s: string) {
   return String(s ?? "")
@@ -136,25 +142,25 @@ function adminHtml(lead: Lead) {
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:24px 0">
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,0.08)">
-        <tr><td style="background:linear-gradient(135deg,${ACCENT},${ACCENT_DEEP});padding:24px 28px;color:#fff">
-          <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:0.9">${escapeHtml(BRAND)}</div>
+        <tr><td style="background:linear-gradient(135deg,${CHARCOAL},${CHARCOAL_DEEP});padding:24px 28px;color:#fffdf7">
+          <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${ACCENT}">${escapeHtml(BRAND)}</div>
           <div style="font-size:22px;font-weight:700;margin-top:6px">🔔 New Lead Captured</div>
           <div style="font-size:13px;opacity:0.9;margin-top:4px">Source: ${escapeHtml(sourceLabel(lead.source))}</div>
         </td></tr>
         <tr><td style="padding:28px">
           <div style="font-size:18px;font-weight:600;color:#111;margin-bottom:18px">${escapeHtml(fullName)}</div>
           <table width="100%" cellpadding="10" cellspacing="0" style="border-collapse:collapse;font-size:14px">
-            <tr><td style="background:#fafafa;border:1px solid #eee;width:130px;color:#666;font-weight:600">Email</td><td style="border:1px solid #eee"><a href="mailto:${escapeHtml(lead.email)}" style="color:${ACCENT};text-decoration:none">${escapeHtml(lead.email)}</a></td></tr>
-            <tr><td style="background:#fafafa;border:1px solid #eee;color:#666;font-weight:600">Phone</td><td style="border:1px solid #eee"><a href="tel:${escapeHtml(lead.phone)}" style="color:${ACCENT};text-decoration:none">${escapeHtml(lead.phone)}</a></td></tr>
+            <tr><td style="background:#fafafa;border:1px solid #eee;width:130px;color:#666;font-weight:600">Email</td><td style="border:1px solid #eee"><a href="mailto:${escapeHtml(lead.email)}" style="color:${ACCENT_INK};text-decoration:none">${escapeHtml(lead.email)}</a></td></tr>
+            <tr><td style="background:#fafafa;border:1px solid #eee;color:#666;font-weight:600">Phone</td><td style="border:1px solid #eee"><a href="tel:${escapeHtml(lead.phone)}" style="color:${ACCENT_INK};text-decoration:none">${escapeHtml(lead.phone)}</a></td></tr>
             <tr><td style="background:#fafafa;border:1px solid #eee;color:#666;font-weight:600">Requirement</td><td style="border:1px solid #eee">${escapeHtml(lead.requirement || "—")}</td></tr>
             <tr><td style="background:#fafafa;border:1px solid #eee;color:#666;font-weight:600">Budget</td><td style="border:1px solid #eee">${escapeHtml(lead.budget || "—")}</td></tr>
             <tr><td style="background:#fafafa;border:1px solid #eee;color:#666;font-weight:600">Received</td><td style="border:1px solid #eee">${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</td></tr>
           </table>
-          <div style="margin-top:24px;padding:14px 16px;background:#fff7f6;border-left:4px solid ${ACCENT};border-radius:4px;font-size:13px;color:#444">
+          <div style="margin-top:24px;padding:14px 16px;background:#fdf8ec;border-left:4px solid ${ACCENT};border-radius:4px;font-size:13px;color:#444">
             ⏱ <b>Action required:</b> Call this lead within 5 minutes for highest conversion.
           </div>
           <div style="margin-top:22px;text-align:center">
-            <a href="tel:${escapeHtml(lead.phone)}" style="display:inline-block;background:${ACCENT};color:#fff;text-decoration:none;padding:12px 26px;border-radius:6px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase">📞 Call ${escapeHtml(lead.first_name)}</a>
+            <a href="tel:${escapeHtml(lead.phone)}" style="display:inline-block;background:${ACCENT};color:${ON_ACCENT};text-decoration:none;padding:12px 26px;border-radius:6px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase">📞 Call ${escapeHtml(lead.first_name)}</a>
           </div>
         </td></tr>
         <tr><td style="background:#fafafa;padding:14px 28px;font-size:11px;color:#999;text-align:center;border-top:1px solid #eee">
@@ -170,19 +176,19 @@ function clientHtml(lead: Lead) {
   return `<!doctype html><html><body style="margin:0;padding:0;background:#f7f4f2;font-family:Georgia,'Times New Roman',serif;color:#1a1a1a">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f7f4f2;padding:32px 0">
     <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(122,26,19,0.12)">
-        <tr><td style="background:linear-gradient(135deg,${ACCENT},${ACCENT_DEEP});padding:36px 32px;text-align:center;color:#fff">
-          <div style="font-size:11px;letter-spacing:4px;text-transform:uppercase;opacity:0.85;font-family:Arial,sans-serif">${escapeHtml(BRAND)}</div>
+      <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(9,9,8,0.12)">
+        <tr><td style="background:linear-gradient(135deg,${CHARCOAL},${CHARCOAL_DEEP});padding:36px 32px;text-align:center;color:#fffdf7">
+          <div style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:${ACCENT};font-family:Arial,sans-serif">${escapeHtml(BRAND)}</div>
           <div style="font-size:30px;font-weight:400;margin-top:14px;font-style:italic">Thank You</div>
-          <div style="width:50px;height:2px;background:#fff;margin:14px auto 0;opacity:0.6"></div>
+          <div style="width:50px;height:2px;background:${ACCENT};margin:14px auto 0"></div>
         </td></tr>
         <tr><td style="padding:36px 36px 28px;font-family:Arial,Helvetica,sans-serif">
           <div style="font-size:17px;color:#222;margin-bottom:14px">Dear ${escapeHtml(fullName)},</div>
           <div style="font-size:15px;line-height:1.65;color:#444">
-            Thank you for your interest in <b style="color:${ACCENT_DEEP}">${escapeHtml(BRAND)}</b>. We have received your enquiry and a member of our advisory team will personally reach out to you very shortly.
+            Thank you for your interest in <b style="color:${ACCENT_INK}">${escapeHtml(BRAND)}</b>. We have received your enquiry and a member of our advisory team will personally reach out to you very shortly.
           </div>
-          <div style="margin:26px 0;padding:18px 20px;background:#fff7f6;border-radius:8px;border:1px solid #f0d8d4">
-            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${ACCENT};font-weight:700;margin-bottom:10px">Your Submission</div>
+          <div style="margin:26px 0;padding:18px 20px;background:#fdf8ec;border-radius:8px;border:1px solid #ece0c4">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${ACCENT_INK};font-weight:700;margin-bottom:10px">Your Submission</div>
             <table width="100%" cellpadding="4" cellspacing="0" style="font-size:13.5px;color:#333">
               <tr><td style="color:#888;width:110px">Requirement</td><td><b>${escapeHtml(lead.requirement || "—")}</b></td></tr>
               <tr><td style="color:#888">Phone</td><td><b>${escapeHtml(lead.phone)}</b></td></tr>
@@ -194,7 +200,7 @@ function clientHtml(lead: Lead) {
           </div>
           <div style="margin-top:30px;padding-top:22px;border-top:1px solid #eee;font-size:14px;color:#333">
             Warm regards,<br/>
-            <b style="color:${ACCENT_DEEP}">The ${escapeHtml(BRAND)} Team</b>
+            <b style="color:${ACCENT_INK}">The ${escapeHtml(BRAND)} Team</b>
           </div>
         </td></tr>
         <tr><td style="background:#fafafa;padding:18px 32px;font-size:11px;color:#999;text-align:center;border-top:1px solid #eee;font-family:Arial,sans-serif">
