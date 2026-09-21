@@ -65,7 +65,7 @@ export function LandingPage({ config }: { config: LandingConfig }) {
                   className="px-6 py-3 rounded-md text-black font-semibold text-[13px] shadow-gold hover:brightness-110 transition"
                   style={{ background: "var(--accent-red)" }}
                 >
-                  See Website Price
+                  Book Site Visit
                 </a>
                 <a
                   href="#contact"

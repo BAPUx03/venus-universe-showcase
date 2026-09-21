@@ -106,7 +106,7 @@ function InsightPostPage() {
                 className="px-6 py-3 rounded-md text-black font-semibold text-[13px] shadow-gold hover:brightness-110 transition"
                 style={{ background: "var(--accent-red)" }}
               >
-                See Website Price
+                Book Your Unit · ₹5L Token
               </Link>
               <Link
                 to="/"

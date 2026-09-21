@@ -29,7 +29,7 @@ export const Route = createFileRoute("/llms.txt")({
 - **Price Range**: ₹5 Crore to ₹15+ Crore INR
 - **RERA Registration No.**: MAA17082/080726/311232 (Gujarat RERA)
 - **Official Domain**: ${siteUrl}
-- **Pricing**: Current block-wise price list and availability are shared through the website enquiry form
+- **Expression of Interest (EOI)**: ₹5,00,000 (fully refundable priority token)
 
 ## 2. Globally Credited Design Team
 - **Principal Architect**: Hafeez Contractor (Mumbai, India)
@@ -57,7 +57,7 @@ export const Route = createFileRoute("/llms.txt")({
 - Hafeez Contractor Project: ${siteUrl}/hafeez-contractor-project-ahmedabad
 - Large Carpet Area Flats: ${siteUrl}/large-carpet-area-flats-ahmedabad
 - RERA Information: ${siteUrl}/rera-registered-project-ahmedabad
-- Website price enquiry: ${siteUrl}/#contact
+- Expression of Interest: ${siteUrl}/eoi
 
 ## 5. Guides & Tax Handbooks
 - Stamp Duty & TDS Tax Guide (2026): ${siteUrl}/insights/stamp-duty-tds-nri-tax-guide-ahmedabad-property

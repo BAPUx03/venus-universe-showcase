@@ -25,6 +25,7 @@ import { Showcase3D } from "@/components/site/Showcase3D";
 import { DesignTeam } from "@/components/site/DesignTeam";
 import { NriSection } from "@/components/site/NriSection";
 import { HERO_VIDEO_URL } from "@/lib/media";
+import { EoiSection } from "@/components/site/EoiSection";
 import { PREMIUM_IMAGES } from "@/lib/premiumImages";
 import { SOCIAL_IMAGES, PRIMARY_SOCIAL_IMAGE } from "@/lib/seo/socialImages";
 
@@ -275,6 +276,7 @@ function Index() {
         <Hero hero={content.hero} />
         <About about={content.about} />
         <Highlights items={content.highlights} />
+        <EoiSection eoi={content.eoi} />
         <MasterPlan data={content.masterPlan} whatsapp={content.contact.whatsapp} />
         <Showcase3D />
         <Residences items={content.residences} />

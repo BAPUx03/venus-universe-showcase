@@ -102,7 +102,7 @@ const SECTIONS = [
   { key: "hero", label: "Hero" },
   { key: "about", label: "About + Stats" },
   { key: "highlights", label: "Highlights" },
-  { key: "eoi", label: "Website Price Enquiry" },
+  { key: "eoi", label: "EOI / Book Slot" },
   { key: "masterPlan", label: "Master Plan" },
   { key: "residences", label: "Residences" },
   { key: "amenities", label: "Amenities" },
@@ -684,7 +684,7 @@ function EoiEditor({ value, onChange }: { value: SiteContent["eoi"]; onChange: (
   return (
     <div className="space-y-5">
       <div className="p-3 border border-gold/30 bg-gold/5 text-[12px] text-ivory/85">
-        Controls the website price enquiry messaging and optional campaign popup content.
+        Controls the EOI / token booking messaging and optional campaign popup content.
       </div>
       <div className="grid md:grid-cols-2 gap-5">
         <Field label="Eyebrow"><TextInput value={value.eyebrow} onChange={(v) => set("eyebrow", v)} /></Field>

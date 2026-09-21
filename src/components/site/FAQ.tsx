@@ -67,7 +67,7 @@ export function FAQ({ items, title, intro }: { items?: { q: string; a: string }[
             className="inline-block px-8 py-4 rounded-md text-black font-semibold text-sm shadow-gold hover:brightness-110 transition"
             style={{ background: "var(--accent-red)" }}
           >
-            See Website Price
+            Book Your Site Visit · Limited Pre-Booking Slots
           </a>
         </div>
       </div>

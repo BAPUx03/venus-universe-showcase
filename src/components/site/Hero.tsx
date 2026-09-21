@@ -65,13 +65,13 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
               className="inline-flex min-h-12 items-center justify-center px-5 sm:px-7 py-3.5 rounded-md text-center text-black font-semibold text-[13px] shadow-gold hover:brightness-110 hover:-translate-y-0.5 transition-all"
               style={{ background: "var(--accent-red)" }}
             >
-              See Website Price
+              Book Site Visit · Site Office Open
             </a>
             <a
-              href="#residences"
+              href="#eoi"
               className="inline-flex min-h-12 items-center justify-center px-5 sm:px-7 py-3.5 rounded-md bg-white/10 backdrop-blur-md border border-white/30 text-center text-white font-medium text-[13px] hover:bg-white/20 transition"
             >
-              Explore Residences
+              Book Your Unit · ₹5L Token Price
             </a>
           </div>
         </motion.div>

@@ -85,7 +85,7 @@ export function Residences({ items }: { items: SiteContent["residences"] }) {
                 href="#contact"
                 className="px-5 py-3 border border-gold/50 text-ivory uppercase tracking-[0.2em] text-[11.5px] hover:bg-gold/10 transition"
               >
-                See Website Price
+                Book a Visit
               </a>
             </div>
           </motion.div>

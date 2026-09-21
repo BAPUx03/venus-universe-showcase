@@ -188,7 +188,7 @@ export function LeadGate({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="See website price"
+      aria-label="Book your unit"
       className={`fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 ${isComingSoon ? "" : "animate-fade-up"}`}
     >
       {/* Intentionally non-dismissible: no backdrop click, no close button and
@@ -202,7 +202,7 @@ export function LeadGate({
         <div className="px-5 py-5 sm:px-7 sm:py-6">
           <div className="text-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Official project enquiry</p>
-            <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-foreground">See Website Price</h2>
+            <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-foreground">Book Your Unit · ₹5L Token</h2>
             <p className="text-[12px] sm:text-[12.5px] text-muted-foreground">
               Get the current block-wise price list, availability and floor plans.
             </p>
@@ -281,7 +281,7 @@ export function LeadGate({
               disabled={submitting}
               className="sm:col-span-2 mt-1 min-h-12 py-3 font-semibold tracking-[0.1em] uppercase text-[12.5px] shadow-gold"
             >
-              {submitting ? "Sending your request…" : "See Website Price"}
+              {submitting ? "Securing your request…" : "Book Your Unit · ₹5L Token"}
             </Button>
 
             {submitError && (

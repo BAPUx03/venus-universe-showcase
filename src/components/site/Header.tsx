@@ -70,7 +70,7 @@ export function Header({ brand }: { brand: string }) {
             className="inline-flex min-h-11 items-center px-3 sm:px-4 md:px-5 py-2 md:py-2.5 text-[11px] sm:text-[12px] md:text-[13px] font-semibold rounded-md text-black hover:brightness-110 transition"
             style={{ background: "var(--accent-red)" }}
           >
-            See Website Price
+            Inquire Now
           </a>
           <button
             aria-label="Open menu"
