@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { HERO_VIDEO_URL } from "@/lib/media";
+import { HERO_VIDEO_MP4_FALLBACK_URL, HERO_VIDEO_URL } from "@/lib/media";
 import type { SiteContent } from "@/content/defaultContent";
 
 export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"]; headingLevel?: "h1" | "h2" }) {
-  const videoSrc = hero.videoUrl || HERO_VIDEO_URL;
+  const configuredVideo = hero.videoUrl?.trim();
+  const webmSrc = configuredVideo && /\.webm(?:\?|$)/i.test(configuredVideo) ? configuredVideo : HERO_VIDEO_URL;
+  const mp4Src = configuredVideo && /\.mp4(?:\?|$)/i.test(configuredVideo) ? configuredVideo : HERO_VIDEO_MP4_FALLBACK_URL;
   const Heading = headingLevel;
   return (
     <section
@@ -15,15 +17,19 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
       {/* Background */}
       <div className="absolute inset-0">
         <video
-          src={videoSrc}
+          key={webmSrc}
           poster={(hero.image as string) || undefined}
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
+          aria-hidden="true"
           className="w-full h-full object-cover"
-        />
+        >
+          <source src={webmSrc} type="video/webm" />
+          <source src={mp4Src} type="video/mp4" />
+        </video>
         {/* Gradient overlays — softer for clean editorial look */}
         <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.12_0.03_35/0.9)] via-[oklch(0.16_0.035_35/0.45)] to-black/20" />
         <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.05_25/0.72)] via-transparent to-transparent" />

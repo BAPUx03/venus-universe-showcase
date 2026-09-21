@@ -615,7 +615,7 @@ function HeroEditor({ value, onChange }: { value: SiteContent["hero"]; onChange:
       <Field label="Title"><TextInput value={value.title} onChange={(v) => set("title", v)} /></Field>
       <Field label="Subtitle"><TextArea value={value.subtitle} onChange={(v) => set("subtitle", v)} rows={3} /></Field>
       <ImageField label="Hero Background Image" value={value.image as string} onChange={(v) => set("image", v as never)} folder="hero" />
-      <ImageField label="Hero Video URL (optional, takes priority over image)" value={value.videoUrl ?? ""} onChange={(v) => set("videoUrl", v as never)} folder="hero" accept="video/*" hint="Upload an MP4 or paste a URL. Leave empty to use the image." />
+      <ImageField label="Hero Video URL (optional)" value={value.videoUrl ?? ""} onChange={(v) => set("videoUrl", v as never)} folder="hero" accept="video/*" hint="Upload a WebM for the primary hero film or an MP4 for fallback playback. Leave empty to use the default CDN film." />
     </div>
   );
 }
