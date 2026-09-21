@@ -23,7 +23,7 @@ export function Brochure({ data }: { data: SiteContent["brochure"] }) {
               href={data.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-gradient-gold text-white font-semibold uppercase tracking-[0.2em] text-[12px] shadow-gold hover:brightness-110 transition"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-gradient-gold text-black font-semibold uppercase tracking-[0.2em] text-[12px] shadow-gold hover:brightness-110 transition"
             >
               <Download size={16} /> Official Brochure
             </a>

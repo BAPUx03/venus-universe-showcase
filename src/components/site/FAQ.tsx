@@ -17,8 +17,8 @@ const faqs = [
     a: "The Universe by Venus is located in Nehrunagar, Ahmedabad, with access to CG Road, Ashram Road, Paldi, IIM Ahmedabad and leading schools, hospitals and retail destinations.",
   },
   {
-    q: "Is booking open?",
-    a: "Yes. Pre-booking at Venus Universe is officially open and our site office in Nehrunagar welcomes visitors every day. Call or WhatsApp us to schedule a private site visit.",
+    q: "Is the project live?",
+    a: "Yes. The Universe by Venus is live, and the sales gallery in Nehrunagar welcomes enquiries every day. Contact the team for current availability and a private project walkthrough.",
   },
   {
     q: "Who designed The Universe by Venus?",
@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "What is the starting price?",
-    a: "Pricing is shared on request. Submit the fully refundable ₹5,00,000 Expression of Interest, or connect with our sales team for the current price list and pre-launch offers.",
+    a: "Current pricing is shared on request. Use the website enquiry form or WhatsApp the sales team for the latest block-wise price list and availability.",
   },
 ];
 
@@ -64,10 +64,10 @@ export function FAQ({ items, title, intro }: { items?: { q: string; a: string }[
         <div className="mt-10 text-center">
           <a
             href="#contact"
-            className="inline-block px-8 py-4 rounded-md text-white font-semibold text-sm shadow-gold hover:brightness-110 transition"
+            className="inline-block px-8 py-4 rounded-md text-black font-semibold text-sm shadow-gold hover:brightness-110 transition"
             style={{ background: "var(--accent-red)" }}
           >
-            Book Your Site Visit · Limited Pre-Booking Slots
+            See Website Price
           </a>
         </div>
       </div>

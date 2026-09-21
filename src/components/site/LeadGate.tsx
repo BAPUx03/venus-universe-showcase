@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { notifyLead } from "@/lib/notifyLead";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OtpModal } from "./OtpModal";
 
@@ -9,11 +9,12 @@ const STORAGE_KEY = "venus_lead_submitted_v1";
 const POPUP_DELAY_MS = 7_000;
 
 const REQUIREMENTS = [
+  "Website price & availability",
   "4 BHK",
   "Larger-format residence",
   "Jodi / Duplex / Penthouse — if available",
   "Investment",
-  "Site Visit",
+  "Project details",
 ];
 const BUDGETS = [
   "₹2 Cr – ₹3 Cr",
@@ -176,22 +177,32 @@ export function LeadGate({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Get exclusive access"
+      aria-label="See website price"
       className={`fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 ${isComingSoon ? "" : "animate-fade-up"}`}
     >
       {/* This backdrop is intentionally non-dismissible; completion is the only exit. */}
       <div
-        className={`absolute inset-0 ${isComingSoon ? "bg-white" : "bg-charcoal-deep/70 backdrop-blur-sm"}`}
+        className={`absolute inset-0 ${isComingSoon ? "bg-black" : "bg-black/80 backdrop-blur-md"}`}
       />
 
-      <div className="relative w-full max-w-[480px] sm:max-w-[520px] max-h-[95vh] overflow-y-auto bg-background border border-border rounded-lg shadow-luxe">
+      <div className="relative w-full max-w-[480px] sm:max-w-[520px] max-h-[95vh] overflow-y-auto bg-background border border-gold/35 rounded-lg shadow-luxe">
         <div className="h-1 w-full bg-primary" aria-hidden="true" />
+        {!isComingSoon && (
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 bg-black/60 text-white/70 transition hover:border-gold hover:text-gold"
+            aria-label="Close price enquiry"
+          >
+            <X size={16} />
+          </button>
+        )}
         <div className="px-5 py-5 sm:px-7 sm:py-6">
           <div className="text-center">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Private residence enquiry</p>
-            <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-foreground">Request Priority Access</h2>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Official project enquiry</p>
+            <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-foreground">See Website Price</h2>
             <p className="text-[12px] sm:text-[12.5px] text-muted-foreground">
-              Share your requirements &amp; get exclusive listings.
+              Get the current block-wise price list, availability and floor plans.
             </p>
             <div className="mt-3 relative inline-flex items-center justify-center px-2 py-1.5">
               <span
@@ -200,11 +211,11 @@ export function LeadGate({
                 style={{ background: "oklch(0.65 0.21 25 / 0.18)" }}
               />
               <span
-                className="relative inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] uppercase tracking-[0.2em] border px-2.5 py-1 rounded-full bg-white animate-appointment-loop"
+                className="relative inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] uppercase tracking-[0.2em] border px-2.5 py-1 rounded-full bg-card animate-appointment-loop"
                 style={{ color: "var(--accent-red)", borderColor: "oklch(0.65 0.21 25 / 0.5)" }}
               >
                 <span className="w-1.5 h-1.5 rounded-full animate-ping-dot" style={{ background: "var(--accent-red)" }} />
-                Site Visits — By Appointment Only
+                Current Price List · Direct from Sales
               </span>
             </div>
           </div>
@@ -258,9 +269,9 @@ export function LeadGate({
             />
 
             <ul className="sm:col-span-2 mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-[9.5px] uppercase tracking-[0.14em] text-muted-foreground">
-              <li className="flex items-center gap-1"><span style={{ color: "var(--accent-red)" }}>✦</span> Instant Call Back</li>
+              <li className="flex items-center gap-1"><span style={{ color: "var(--accent-red)" }}>✦</span> Current Price List</li>
               <li className="flex items-center gap-1"><span style={{ color: "var(--accent-red)" }}>✦</span> Floor Plans</li>
-              <li className="flex items-center gap-1"><span style={{ color: "var(--accent-red)" }}>✦</span> Priority Visit</li>
+              <li className="flex items-center gap-1"><span style={{ color: "var(--accent-red)" }}>✦</span> Live Availability</li>
             </ul>
 
             <Button
@@ -268,7 +279,7 @@ export function LeadGate({
               disabled={submitting}
               className="sm:col-span-2 mt-1 min-h-12 py-3 font-semibold tracking-[0.1em] uppercase text-[12.5px] shadow-gold"
             >
-              {submitting ? "Securing your request…" : "Get Exclusive Access"}
+              {submitting ? "Sending your request…" : "See Website Price"}
             </Button>
 
             {submitError && (
@@ -290,7 +301,7 @@ export function LeadGate({
           role="dialog"
           aria-modal="true"
           aria-label="Successfully enrolled"
-          className="fixed inset-0 z-[110] bg-white flex flex-col items-center justify-center px-6 text-center"
+          className="fixed inset-0 z-[110] bg-black flex flex-col items-center justify-center px-6 text-center"
         >
           <h1
             className="font-display font-black tracking-[-0.04em] text-foreground leading-none animate-cs-reveal"
@@ -432,7 +443,7 @@ function Select({
           open ? "scale-100 opacity-100" : "scale-95 opacity-0 pointer-events-none"
         }`}
       >
-        <div className="bg-white border border-border rounded-md shadow-luxe max-h-48 overflow-y-auto">
+        <div className="bg-card border border-border rounded-md shadow-luxe max-h-48 overflow-y-auto">
           {options.map((o) => (
             <button
               key={o}

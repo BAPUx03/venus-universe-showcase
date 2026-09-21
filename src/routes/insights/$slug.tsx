@@ -98,11 +98,12 @@ function InsightPostPage() {
             </p>
             <div className="mt-5 flex flex-wrap gap-3 justify-center">
               <Link
-                to="/eoi"
-                className="px-6 py-3 rounded-md text-white font-semibold text-[13px] shadow-gold hover:brightness-110 transition"
+                to="/"
+                hash="contact"
+                className="px-6 py-3 rounded-md text-black font-semibold text-[13px] shadow-gold hover:brightness-110 transition"
                 style={{ background: "var(--accent-red)" }}
               >
-                Pre-Book · ₹5L Refundable EOI
+                See Website Price
               </Link>
               <Link
                 to="/"

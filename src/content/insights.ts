@@ -61,7 +61,7 @@ export const INSIGHTS: Record<string, InsightPost> = {
     ],
     faq: [
       { q: "Is Nehrunagar a good area to invest in Ahmedabad?", a: "Yes — Nehrunagar is one of central Ahmedabad's most established premium micro-markets, close to CG Road, Ashram Road and IIM-A, with very limited new luxury supply, which supports long-term value." },
-      { q: "What new luxury projects are launching in Nehrunagar?", a: "The Universe by Venus is a 10-block gated community with brochure-confirmed premium 4 BHK plans and pre-booking open." },
+      { q: "What new luxury projects are launching in Nehrunagar?", a: "The Universe by Venus is a live 10-block gated community with brochure-confirmed premium 4 BHK plans." },
     ],
   },
 
@@ -91,7 +91,7 @@ export const INSIGHTS: Record<string, InsightPost> = {
       { type: "h2", text: "How to choose" },
       { type: "ul", items: ["Count real bedrooms you'll use, then add one for a study or guest room", "Decide if you want everything on one level (4 BHK / jodi) or zoned across floors (duplex / penthouse)", "Factor in staff and utility needs — larger units add servant rooms and multiple washes", "Always read the RERA carpet area, not the marketing \"super built-up\" figure"] },
       { type: "h2", text: "See the layouts in person" },
-      { type: "p", text: "Floor plans only tell part of the story. Venus Universe's sales gallery in Nehrunagar lets you walk the layouts and compare configurations side by side. Pre-booking is open with a fully refundable Expression of Interest." },
+      { type: "p", text: "Floor plans only tell part of the story. Venus Universe's sales gallery in Nehrunagar lets you walk the layouts and compare configurations side by side. Request the current price list and availability directly from the sales team." },
     ],
     faq: [
       { q: "What is a jodi apartment?", a: "A jodi apartment is two adjacent flats combined into a single larger home on one level, giving a bungalow-sized footprint with apartment security and convenience." },
@@ -124,16 +124,16 @@ export const INSIGHTS: Record<string, InsightPost> = {
       { type: "h2", text: "Why RERA matters for you" },
       { type: "p", text: "The Real Estate (Regulation and Development) Act is a significant protection for remote buyers. A RERA-registered project must disclose approvals, timelines and carpet areas, and hold buyer funds accountable. Always confirm the project's RERA registration before booking — Venus Universe is registered under RERA No. MAA17082/080726/311232." },
       { type: "h2", text: "Buying remotely" },
-      { type: "p", text: "You do not need to fly in to begin. A serious developer will support the full journey from abroad — video walkthroughs of the sales gallery and show homes, digital documentation, a relationship manager in your time zone, and registration via Power of Attorney. A fully refundable Expression of Interest lets you lock priority and pricing while you complete your diligence." },
+      { type: "p", text: "You do not need to fly in to begin. A serious developer will support the full journey from abroad — video walkthroughs of the sales gallery and show homes, digital documentation, a relationship manager in your time zone, and registration via Power of Attorney. Request current pricing and availability while you complete your diligence." },
       { type: "h2", text: "Repatriation, briefly" },
       { type: "p", text: "Sale proceeds are generally repatriable within FEMA limits, subject to the funds having come through proper channels and applicable taxes being paid. Because the details depend on your residency and how you funded the purchase, plan this with a chartered accountant early." },
       { type: "h2", text: "A central Ahmedabad option" },
-      { type: "p", text: "Venus Universe in Nehrunagar is a natural fit for NRI buyers: a central, appreciating address, a globally benchmarked design team, RERA registration, and a sales team that supports remote bookings. Pre-booking is open with a refundable Expression of Interest." },
+      { type: "p", text: "Venus Universe in Nehrunagar is a natural fit for NRI buyers: a central, appreciating address, a globally benchmarked design team, RERA registration, and a sales team that supports remote enquiries and documentation." },
     ],
     faq: [
       { q: "Can NRIs buy an apartment in Ahmedabad?", a: "Yes. NRIs and OCIs can freely buy residential property such as apartments and penthouses in India under FEMA; only agricultural land, plantations and farmhouses are restricted." },
       { q: "How do NRIs pay for property in India?", a: "Payments must go through banking channels using an NRE, NRO or FCNR account. NRE funding makes later repatriation of sale proceeds simpler." },
-      { q: "Can an NRI book Venus Universe from abroad?", a: "Yes. Venus Universe supports remote bookings with video walkthroughs, digital documentation and a fully refundable Expression of Interest; registration can be completed via Power of Attorney." },
+      { q: "Can an NRI explore Venus Universe from abroad?", a: "Yes. Venus Universe supports remote enquiries with video walkthroughs and digital documentation; registration can be completed via Power of Attorney." },
     ],
   },
 
@@ -189,10 +189,10 @@ export const INSIGHTS: Record<string, InsightPost> = {
       { type: "p", text: "These are indicative bands for planning, not a quotation. Current pricing at any project must be confirmed on the official price sheet." },
       { type: "h2", text: "Costs buyers forget to budget" },
       { type: "p", text: "The agreement value is not the landed cost. Add stamp duty of 4.9% in Gujarat (3.9% for a female sole buyer), 1% registration, 5% GST on under-construction property, plus car parking, club membership, corpus and maintenance deposits. On a ₹7 Crore home these can add well over ₹75 Lakhs." },
-      { type: "h2", text: "A five-point checklist before you pay a token" },
+      { type: "h2", text: "A five-point checklist before you proceed" },
       { type: "ul", items: ["Ask for the RERA carpet-area statement for the exact unit, not the block average", "Compare price per sq ft on carpet area across shortlisted projects", "Read the payment schedule and check what is construction-linked", "Confirm the RERA registration number and approved plan for that block", "Get the full charge sheet — parking, club, corpus, maintenance, GST — in writing"] },
       { type: "h2", text: "Where Venus Universe sits" },
-      { type: "p", text: "The Universe by Venus is a ten-block RERA-registered development in Nehrunagar with architecture by Hafeez Contractor, principal landscape design by SWA Group and interiors by HBA. Pre-launch allotment is open against a fully refundable ₹5,00,000 token, and larger formats are subject to official availability." },
+      { type: "p", text: "The Universe by Venus is a live ten-block RERA-registered development in Nehrunagar with architecture by Hafeez Contractor, principal landscape design by SWA Group and interiors by HBA. Current pricing and larger-format availability must be confirmed with the sales team." },
     ],
     faq: [
       { q: "What is the price of a 4 BHK in Nehrunagar, Ahmedabad?", a: "Premium new-build 4 BHK homes in Nehrunagar generally fall in the ₹5 Crore to ₹10 Crore band in 2026, depending on carpet area, block, floor and view. Confirm current pricing on the official price sheet." },
@@ -226,9 +226,9 @@ export const INSIGHTS: Record<string, InsightPost> = {
       { type: "h2", text: "Who each one suits" },
       { type: "ul", items: ["Premium 4 BHK: nuclear families, first-time luxury upgraders, NRIs wanting a low-maintenance central base with easy exit", "Combined 5 BHK: multi-generational households, families with live-in help, buyers who entertain formally and want a long-hold trophy home", "Either: buyers who prioritise the Nehrunagar address itself over raw square footage on the periphery"] },
       { type: "h2", text: "Practical steps before you commit" },
-      { type: "p", text: "Walk both options on plan. Ask for the specific pairing available in your preferred block, the aggregate RERA carpet-area statement, the structural clearance for merging, and the full charge sheet for both configurations. Availability of jodi and duplex layouts changes with inventory, so confirm it in writing before paying a token." },
+      { type: "p", text: "Walk both options on plan. Ask for the specific pairing available in your preferred block, the aggregate RERA carpet-area statement, the structural clearance for merging, and the full charge sheet for both configurations. Availability of jodi and duplex layouts changes with inventory, so confirm it in writing before proceeding." },
       { type: "h2", text: "At The Universe by Venus" },
-      { type: "p", text: "Brochure-documented 4 BHK plans run across Blocks A–J in Nehrunagar. Five-bedroom outcomes are offered as jodi, duplex or combined-unit configurations on those approved plans, subject to current official availability. The refundable ₹5,00,000 token locks priority while you finalise the configuration." },
+      { type: "p", text: "Brochure-documented 4 BHK plans run across Blocks A–J in Nehrunagar. Five-bedroom outcomes may be offered as jodi, duplex or combined-unit configurations on approved plans, subject to current official availability and written confirmation." },
     ],
     faq: [
       { q: "Is a 5 BHK available in Nehrunagar, Ahmedabad?", a: "Standalone five-bedroom new-build stock is effectively unavailable in Nehrunagar. At The Universe by Venus, 5 BHK outcomes are created as jodi, duplex or combined-unit configurations on approved 4 BHK plans, subject to current inventory." },

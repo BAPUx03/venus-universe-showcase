@@ -31,7 +31,7 @@ function escapeHtml(s: string) {
 
 function sourceLabel(s: string) {
   const map: Record<string, string> = {
-    eoi_form: "EOI Booking",
+    eoi_form: "Website Price Enquiry",
     contact_form: "Contact Form",
     lead_gate: "Brochure / Lead Gate",
   };

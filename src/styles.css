@@ -6,8 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ──────────────────────────────────────────────────────────────
-   VENUS — Warm architectural editorial system
-   Ivory + charcoal + stone + restrained bronze
+   VENUS — Black, gold and white architectural system
    Manrope (display + body)
    All colors in oklch.
    ────────────────────────────────────────────────────────────── */
@@ -55,21 +54,20 @@
 :root {
   --radius: 0.5rem;
 
-  /* Warm, architectural brand palette */
-  --surface: #f3f1ea;                         /* warm ivory */
-  --surface-2: #eae6dc;                       /* soft cream */
-  --surface-3: #f8f7f3;                       /* light section */
-  --ink: #171816;                             /* deep charcoal */
-  --ink-soft: #60615d;                        /* muted graphite */
-  --soft-text: #85867f;
+  --surface: #070706;
+  --surface-2: #0f0f0e;
+  --surface-3: #171714;
+  --ink: #fffdf7;
+  --ink-soft: #c8c2b6;
+  --soft-text: #918a7d;
 
-  /* Existing component API retained; visually these are restrained charcoals. */
-  --accent-red: #171816;
-  --accent-red-soft: #2c2d29;
-  --accent-red-deep: #111210;
-  --gold: #9a8066;                            /* warm bronze, sparingly used */
-  --gold-soft: #d6d3ca;                       /* architectural stone */
-  --gold-deep: #77766b;                       /* muted olive */
+  /* Legacy API names now resolve to the signature gold palette. */
+  --accent-red: #c9a75f;
+  --accent-red-soft: #dfc784;
+  --accent-red-deep: #9f7d3c;
+  --gold: #c9a75f;
+  --gold-soft: #f2dc9b;
+  --gold-deep: #a98745;
 
   /* Semantic mappings (light theme) */
   --background: var(--surface);
@@ -79,32 +77,32 @@
   --popover: var(--surface);
   --popover-foreground: var(--ink);
   --primary: var(--accent-red);
-  --primary-foreground: oklch(1 0 0);
+  --primary-foreground: #090908;
   --secondary: var(--surface-3);
   --secondary-foreground: var(--ink);
   --muted: var(--surface-2);
   --muted-foreground: var(--ink-soft);
   --accent: var(--accent-red-deep);
-  --accent-foreground: oklch(1 0 0);
+  --accent-foreground: #090908;
   --destructive: oklch(0.58 0.22 25);
   --destructive-foreground: oklch(1 0 0);
-  --border: #d6d3ca;
-  --input: #f8f7f3;
+  --border: #3b3528;
+  --input: #11110f;
   --ring: var(--accent-red);
 
   /* Signature gradients & shadows */
-  --gradient-gold: linear-gradient(135deg, #242521 0%, #111210 100%);
-  --gradient-gold-text: linear-gradient(135deg, #9a8066 0%, #77766b 100%);
+  --gradient-gold: linear-gradient(135deg, #f0d58b 0%, #c9a75f 48%, #9f7d3c 100%);
+  --gradient-gold-text: linear-gradient(135deg, #f4dfa1 0%, #c9a75f 58%, #a27e3b 100%);
   --gradient-charcoal: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
-  --gradient-glass: linear-gradient(135deg, oklch(0.99 0.01 84 / 0.9) 0%, oklch(0.96 0.02 80 / 0.72) 100%);
-  --shadow-luxe: 0 28px 70px -30px oklch(0.25 0.04 45 / 0.28), 0 8px 22px -10px oklch(0.25 0.04 45 / 0.12);
-  --shadow-gold: 0 14px 38px -18px rgb(17 18 16 / 0.32);
-  --shadow-soft: 0 8px 24px -10px oklch(0 0 0 / 0.10);
+  --gradient-glass: linear-gradient(135deg, rgb(15 15 14 / 0.92) 0%, rgb(7 7 6 / 0.78) 100%);
+  --shadow-luxe: 0 34px 90px -35px rgb(0 0 0 / 0.9), 0 12px 30px -16px rgb(201 167 95 / 0.2);
+  --shadow-gold: 0 16px 42px -18px rgb(201 167 95 / 0.55);
+  --shadow-soft: 0 10px 28px -14px rgb(0 0 0 / 0.7);
 }
 
-/* Light aesthetic regardless of system pref */
+/* Consistent dark luxury presentation regardless of system preference. */
 html {
-  color-scheme: light;
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
@@ -134,7 +132,7 @@ html {
     letter-spacing: -0.02em;
     font-weight: 600;
   }
-  ::selection { background: rgb(154 128 102 / 0.3); color: var(--ink); }
+  ::selection { background: rgb(201 167 95 / 0.38); color: #fff; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: var(--surface-2); }
   ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 8px; }
@@ -182,7 +180,14 @@ html {
     border-radius: var(--radius);
     background-clip: padding-box;
   }
-  .luxe-border::before { content: none; }
+  .luxe-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgb(242 220 155 / 0.14), transparent 38%, rgb(201 167 95 / 0.08));
+  }
   .noise-overlay { position: relative; }
   .noise-overlay::after { content: none; }
   .container-luxe {
@@ -230,6 +235,11 @@ html {
     -webkit-background-clip: text; background-clip: text; color: transparent;
     animation: shimmer 4s linear infinite;
   }
+  .reveal-image {
+    transform: scale(1.015);
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .8s ease;
+  }
+  .group:hover .reveal-image { transform: scale(1.055); }
 }
 
 @media (max-width: 767px) {
@@ -237,4 +247,12 @@ html {
   section[id] { scroll-margin-top: 4.75rem; }
   button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   input, select, textarea { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

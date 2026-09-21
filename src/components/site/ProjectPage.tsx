@@ -65,7 +65,7 @@ export function ProjectPage({ config }: { config: ProjectConfig }) {
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href="#contact"
-                  className="px-6 py-3 rounded-md text-white font-semibold text-[13px] shadow-gold hover:brightness-110 transition"
+                  className="px-6 py-3 rounded-md text-black font-semibold text-[13px] shadow-gold hover:brightness-110 transition"
                   style={{ background: "var(--accent-red)" }}
                 >
                   Enquire About {config.name}

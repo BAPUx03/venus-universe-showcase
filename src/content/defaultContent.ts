@@ -1,18 +1,11 @@
-import heroTower from "@/assets/hero-tower.webp";
-import masterPlan from "@/assets/master-plan.webp";
-import g1 from "@/assets/gallery-1.webp";
-import g2 from "@/assets/gallery-2.webp";
 import g3 from "@/assets/gallery-3.webp";
-import g4 from "@/assets/gallery-4.webp";
 import g5 from "@/assets/gallery-5.webp";
-import g6 from "@/assets/gallery-6.webp";
 import g7 from "@/assets/gallery-7.webp";
 import g8 from "@/assets/gallery-8.webp";
-import g9 from "@/assets/gallery-9.webp";
 import g10 from "@/assets/gallery-10.webp";
 import g11 from "@/assets/gallery-11.webp";
-import g12 from "@/assets/gallery-12.webp";
 import { HERO_VIDEO_URL } from "@/lib/media";
+import { PREMIUM_IMAGES } from "@/lib/premiumImages";
 
 /**
  * Default site content. The admin panel (/studio) overrides any of these
@@ -27,7 +20,7 @@ export const defaultContent = {
       "Discover The Universe by Venus, a 7-acre, 10-block luxury community in Nehrunagar with premium 4 BHK residences and RERA carpet areas from 1,546 sq ft.",
     keywords:
       "The Universe by Venus, Venus Universe, luxury apartments Nehrunagar, 4 BHK Nehrunagar Ahmedabad, luxury apartments Ahmedabad, premium flats Nehrunagar, Hafeez Contractor Ahmedabad, flats near CG Road, flats near IIM Ahmedabad",
-    ogImage: new URL(heroTower, "https://venusuniverse.in").href,
+    ogImage: new URL(PREMIUM_IMAGES.arrival.src, "https://venusuniverse.in").href,
     twitterHandle: "@venusuniverse",
     author: "Venus",
     canonical: "https://venusuniverse.in",
@@ -55,7 +48,7 @@ export const defaultContent = {
     title: "Premium 4 BHK Residences in Nehrunagar, Ahmedabad",
     subtitle:
       "A landmark 7-acre community of premium 4 BHK residences in Nehrunagar, designed by a globally acclaimed team.",
-    image: heroTower,
+    image: PREMIUM_IMAGES.arrival.src,
     videoUrl: "",
   },
   about: {
@@ -82,7 +75,7 @@ export const defaultContent = {
     
   ],
   masterPlan: {
-    image: masterPlan,
+    image: PREMIUM_IMAGES.aerial.src,
     description:
       "Spread over 7 acres with 70% open area, the master plan centres on a 2.2 acre serene podium. Towers are positioned to maximise light, cross-ventilation and uninterrupted views over landscaped gardens, water features and a sub-1km jogging track.",
   },
@@ -180,21 +173,13 @@ export const defaultContent = {
     ],
   },
   gallery: [
-    { src: HERO_VIDEO_URL, caption: "The Universe by Venus — cinematic showreel", type: "video", poster: heroTower },
-    { src: g1, caption: "Penthouse living room" },
-    { src: g9, caption: "Rooftop infinity pool" },
-    { src: g2, caption: "Infinity sky pool" },
-    { src: g10, caption: "Walk-in marble wardrobe" },
+    { src: HERO_VIDEO_URL, caption: "The Universe by Venus — cinematic showreel", type: "video", poster: PREMIUM_IMAGES.arrival.src },
     { src: g3, caption: "Grand clubhouse lobby" },
-    { src: g4, caption: "Master suite" },
-    { src: g11, caption: "Private dining room" },
     { src: g5, caption: "Spa & hammam" },
-    { src: g12, caption: "Marble bathroom with skyline view" },
-    { src: g6, caption: "Penthouse terrace" },
     { src: g7, caption: "Arrival lobby" },
     { src: g8, caption: "Private cinema" },
-    { src: heroTower, caption: "The Universe by Venus at dusk" },
-    { src: masterPlan, caption: "Master plan" },
+    { src: g10, caption: "Walk-in marble wardrobe" },
+    { src: g11, caption: "Private dining room" },
   ],
   brochure: {
     url: "https://drive.google.com/file/d/1DdVEsOXl0NwRf0levG_keP_c_EKaBnkN/view?usp=drivesdk",
@@ -228,42 +213,42 @@ export const defaultContent = {
     awards: ["7 Acre Development", "70% Open Area", "2.2 Acre Podium", "World-Class Design Partners"],
   },
   eoi: {
-    eyebrow: "Book Your Unit",
-    title: "Book Your Unit at The Universe by Venus",
+    eyebrow: "Official Price List",
+    title: "See Website Price for The Universe by Venus",
     subtitle:
-      "Pay a fully refundable Token Price of ₹5,00,000 and lock in priority allotment, pre-launch pricing and your preferred premium 4 BHK residence before public launch.",
-    amount: 500000,
-    amountLabel: "₹ 5,00,000",
-    refundable: true,
-    refundNote: "100% Refundable · No questions asked",
-    ctaPrimary: "Book Your Unit Now",
-    ctaSecondary: "What is Token Booking?",
+      "Request the current block-wise price list, residence availability, floor plans and payment schedule directly from the sales team.",
+    amount: 0,
+    amountLabel: "Price on Request",
+    refundable: false,
+    refundNote: "Official sales-team response",
+    ctaPrimary: "See Website Price",
+    ctaSecondary: "View Project Details",
     videoUrl: "",
-    videoTitle: "What is Token Booking? — Watch 2 min explainer",
-    videoEnabled: true,
-    videoEyebrow: "Watch & Understand",
-    videoHeading: "What is Token Booking?",
-    videoDescription: "A short 2-minute explainer covering how the refundable Token Price works, why it's 100% refundable, and the priority benefits you unlock by booking your unit today.",
-    videoCtaText: "▶ Play Video — What is Token Booking?",
+    videoTitle: "The Universe by Venus — Project Film",
+    videoEnabled: false,
+    videoEyebrow: "Project Film",
+    videoHeading: "Discover The Universe by Venus",
+    videoDescription: "Explore the architecture, landscaped open spaces, residences and amenities of the live project.",
+    videoCtaText: "▶ Play Project Film",
     benefits: [
-      { title: "Priority Allotment", desc: "First right to choose your unit, floor and view before public launch." },
-      { title: "Pre-Launch Pricing", desc: "Lock-in special token pricing — protected against future price hikes." },
-      { title: "100% Refundable", desc: "Full refund anytime if you choose not to proceed. Zero risk." },
-      { title: "Exclusive Site Visit", desc: "Private sales gallery walkthrough with our senior advisor." },
+      { title: "Current Availability", desc: "Review the latest available blocks, floors and views." },
+      { title: "Official Pricing", desc: "Receive the current block-wise price list and payment schedule." },
+      { title: "Detailed Floor Plans", desc: "Compare brochure-backed residence layouts and carpet areas." },
+      { title: "Project Walkthrough", desc: "Explore the sales gallery and project presentation with an advisor." },
       { title: "Dedicated Relationship Manager", desc: "Personal point of contact through the entire journey." },
-      { title: "Adjustable in Booking", desc: "Token amount fully adjustable in your final booking value." },
+      { title: "Document Support", desc: "Request RERA, specification and project documentation." },
     ],
     steps: [
-      { step: "01", title: "Pay ₹5,00,000 Token", desc: "Secure payment with our advisor — instant confirmation." },
-      { step: "02", title: "Get Priority Access", desc: "Receive your priority number and exclusive pricing details." },
-      { step: "03", title: "Choose Your Residence", desc: "Pick your preferred unit before public launch opens." },
+      { step: "01", title: "Share Your Requirement", desc: "Tell us your preferred residence and budget range." },
+      { step: "02", title: "Receive Current Pricing", desc: "Get the official price list, availability and floor plans." },
+      { step: "03", title: "Explore the Project", desc: "Speak with the sales team and plan a walkthrough if required." },
     ],
     spotsLeft: 47,
     spotsTotal: 100,
-    urgencyText: "Limited slots — only a few token spots remain",
+    urgencyText: "Current inventory changes regularly",
     popupEnabled: true,
-    popupTitle: "Don't Miss Out — Book Your Unit",
-    popupSubtitle: "Pay ₹5,00,000 fully refundable Token Price to unlock priority allotment & pre-launch pricing.",
+    popupTitle: "See Website Price",
+    popupSubtitle: "Request the current price list, floor plans and live residence availability directly from the sales team.",
   },
 };
 

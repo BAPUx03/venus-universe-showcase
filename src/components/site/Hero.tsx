@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { HERO_VIDEO_MP4_FALLBACK_URL, HERO_VIDEO_URL } from "@/lib/media";
+import { PREMIUM_IMAGES } from "@/lib/premiumImages";
 import type { SiteContent } from "@/content/defaultContent";
 
 export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"]; headingLevel?: "h1" | "h2" }) {
@@ -18,7 +18,7 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
       <div className="absolute inset-0">
         <video
           key={webmSrc}
-          poster={(hero.image as string) || undefined}
+          poster={PREMIUM_IMAGES.arrival.src}
           autoPlay
           muted
           loop
@@ -53,7 +53,7 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
             Premium <span style={{ color: "#f3f1ea" }}>4 BHK Residences</span> in Nehrunagar, Ahmedabad
           </Heading>
           <p className="mt-5 text-[11px] font-semibold tracking-[0.22em] uppercase text-white/75">
-            The Universe by Venus · Nehrunagar, Ahmedabad · Pre-Booking Open
+            The Universe by Venus · Nehrunagar, Ahmedabad · Now Live
           </p>
           <p className="mt-5 max-w-xl text-base md:text-lg text-white/85 leading-relaxed font-light">
             {hero.subtitle}
@@ -62,17 +62,17 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
           <div className="mt-7 grid w-full gap-3 sm:flex sm:flex-wrap">
             <a
               href="#contact"
-              className="inline-flex min-h-12 items-center justify-center px-5 sm:px-7 py-3.5 rounded-md text-center text-white font-semibold text-[13px] shadow-gold hover:brightness-110 hover:-translate-y-0.5 transition-all"
+              className="inline-flex min-h-12 items-center justify-center px-5 sm:px-7 py-3.5 rounded-md text-center text-black font-semibold text-[13px] shadow-gold hover:brightness-110 hover:-translate-y-0.5 transition-all"
               style={{ background: "var(--accent-red)" }}
             >
-              Book Site Visit · Site Office Open
+              See Website Price
             </a>
-            <Link
-              to="/eoi"
+            <a
+              href="#residences"
               className="inline-flex min-h-12 items-center justify-center px-5 sm:px-7 py-3.5 rounded-md bg-white/10 backdrop-blur-md border border-white/30 text-center text-white font-medium text-[13px] hover:bg-white/20 transition"
             >
-              Book Your Unit · ₹5L Token Price
-            </Link>
+              Explore Residences
+            </a>
           </div>
         </motion.div>
       </div>

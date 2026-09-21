@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 export function StickyProjectBar() {
@@ -27,7 +26,7 @@ export function StickyProjectBar() {
 
   return (
     <div
-      className={`fixed bottom-0 inset-x-0 z-30 bg-white border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-all duration-500 ${
+      className={`fixed bottom-0 inset-x-0 z-30 bg-black/95 backdrop-blur-xl border-t border-gold/30 shadow-[0_-8px_30px_rgba(0,0,0,0.45)] transition-all duration-500 ${
         show ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none"
       }`}
     >
@@ -51,13 +50,13 @@ export function StickyProjectBar() {
             </div>
           </div>
         </div>
-        <Link
-          to="/eoi"
-          className="shrink-0 px-3 md:px-6 py-1.5 md:py-2.5 text-[10.5px] md:text-[13px] font-semibold rounded-md text-white shadow-gold hover:brightness-110 transition whitespace-nowrap"
+        <a
+          href="#contact"
+          className="shrink-0 px-3 md:px-6 py-1.5 md:py-2.5 text-[10.5px] md:text-[13px] font-semibold rounded-md text-black shadow-gold hover:brightness-110 transition whitespace-nowrap"
           style={{ background: "var(--accent-red)" }}
         >
-          Book Your Unit · ₹5L Token
-        </Link>
+          See Website Price
+        </a>
       </div>
     </div>
   );

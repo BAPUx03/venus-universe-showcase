@@ -90,7 +90,7 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
               </span>
             </div>
             <p className="mt-2 text-[12px] text-ivory/60 leading-relaxed">
-              Kindly schedule a private viewing in advance — our concierge will confirm your slot within 2 hours.
+              Share your preferred time and our concierge will coordinate the project walkthrough with you.
             </p>
           </div>
         </div>
@@ -119,7 +119,7 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="sm:col-span-2 mt-1 inline-flex items-center justify-center gap-2 py-3.5 bg-gradient-gold text-white font-semibold uppercase tracking-[0.22em] text-[12px] shadow-gold hover:brightness-110 disabled:opacity-60 transition"
+              className="sm:col-span-2 mt-1 inline-flex items-center justify-center gap-2 py-3.5 bg-gradient-gold text-black font-semibold uppercase tracking-[0.22em] text-[12px] shadow-gold hover:brightness-110 disabled:opacity-60 transition"
             >
               <Send size={14} /> {status === "sending" ? "Sending…" : "Send Enquiry"}
             </button>

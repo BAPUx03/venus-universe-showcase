@@ -70,7 +70,7 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
     ],
     faq: [
       { q: "Where is The Universe by Venus located?", a: "It is in Nehru Nagar, central Ahmedabad, with access to CG Road, Ashram Road, Paldi and IIM-A." },
-      { q: "What is the status of The Universe by Venus?", a: "It is newly launched and under construction. Pre-booking is open with a fully refundable ₹5,00,000 Expression of Interest." },
+      { q: "What is the status of The Universe by Venus?", a: "The project is live and under construction. Current pricing, availability and floor plans are shared directly by the sales team." },
       { q: "Does the project include retail?", a: "Yes. The scheme is planned as ultra-luxury residences with grade-level high-street retail within the same development." },
     ],
     internalLink: { label: "Explore the project", to: "/" },
@@ -190,7 +190,7 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
         heading: "Ready-to-move versus new launch",
         paras: [
           "A ready-to-move home removes construction risk and lets you inspect the actual apartment, finishes, light and views before you commit. Venus Pashmina offers that certainty in Bodakdev — one of Ahmedabad's most sought-after western addresses, behind Rajpath Club and minutes from SG Highway.",
-          "The trade-off is pricing: completed inventory is usually priced at market, whereas a newly launched project such as The Universe by Venus in Nehru Nagar allows pre-launch pricing on a refundable Expression of Interest.",
+          "The trade-off is pricing: completed inventory is usually priced at market, whereas a newly launched project such as The Universe by Venus in Nehru Nagar may offer different construction-linked pricing; request the current official price sheet.",
         ],
       },
       {

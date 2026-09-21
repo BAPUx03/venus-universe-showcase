@@ -60,9 +60,11 @@ for (const pathname of paths) {
   titles.set(title, pathname);
 }
 
-const eoiHtml = await (await get("/eoi")).text();
-if (!/name=["']robots["'][^>]+content=["']noindex, follow["']/i.test(eoiHtml)) {
-  failures.push("/eoi must be noindex, follow");
+const eoiResponse = await get("/eoi");
+if (eoiResponse.status !== 301) {
+  failures.push(`/eoi must be a 301 redirect, received ${eoiResponse.status}`);
+} else if (eoiResponse.headers.get("location") !== "/#contact") {
+  failures.push(`/eoi must redirect to /#contact, received ${eoiResponse.headers.get("location")}`);
 }
 
 const notFound = await get("/__seo_not_found__");
@@ -73,4 +75,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`[seo] Validated ${paths.length} indexable URLs, /eoi noindex, and genuine 404 handling.`);
+console.log(`[seo] Validated ${paths.length} indexable URLs, the /eoi retirement redirect, and genuine 404 handling.`);

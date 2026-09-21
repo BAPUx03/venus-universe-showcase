@@ -60,18 +60,18 @@ export function LandingPage({ config }: { config: LandingConfig }) {
                 </p>
               ))}
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  to="/eoi"
-                  className="px-6 py-3 rounded-md text-white font-semibold text-[13px] shadow-gold hover:brightness-110 transition"
+                <a
+                  href="#contact"
+                  className="px-6 py-3 rounded-md text-black font-semibold text-[13px] shadow-gold hover:brightness-110 transition"
                   style={{ background: "var(--accent-red)" }}
                 >
-                  Pre-Book · ₹5L Refundable EOI
-                </Link>
+                  See Website Price
+                </a>
                 <a
                   href="#contact"
                   className="px-6 py-3 rounded-md bg-white/10 backdrop-blur border border-white/25 text-white font-medium text-[13px] hover:bg-white/20 transition"
                 >
-                  Book Site Visit
+                  Explore Residences
                 </a>
               </div>
             </motion.div>

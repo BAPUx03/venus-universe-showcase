@@ -117,12 +117,12 @@ export function OtpModal({ open, phone, onClose, onVerified }: Props) {
 
   return (
     <div role="dialog" aria-modal="true" className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-4">
-      <div className="absolute inset-0 bg-white" onClick={onClose} />
-      <div className="relative w-full max-w-[440px] bg-white rounded-2xl shadow-2xl overflow-hidden border border-[oklch(0.92_0.02_25)]">
+      <div className="absolute inset-0 bg-black/85 backdrop-blur-md" onClick={onClose} />
+      <div className="relative w-full max-w-[440px] bg-background rounded-2xl shadow-2xl overflow-hidden border border-gold/35">
         {onClose && (
           <button
             onClick={onClose}
-            className="absolute top-3 right-3 w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-black/5 text-foreground/60"
+            className="absolute top-3 right-3 w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-white/5 text-foreground/60"
             aria-label="Close"
           >
             <X size={16} />
@@ -134,7 +134,7 @@ export function OtpModal({ open, phone, onClose, onVerified }: Props) {
             className="mx-auto w-14 h-14 rounded-full inline-flex items-center justify-center mb-4"
             style={{ background: "linear-gradient(135deg, var(--accent-red), var(--accent-red-deep))" }}
           >
-            <ShieldCheck className="text-white" size={26} />
+            <ShieldCheck className="text-black" size={26} />
           </div>
           <h3 className="font-display text-xl font-bold text-foreground">Verify your mobile</h3>
           <p className="mt-1.5 text-[13px] text-foreground/60 inline-flex items-center justify-center gap-1.5">
@@ -165,7 +165,7 @@ export function OtpModal({ open, phone, onClose, onVerified }: Props) {
                         inputsRef.current[i - 1]?.focus();
                       }
                     }}
-                    className="w-12 h-14 sm:w-14 sm:h-16 text-center text-xl font-semibold border-2 border-[oklch(0.9_0.02_25)] rounded-lg focus:outline-none focus:border-[var(--accent-red)] focus:ring-2 focus:ring-[oklch(0.65_0.21_25/0.2)] transition disabled:opacity-60"
+                    className="w-12 h-14 sm:w-14 sm:h-16 bg-input text-center text-xl font-semibold border-2 border-border rounded-lg focus:outline-none focus:border-[var(--accent-red)] focus:ring-2 focus:ring-gold/20 transition disabled:opacity-60"
                   />
                 ))}
               </div>

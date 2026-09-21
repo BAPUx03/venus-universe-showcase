@@ -19,14 +19,13 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { Footer } from "@/components/site/Footer";
 
 import { StickyProjectBar } from "@/components/site/StickyProjectBar";
-import { EoiSection } from "@/components/site/EoiSection";
 import { LeadGate } from "@/components/site/LeadGate";
 import { FAQ } from "@/components/site/FAQ";
 import { Showcase3D } from "@/components/site/Showcase3D";
 import { DesignTeam } from "@/components/site/DesignTeam";
 import { NriSection } from "@/components/site/NriSection";
 import { HERO_VIDEO_URL } from "@/lib/media";
-import heroTower from "@/assets/hero-tower.webp";
+import { PREMIUM_IMAGES } from "@/lib/premiumImages";
 import { SOCIAL_IMAGES, PRIMARY_SOCIAL_IMAGE } from "@/lib/seo/socialImages";
 
 
@@ -166,12 +165,12 @@ export const Route = createFileRoute("/")({
       mainEntity: [
         { "@type": "Question", name: "What configurations are available at The Universe by Venus?", acceptedAnswer: { "@type": "Answer", text: "The approved brochure presents premium 4 BHK residences across Blocks A–J, with RERA carpet areas from approximately 1,546 to 2,459 sq ft. Larger formats are subject to official availability." } },
         { "@type": "Question", name: "Where is The Universe by Venus located?", acceptedAnswer: { "@type": "Answer", text: "The Universe by Venus is located in Nehrunagar, Ahmedabad, with access to CG Road, Ashram Road, Paldi and IIM Ahmedabad." } },
-        { "@type": "Question", name: "Is booking open?", acceptedAnswer: { "@type": "Answer", text: "Yes. Pre-booking at Venus Universe is officially open and the site office in Nehrunagar welcomes visitors every day." } },
+        { "@type": "Question", name: "Is the project live?", acceptedAnswer: { "@type": "Answer", text: "Yes. The Universe by Venus is live, and the sales gallery in Nehrunagar welcomes enquiries every day." } },
         { "@type": "Question", name: "Who designed The Universe by Venus?", acceptedAnswer: { "@type": "Answer", text: "Architecture is by Hafeez Contractor, principal landscape design by SWA Group, interiors by Hirsch Bedner Associates and lighting by LET Design, Dubai." } },
         { "@type": "Question", name: "Can NRI buyers explore The Universe by Venus remotely?", acceptedAnswer: { "@type": "Answer", text: "NRI and OCI buyers can request a video walkthrough and an international callback. Legal, tax, FEMA and Power of Attorney decisions should be confirmed with independent advisors." } },
         { "@type": "Question", name: "What amenities are available?", acceptedAnswer: { "@type": "Answer", text: "A 2.2 acre landscaped podium, grand clubhouse, swimming pool, gymnasium, kids' play area, gardens, sports courts, wellness lounge and guest suite across the 7-acre development." } },
         { "@type": "Question", name: "What is the RERA number?", acceptedAnswer: { "@type": "Answer", text: "Venus Universe is RERA-registered under registration number MAA17082/080726/311232. Full RERA details are shared with prospective buyers on request." } },
-        { "@type": "Question", name: "What is the starting price?", acceptedAnswer: { "@type": "Answer", text: "Pricing is shared on request. Submit the fully refundable ₹5,00,000 Expression of Interest, or connect with our sales team for the current price list and pre-launch offers." } },
+        { "@type": "Question", name: "What is the starting price?", acceptedAnswer: { "@type": "Answer", text: "Current block-wise pricing is shared on request through the website enquiry form or directly by the sales team." } },
       ],
     };
 
@@ -220,7 +219,7 @@ export const Route = createFileRoute("/")({
       meta,
       links: [
         { rel: "canonical", href: (seo as { canonical?: string }).canonical || seo.siteUrl },
-        { rel: "preload", as: "image", href: heroTower },
+        { rel: "preload", as: "image", href: PREMIUM_IMAGES.arrival.src, imageSrcSet: PREMIUM_IMAGES.arrival.srcSet, imageSizes: "100vw" },
       ],
       scripts,
     };
@@ -276,7 +275,6 @@ function Index() {
         <Hero hero={content.hero} />
         <About about={content.about} />
         <Highlights items={content.highlights} />
-        <EoiSection eoi={content.eoi} />
         <MasterPlan data={content.masterPlan} whatsapp={content.contact.whatsapp} />
         <Showcase3D />
         <Residences items={content.residences} />

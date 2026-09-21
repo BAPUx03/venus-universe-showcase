@@ -61,9 +61,10 @@ const sitemapPaths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => 
   return url.pathname;
 });
 
-// Conversion and admin routes are deliberately absent from the sitemap but
-// still need real route HTML on a static deployment.
-const htmlPaths = [...new Set([...sitemapPaths, "/eoi", "/studio"])];
+// The admin route is deliberately absent from the sitemap but still needs real
+// route HTML on a static deployment. Retired URLs such as /eoi are served as
+// 301 redirects by netlify.toml, so they are not prerendered.
+const htmlPaths = [...new Set([...sitemapPaths, "/studio"])];
 
 for (const pathname of htmlPaths) {
   const response = await request(pathname);

@@ -34,6 +34,12 @@
   to = "/4bhk-nehrunagar-ahmedabad"
   status = 301
 
+# EOI / token booking is retired; old campaign links land on the price enquiry.
+[[redirects]]
+  from = "/eoi"
+  to = "/#contact"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

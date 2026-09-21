@@ -102,7 +102,7 @@ const SECTIONS = [
   { key: "hero", label: "Hero" },
   { key: "about", label: "About + Stats" },
   { key: "highlights", label: "Highlights" },
-  { key: "eoi", label: "EOI / Book Slot" },
+  { key: "eoi", label: "Website Price Enquiry" },
   { key: "masterPlan", label: "Master Plan" },
   { key: "residences", label: "Residences" },
   { key: "amenities", label: "Amenities" },
@@ -684,7 +684,7 @@ function EoiEditor({ value, onChange }: { value: SiteContent["eoi"]; onChange: (
   return (
     <div className="space-y-5">
       <div className="p-3 border border-gold/30 bg-gold/5 text-[12px] text-ivory/85">
-        Controls the EOI / "Secure Your Spot" section, the auto-popup, and the /eoi booking page.
+        Controls the website price enquiry messaging and optional campaign popup content.
       </div>
       <div className="grid md:grid-cols-2 gap-5">
         <Field label="Eyebrow"><TextInput value={value.eyebrow} onChange={(v) => set("eyebrow", v)} /></Field>
@@ -701,8 +701,8 @@ function EoiEditor({ value, onChange }: { value: SiteContent["eoi"]; onChange: (
         <Field label="Secondary CTA (video)"><TextInput value={value.ctaSecondary} onChange={(v) => set("ctaSecondary", v)} /></Field>
       </div>
       <div className="pt-4 border-t border-border">
-        <div className="text-[11px] uppercase tracking-[0.2em] text-gold mb-3">"What is EOI?" Video Card</div>
-        <Field label="Enable Video Card on /eoi page">
+        <div className="text-[11px] uppercase tracking-[0.2em] text-gold mb-3">Project Video Card</div>
+        <Field label="Enable Project Video Card">
           <label className="flex items-center gap-2 mt-1.5"><input type="checkbox" checked={value.videoEnabled ?? true} onChange={(e) => set("videoEnabled", e.target.checked)} className="w-4 h-4 accent-gold" /><span className="text-sm text-ivory/85">Show the video card & play button</span></label>
         </Field>
         <Field label="YouTube Video URL" hint="Paste full YouTube URL (e.g. https://youtube.com/watch?v=XXXX). Leave empty to hide.">
@@ -710,11 +710,11 @@ function EoiEditor({ value, onChange }: { value: SiteContent["eoi"]; onChange: (
         </Field>
         <div className="grid md:grid-cols-2 gap-5 mt-3">
           <Field label="Eyebrow Tag"><TextInput value={value.videoEyebrow ?? ""} onChange={(v) => set("videoEyebrow", v)} placeholder="Watch & Understand" /></Field>
-          <Field label="Heading"><TextInput value={value.videoHeading ?? ""} onChange={(v) => set("videoHeading", v)} placeholder="What is EOI?" /></Field>
+          <Field label="Heading"><TextInput value={value.videoHeading ?? ""} onChange={(v) => set("videoHeading", v)} placeholder="Discover The Universe by Venus" /></Field>
         </div>
         <Field label="Description"><TextArea value={value.videoDescription ?? ""} onChange={(v) => set("videoDescription", v)} rows={3} placeholder="Short description shown above the video..." /></Field>
         <div className="grid md:grid-cols-2 gap-5 mt-3">
-          <Field label="Play Button CTA Text"><TextInput value={value.videoCtaText ?? ""} onChange={(v) => set("videoCtaText", v)} placeholder="▶ Play Video — What is EOI?" /></Field>
+          <Field label="Play Button CTA Text"><TextInput value={value.videoCtaText ?? ""} onChange={(v) => set("videoCtaText", v)} placeholder="▶ Play Project Film" /></Field>
           <Field label="Modal / Tooltip Title"><TextInput value={value.videoTitle} onChange={(v) => set("videoTitle", v)} /></Field>
         </div>
       </div>
@@ -763,7 +763,7 @@ function EoiEditor({ value, onChange }: { value: SiteContent["eoi"]; onChange: (
       <div className="pt-4 border-t border-border">
         <div className="text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-3">Auto Popup (60% scroll + 30s)</div>
         <Field label="Enable Popup">
-          <label className="flex items-center gap-2 mt-1.5"><input type="checkbox" checked={value.popupEnabled} onChange={(e) => set("popupEnabled", e.target.checked)} className="w-4 h-4 accent-gold" /><span className="text-sm text-ivory/85">Show EOI popup automatically</span></label>
+          <label className="flex items-center gap-2 mt-1.5"><input type="checkbox" checked={value.popupEnabled} onChange={(e) => set("popupEnabled", e.target.checked)} className="w-4 h-4 accent-gold" /><span className="text-sm text-ivory/85">Show price enquiry popup automatically</span></label>
         </Field>
         <Field label="Popup Title"><TextInput value={value.popupTitle} onChange={(v) => set("popupTitle", v)} /></Field>
         <Field label="Popup Subtitle"><TextArea value={value.popupSubtitle} onChange={(v) => set("popupSubtitle", v)} rows={2} /></Field>

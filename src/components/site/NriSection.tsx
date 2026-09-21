@@ -35,7 +35,7 @@ export function NriSection() {
     >
       <div className="grid gap-4 md:grid-cols-3">
         {BENEFITS.map(({ icon: Icon, title, description }) => (
-          <article key={title} className="luxe-border bg-white p-5 sm:p-6">
+          <article key={title} className="luxe-border bg-card p-5 sm:p-6">
             <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/10 text-gold">
               <Icon size={20} />
             </span>
@@ -45,7 +45,7 @@ export function NriSection() {
         ))}
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 rounded-xl border border-border bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="mt-6 flex flex-col gap-3 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div className="flex min-w-0 items-start gap-3">
           <Globe2 className="mt-0.5 shrink-0 text-gold" size={22} />
           <div>
@@ -58,7 +58,7 @@ export function NriSection() {
         <Link
           to="/insights/$slug"
           params={{ slug: "nri-guide-buying-luxury-property-ahmedabad" }}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-gold px-5 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-white"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-gold px-5 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-black"
         >
           Read the NRI guide <ArrowRight size={15} />
         </Link>

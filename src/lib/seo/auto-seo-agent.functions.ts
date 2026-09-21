@@ -15,7 +15,6 @@ const TARGET_KEYWORDS = [
 
 const INTERNAL_PATHS = [
   { path: "/", label: "Home" },
-  { path: "/eoi", label: "Expression of Interest" },
 ];
 
 type Row = Record<string, string>;

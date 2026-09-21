@@ -76,7 +76,7 @@ export function LayoutRequest({ whatsapp = WHATSAPP, bare = false }: { whatsapp?
               <p className="mt-2 max-w-md text-ivory/70 text-sm leading-relaxed">
                 Our sales team will reach out on WhatsApp with the complete unit plans, master layout and a guided walkthrough.
               </p>
-              <span className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-gradient-gold text-white font-semibold uppercase tracking-[0.22em] text-[11.5px] shadow-gold group-hover:brightness-110 transition">
+              <span className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-gradient-gold text-black font-semibold uppercase tracking-[0.22em] text-[11.5px] shadow-gold group-hover:brightness-110 transition">
                 <MessageCircle size={14} /> View Layout
               </span>
             </div>
@@ -120,7 +120,7 @@ export function LayoutRequest({ whatsapp = WHATSAPP, bare = false }: { whatsapp?
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-gradient-gold text-white font-semibold uppercase tracking-[0.22em] text-[12px] shadow-gold hover:brightness-110 transition"
+            className="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-gradient-gold text-black font-semibold uppercase tracking-[0.22em] text-[12px] shadow-gold hover:brightness-110 transition"
           >
             <MessageCircle size={14} /> Request Unit Plans
           </button>
@@ -173,7 +173,7 @@ export function LayoutRequest({ whatsapp = WHATSAPP, bare = false }: { whatsapp?
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 bg-gradient-gold text-white font-semibold uppercase tracking-[0.22em] text-[12px] shadow-gold hover:brightness-110 transition"
+                className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 bg-gradient-gold text-black font-semibold uppercase tracking-[0.22em] text-[12px] shadow-gold hover:brightness-110 transition"
               >
                 <MessageCircle size={16} /> Chat on WhatsApp
               </a>
