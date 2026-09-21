@@ -34,7 +34,7 @@ export function Residences({ items }: { items: SiteContent["residences"] }) {
       <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
         {items.map((r, i) => (
           <motion.div
-            key={r.type}
+            key={`${r.title}-${i}`}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
