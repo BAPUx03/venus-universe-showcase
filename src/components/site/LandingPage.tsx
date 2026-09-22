@@ -13,6 +13,7 @@ import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { FAQ } from "@/components/site/FAQ";
+import { InsightsTeaser } from "@/components/site/InsightsTeaser";
 import { LeadGate } from "@/components/site/LeadGate";
 import { DesignTeam } from "@/components/site/DesignTeam";
 import { NriSection } from "@/components/site/NriSection";
@@ -92,6 +93,7 @@ export function LandingPage({ config }: { config: LandingConfig }) {
           title={<>{config.breadcrumbLabel} — Frequently Asked Questions</>}
           intro={`Verified project information about ${config.breadcrumbLabel} at The Universe by Venus in Nehrunagar.`}
         />
+        <InsightsTeaser />
         <Contact contact={content.contact} />
 
         {/* Page-end content section: portfolio context + diligence copy */}

@@ -3,6 +3,7 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 import appCss from "../styles.css?url";
 import { PRIMARY_SOCIAL_IMAGE } from "@/lib/seo/socialImages";
 import { AntiInspect } from "@/components/site/AntiInspect";
+import { MetaPixel } from "@/components/site/MetaPixel";
 
 const ROOT_SOCIAL_IMAGE = PRIMARY_SOCIAL_IMAGE;
 
@@ -89,6 +90,7 @@ function RootComponent() {
   return (
     <>
       <AntiInspect />
+      <MetaPixel />
       <Outlet />
     </>
   );

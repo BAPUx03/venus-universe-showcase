@@ -26,6 +26,7 @@ import { DesignTeam } from "@/components/site/DesignTeam";
 import { NriSection } from "@/components/site/NriSection";
 import { HERO_VIDEO_URL } from "@/lib/media";
 import { EoiSection } from "@/components/site/EoiSection";
+import { InsightsTeaser } from "@/components/site/InsightsTeaser";
 import { PREMIUM_IMAGES } from "@/lib/premiumImages";
 import { SOCIAL_IMAGES, PRIMARY_SOCIAL_IMAGE } from "@/lib/seo/socialImages";
 
@@ -212,9 +213,8 @@ export const Route = createFileRoute("/")({
     if (s.gtmId) {
       scripts.push({ children: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${s.gtmId}');` });
     }
-    if (s.facebookPixelId) {
-      scripts.push({ children: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${s.facebookPixelId}');fbq('track','PageView');` });
-    }
+    // Meta Pixel is loaded site-wide by <MetaPixel /> in __root.tsx (see there
+    // for why it can't live in this route's head() alone).
 
     return {
       meta,
@@ -292,6 +292,7 @@ function Index() {
         <DesignTeam />
         <NriSection />
         <FAQ />
+        <InsightsTeaser />
         <Contact contact={content.contact} />
       </main>
       <Footer brand={content.brand.name} contact={content.contact} rera={content.brand.rera} />
