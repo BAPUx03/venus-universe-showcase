@@ -4,6 +4,7 @@ import { defaultContent } from "@/content/defaultContent";
 import { LANDING_SLUGS } from "@/lib/seo/landingPages";
 import { INSIGHT_SLUGS } from "@/content/insights";
 import { INSIGHTS } from "@/content/insights";
+import { INSIGHT_CATEGORY_SLUGS, postsInCategory } from "@/content/insightCategories";
 import { PROJECT_SLUGS, PROJECT_HUB_SLUG } from "@/lib/seo/venusProjects";
 
 // Update this only after a meaningful change to the homepage or landing-page
@@ -23,16 +24,23 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = [
           { loc: `${base}/`, lastmod: SITE_CONTENT_LAST_MODIFIED },
           ...LANDING_SLUGS.map((s) => ({ loc: `${base}/${s}`, lastmod: SITE_CONTENT_LAST_MODIFIED })),
-          { loc: `${base}/${PROJECT_HUB_SLUG}`, lastmod: "2026-09-08" },
-          ...PROJECT_SLUGS.map((s) => ({ loc: `${base}/projects/${s}`, lastmod: "2026-09-08" })),
+          { loc: `${base}/${PROJECT_HUB_SLUG}`, lastmod: "2026-09-22" },
+          ...PROJECT_SLUGS.map((s) => ({ loc: `${base}/projects/${s}`, lastmod: "2026-09-22" })),
           {
             loc: `${base}/insights`,
             lastmod: INSIGHT_SLUGS.reduce((latest, slug) => {
               const post = INSIGHTS[slug];
               const date = post.updated ?? post.date;
               return date > latest ? date : latest;
-            }, "1970-01-01"),
+            }, "2026-09-22"),
           },
+          ...INSIGHT_CATEGORY_SLUGS.filter((slug) => postsInCategory(slug).length > 1).map((slug) => ({
+            loc: `${base}/insights/category/${slug}`,
+            lastmod: postsInCategory(slug).reduce((latest, post) => {
+              const date = post.updated ?? post.date;
+              return date > latest ? date : latest;
+            }, "2026-09-22"),
+          })),
           ...INSIGHT_SLUGS.map((s) => ({
             loc: `${base}/insights/${s}`,
             lastmod: INSIGHTS[s].updated ?? INSIGHTS[s].date,

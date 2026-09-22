@@ -137,6 +137,30 @@ html {
   ::-webkit-scrollbar-track { background: var(--surface-2); }
   ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 8px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--accent-red); }
+
+  /* ─────────── Casual-copy deterrents ───────────
+     Selection is disabled by default on visual/design chrome, but explicitly
+     re-enabled for text content, form fields and anything accessibility
+     tools need to read/copy. This is a UX deterrent only, not security. */
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  p, span, li, td, th, blockquote, figcaption, address, time, label,
+  h1, h2, h3, h4, h5, h6,
+  input, textarea, select, option, [contenteditable="true"],
+  [data-selectable="true"], .selectable {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+  img, svg, video {
+    -webkit-user-drag: none;
+    user-drag: none;
+    -webkit-touch-callout: none;
+    pointer-events: auto;
+  }
 }
 
 /* ─────────── Utilities ─────────── */

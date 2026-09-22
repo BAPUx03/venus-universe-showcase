@@ -38,7 +38,7 @@ const faqs = [
   },
 ];
 
-export function FAQ({ items, title, intro }: { items?: { q: string; a: string }[]; title?: ReactNode; intro?: string } = {}) {
+export function FAQ({ items, title, intro, ctaLabel = "Book Your Site Visit · Limited Pre-Booking Slots" }: { items?: { q: string; a: string }[]; title?: ReactNode; intro?: string; ctaLabel?: string } = {}) {
   const list = items && items.length ? items : faqs;
   return (
     <Section
@@ -67,7 +67,7 @@ export function FAQ({ items, title, intro }: { items?: { q: string; a: string }[
             className="inline-block px-8 py-4 rounded-md text-black font-semibold text-sm shadow-gold hover:brightness-110 transition"
             style={{ background: "var(--accent-red)" }}
           >
-            Book Your Site Visit · Limited Pre-Booking Slots
+            {ctaLabel}
           </a>
         </div>
       </div>

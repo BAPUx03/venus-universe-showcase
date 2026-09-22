@@ -259,9 +259,13 @@ function Index() {
     }
   }, [loaderData?.siteMode, savedMode]);
 
-  // Default to coming_soon shell while unknown — better to briefly show white
-  // than to flash the full site.
-  if (resolvedMode !== "site") {
+  // Wait for the actual mode before mounting the gate. A temporary loading
+  // state must not start the visitor's lead-gate timer.
+  if (resolvedMode === null) {
+    return <div className="fixed inset-0 bg-background" aria-busy="true" />;
+  }
+
+  if (resolvedMode === "coming_soon") {
     return (
       <div className="fixed inset-0 overflow-hidden bg-background">
         <LeadGate mode="coming_soon" />

@@ -6,6 +6,7 @@
  */
 
 import heroTower from "@/assets/hero-tower.webp";
+import { RESEARCHED_INSIGHTS } from "./researchedInsights";
 
 export interface InsightBlock {
   type: "h2" | "p" | "ul";
@@ -26,6 +27,9 @@ export interface InsightPost {
   excerpt: string;
   body: InsightBlock[];
   faq?: Array<{ q: string; a: string }>;
+  heroImage?: string;
+  relatedProject?: string;
+  sources?: Array<{ label: string; url: string }>;
 }
 
 const BASE = "https://venusuniverse.in";
@@ -53,9 +57,9 @@ export const INSIGHTS: Record<string, InsightPost> = {
       { type: "p", text: "Unlike newer peripheral corridors, Nehrunagar is already surrounded by the amenities families actually use day to day:" },
       { type: "ul", items: ["Leading hospitals such as Shalby, Sterling and CIMS within minutes", "Established schools and universities in the immediate catchment", "The city's most recognised retail, dining and hospitality on CG Road and S.G. Highway", "Fast connections to the airport, railway station and the wider ring-road network"] },
       { type: "h2", text: "The scarcity that drives premiums" },
-      { type: "p", text: "Central Ahmedabad is largely built out. Large, contiguous land parcels suitable for a landmark gated community almost never come to market here, so genuinely new ultra-luxury supply is thin. When it does arrive, it tends to set the benchmark for the micro-market rather than compete on price — which is what supports long-term appreciation for early buyers." },
+      { type: "p", text: "New large developments in central Ahmedabad can be difficult to compare with older homes. Check the approved plan, usable area and full price for each shortlisted unit. No location guarantees appreciation." },
       { type: "h2", text: "Who Nehrunagar suits" },
-      { type: "p", text: "End-users upgrading within west Ahmedabad, business owners and professionals who value a central base, and NRIs seeking a low-maintenance, appreciating asset in a proven location all gravitate here. For each, the appeal is the same: a central address that is unlikely to be replicated." },
+      { type: "p", text: "Households upgrading within west Ahmedabad may value a central address, but the choice still depends on everyday travel, usable layout, maintenance and total cost." },
       { type: "h2", text: "Where Venus Universe fits" },
       { type: "p", text: "The Universe by Venus is a 10-block development in Nehrunagar with brochure-confirmed 4 BHK plans, architecture by Hafeez Contractor, principal landscape design by SWA Group and interiors by HBA. Larger formats must be confirmed against current official availability." },
     ],
@@ -128,7 +132,7 @@ export const INSIGHTS: Record<string, InsightPost> = {
       { type: "h2", text: "Repatriation, briefly" },
       { type: "p", text: "Sale proceeds are generally repatriable within FEMA limits, subject to the funds having come through proper channels and applicable taxes being paid. Because the details depend on your residency and how you funded the purchase, plan this with a chartered accountant early." },
       { type: "h2", text: "A central Ahmedabad option" },
-      { type: "p", text: "Venus Universe in Nehrunagar is a natural fit for NRI buyers: a central, appreciating address, a globally benchmarked design team, RERA registration, and a sales team that supports remote enquiries and documentation." },
+      { type: "p", text: "The Universe by Venus in Nehru Nagar may be worth a remote shortlist because the developer lists its design team and project details. Confirm video-viewing and documentation arrangements with the sales team." },
     ],
     faq: [
       { q: "Can NRIs buy an apartment in Ahmedabad?", a: "Yes. NRIs and OCIs can freely buy residential property such as apartments and penthouses in India under FEMA; only agricultural land, plantations and farmhouses are restricted." },
@@ -139,66 +143,63 @@ export const INSIGHTS: Record<string, InsightPost> = {
 
   "stamp-duty-tds-nri-tax-guide-ahmedabad-property": {
     slug: "stamp-duty-tds-nri-tax-guide-ahmedabad-property",
-    title: "Stamp Duty, TDS & Tax Guide for Ahmedabad Property (2026)",
-    h1: "Stamp Duty, TDS & Tax Guide for Property Buyers in Ahmedabad",
-    description: "Essential tax guide for luxury property buyers and NRIs in Ahmedabad — Stamp Duty (4.9%), Section 195 TDS (20%), capital gains, and FEMA rules.",
-    keywords: "stamp duty Ahmedabad 2026, TDS rate property purchase NRI India, Section 195 TDS NRI property, property tax Ahmedabad, NRI property tax Gujarat",
+    title: "Ahmedabad Property Tax and Document Checklist",
+    h1: "Ahmedabad property purchase: tax and document checklist",
+    description: "Understand which tax, registration and property documents to verify for an Ahmedabad purchase, with links to the official government portals.",
+    keywords: "Ahmedabad property tax checklist, Gujarat stamp duty verification, property TDS India, Ahmedabad registration documents",
     category: "Tax & Legal",
     date: "2026-07-22",
-    readMins: 7,
-    excerpt: "Navigating stamp duty, registration charges, Section 195 TDS for NRIs, and GST on under-construction property in Gujarat. Here is your complete 2026 tax handbook.",
+    updated: "2026-09-22",
+    readMins: 5,
+    excerpt: "A practical checklist for checking stamp duty, tax treatment and the paperwork for a property purchase without relying on stale rate tables.",
+    sources: [
+      { label: "Income Tax Department", url: "https://www.incometax.gov.in/iec/foportal/" },
+      { label: "CBIC GST rates", url: "https://cbic-gst.gov.in/gst-goods-services-rates.html" },
+      { label: "Gujarat Revenue Department", url: "https://revenuedepartment.gujarat.gov.in/" },
+    ],
     body: [
-      { type: "p", text: "Purchasing a high-value residence in central Ahmedabad involves specific statutory taxes and compliance requirements. Whether you are a resident buying in Nehrunagar or an NRI investing from abroad, here is a breakdown of stamp duty, TDS, and registration charges in 2026." },
-      { type: "h2", text: "1. Stamp Duty & Registration Charges in Gujarat" },
-      { type: "p", text: "In Gujarat, stamp duty for residential property transactions is 4.9% of the agreement value (or Jantara rate, whichever is higher). A 1% concession applies for female buyers, bringing stamp duty down to 3.9%. In addition, a 1% registration fee is payable to the Sub-Registrar of Assurances." },
-      { type: "h2", text: "2. Section 195 TDS for NRI Sellers & Buyers" },
-      { type: "p", text: "When buying property from an NRI, the resident buyer is required to deduct Tax Deducted at Source (TDS) under Section 195 of the Income Tax Act. For long-term capital gains, the base TDS rate is 20% plus applicable surcharge and health/education cess. Buyers must obtain a TAN (Tax Deduction Account Number) and deposit the withheld tax within statutory timelines." },
-      { type: "h2", text: "3. GST on Under-Construction Luxury Property" },
-      { type: "p", text: "For under-construction residential properties outside the affordable category, GST is levied at an effective rate of 5% without Input Tax Credit (ITC). Completed properties with an issued Occupancy Certificate (OC) are exempt from GST." },
-      { type: "h2", text: "4. FEMA Compliance & Repatriation for NRIs" },
-      { type: "p", text: "NRIs and OCI cardholders buying residential apartments in Ahmedabad can freely fund transactions via NRE or NRO banking channels. Repatriation of sale proceeds is permitted up to USD 1 million per financial year under RBI guidelines, subject to tax compliance." },
+      { type: "p", text: "The total cost of an Ahmedabad property purchase depends on the agreement, buyer and seller status, project stage and applicable state and central rules. Ask your conveyancing lawyer and tax adviser to calculate current charges for your specific transaction before signing or paying a booking amount." },
+      { type: "h2", text: "Get a written cost sheet" },
+      { type: "p", text: "Request a unit-specific cost sheet showing the agreement value, stamp duty basis, registration, any applicable GST, parking, club, corpus and maintenance amounts. Check which figures are estimates and when each amount is payable. The final calculation should use the rules in force on your registration date." },
+      { type: "h2", text: "Check the transaction's tax treatment" },
+      { type: "p", text: "Tax treatment can differ between an under-construction sale and a completed property, and between a resident and non-resident seller. If tax must be withheld from a payment, the applicable provision, rate and filing process need transaction-specific advice. Verify current instructions on the Income Tax Department and CBIC portals rather than copying a fixed percentage from an older article." },
+      { type: "h2", text: "Review the documents behind the numbers" },
+      { type: "ul", items: ["The signed agreement and the exact unit's approved plan and area statement", "Seller or developer authority to sell, title documents and encumbrance checks", "Project registration and current disclosures where RERA applies", "Applicable completion or occupancy documents for a ready building", "A written statement of taxes, statutory charges, maintenance and payment deadlines"] },
+      { type: "p", text: "For an NRI transaction, also confirm the permitted payment route, source-of-funds documents and any remittance requirements with the bank and a qualified adviser. Keep the final tax computation and payment receipts with the registered agreement." },
     ],
     faq: [
-      { q: "What is the stamp duty on a ₹10 Crore property in Ahmedabad?", a: "Stamp duty in Gujarat is 4.9% (₹49 Lakhs) plus 1% registration fee (₹10 Lakhs). For female sole buyers, a 1% stamp duty concession applies." },
-      { q: "What is the TDS rate when buying property from an NRI in India?", a: "TDS under Section 195 is 20% plus applicable surcharge and 4% cess on long-term capital gains, unless a lower deduction certificate is obtained from the Income Tax department." },
-      { q: "Is GST applicable on Venus Universe apartments?", a: "As an under-construction luxury residential development, applicable GST is 5% effective rate on unit agreement value." },
+      { q: "How do I find current stamp duty for a Gujarat purchase?", a: "Ask the registering professional for a transaction-specific calculation and verify the current Gujarat government schedule before signing." },
+      { q: "Is the same TDS rule used for every seller?", a: "No. The seller's tax residency and the transaction facts affect the applicable rule. Obtain current advice before making payment." },
+      { q: "What should an under-construction buyer check?", a: "Request the complete cost sheet, tax treatment, approved plan, RERA disclosures and construction-linked payment schedule for the exact unit." },
     ],
   },
 
   "4bhk-price-carpet-area-nehrunagar-ahmedabad": {
     slug: "4bhk-price-carpet-area-nehrunagar-ahmedabad",
-    title: "4 BHK Price & Carpet Area in Nehrunagar, Ahmedabad",
-    h1: "4 BHK Price and Carpet Area in Nehrunagar, Ahmedabad (2026)",
-    description:
-      "What a luxury 4 BHK in Nehrunagar actually costs in 2026 — carpet area vs super built-up, price bands, and the charges buyers forget to budget for.",
-    keywords:
-      "4 BHK price Nehrunagar, luxury 4 BHK Nehrunagar Ahmedabad, 4 BHK carpet area Ahmedabad, 4 BHK flat price Ahmedabad, RERA carpet area Nehrunagar",
+    title: "4 BHK Carpet Area and Price Checklist: Nehrunagar",
+    h1: "Comparing 4 BHK carpet area and total price in Nehrunagar",
+    description: "How to compare 4 BHK layouts in Nehrunagar using RERA carpet area, unit-specific price sheets and a complete cost checklist.",
+    keywords: "4 BHK price Nehrunagar, 4 BHK carpet area Ahmedabad, RERA carpet area Nehrunagar, Nehrunagar apartment cost",
     category: "Buyer Guide",
     date: "2026-08-18",
-    readMins: 7,
-    excerpt:
-      "Carpet area, price bands and the hidden line items — a practical breakdown of what a luxury 4 BHK in Nehrunagar costs and how to compare two projects fairly.",
+    updated: "2026-09-22",
+    readMins: 5,
+    excerpt: "Compare approved usable area, layout and the full unit cost without relying on unsourced market price bands.",
+    sources: [{ label: "Venus Infra ? The Universe by Venus", url: "https://www.venusinfra.in/projects/the-universe" }],
     body: [
-      { type: "p", text: "Nehrunagar is one of the few central Ahmedabad addresses where a brand-new 4 BHK is even possible, and that scarcity shapes pricing. Before comparing two projects, it helps to separate what you are actually buying — RERA carpet area — from the marketing number most brochures still lead with." },
-      { type: "h2", text: "Carpet area is the only number worth comparing" },
-      { type: "p", text: "RERA carpet area is the usable floor area within the walls of your apartment, excluding the shaft, balcony and open terrace. Super built-up area adds a share of lobbies, staircases and amenities, and two developers can load it very differently. A 3,400 sq ft super built-up 4 BHK in one project can be smaller in real terms than a 3,100 sq ft one in another." },
-      { type: "p", text: "At The Universe by Venus, the approved brochure documents block-specific 4 BHK RERA carpet areas from approximately 1,546 to 2,459 sq ft, with utility, wash and balcony areas stated separately. That separation is what lets you compare plans honestly." },
-      { type: "h2", text: "What a luxury 4 BHK in Nehrunagar costs" },
-      { type: "p", text: "Pricing in this micro-market is driven by carpet area, block position, floor level and view rather than a single rate card. Broad bands buyers should expect for genuinely premium 4 BHK stock in central Ahmedabad in 2026:" },
-      { type: "ul", items: ["Entry premium 4 BHK: around ₹5 Crore to ₹7 Crore", "Larger carpet or better-positioned blocks: about ₹7 Crore to ₹10 Crore", "Top-floor and combined-unit formats: ₹10 Crore and above, subject to availability", "Rate premiums of 3–8% are common for higher floors and unobstructed podium or skyline views"] },
-      { type: "p", text: "These are indicative bands for planning, not a quotation. Current pricing at any project must be confirmed on the official price sheet." },
-      { type: "h2", text: "Costs buyers forget to budget" },
-      { type: "p", text: "The agreement value is not the landed cost. Add stamp duty of 4.9% in Gujarat (3.9% for a female sole buyer), 1% registration, 5% GST on under-construction property, plus car parking, club membership, corpus and maintenance deposits. On a ₹7 Crore home these can add well over ₹75 Lakhs." },
-      { type: "h2", text: "A five-point checklist before you proceed" },
-      { type: "ul", items: ["Ask for the RERA carpet-area statement for the exact unit, not the block average", "Compare price per sq ft on carpet area across shortlisted projects", "Read the payment schedule and check what is construction-linked", "Confirm the RERA registration number and approved plan for that block", "Get the full charge sheet — parking, club, corpus, maintenance, GST — in writing"] },
-      { type: "h2", text: "Where Venus Universe sits" },
-      { type: "p", text: "The Universe by Venus is a live ten-block RERA-registered development in Nehrunagar with architecture by Hafeez Contractor, principal landscape design by SWA Group and interiors by HBA. Current pricing and larger-format availability must be confirmed with the sales team." },
+      { type: "p", text: "A headline apartment price is only useful when paired with the exact unit's layout and complete cost sheet. Two 4 BHK homes can have different usable space, balconies, views, parking and payment schedules. Start with documents for the units actually available." },
+      { type: "h2", text: "Compare the area statement" },
+      { type: "p", text: "Request the approved unit plan and RERA carpet-area statement. Check whether balcony, wash, utility and staff areas are shown separately. Work through actual room dimensions and circulation; a larger marketed area does not automatically mean a more useful plan." },
+      { type: "h2", text: "Build the full price comparison" },
+      { type: "ul", items: ["Unit price and any floor or view premium", "Parking, club and corpus charges", "Stamp duty, registration and any applicable GST calculated for the transaction", "Maintenance deposit and recurring charges", "Payment milestones, cancellation terms and handover schedule"] },
+      { type: "p", text: "Ask for a dated written quotation. Ahmedabad prices change with the specific inventory and cannot be stated reliably as a single neighbourhood band. For The Universe by Venus, request the current block-wise inventory and approved area statement directly." },
+      { type: "h2", text: "Visit with a comparison sheet" },
+      { type: "p", text: "Record the exact block, floor, orientation, usable dimensions, parking and likely daily route for each option. Confirm whether an advertised view is shown in the approved site plan. This makes the decision about the home you will occupy rather than a promotional rate per square foot." },
     ],
     faq: [
-      { q: "What is the price of a 4 BHK in Nehrunagar, Ahmedabad?", a: "Premium new-build 4 BHK homes in Nehrunagar generally fall in the ₹5 Crore to ₹10 Crore band in 2026, depending on carpet area, block, floor and view. Confirm current pricing on the official price sheet." },
-      { q: "How much carpet area does a luxury 4 BHK offer?", a: "At The Universe by Venus, brochure-listed 4 BHK RERA carpet areas range from approximately 1,546 to 2,459 sq ft, with utility, wash and balcony areas stated separately." },
-      { q: "What is the difference between carpet area and super built-up area?", a: "Carpet area is usable area within your apartment walls as defined by RERA. Super built-up adds a loaded share of common areas, and that loading varies by developer — so always compare carpet area." },
-      { q: "What extra charges apply beyond the agreement value?", a: "Budget 4.9% stamp duty, 1% registration, 5% GST on under-construction property, plus parking, club membership, corpus and maintenance deposits." },
+      { q: "What is the price of a 4 BHK in Nehrunagar?", a: "There is no single reliable project price. Ask for a current dated quote for the exact unit and its complete charges." },
+      { q: "Which area should I compare?", a: "Start with the unit-specific RERA carpet-area statement and review balcony, utility and other areas separately." },
+      { q: "What costs sit beyond the unit price?", a: "Ask for parking, club, corpus, taxes, registration, maintenance and other charges in a written cost sheet." },
     ],
   },
 
@@ -220,7 +221,7 @@ export const INSIGHTS: Record<string, InsightPost> = {
       { type: "h2", text: "Space and layout" },
       { type: "p", text: "A premium 4 BHK in this market runs roughly 1,546 to 2,459 sq ft of RERA carpet area — enough for a family of four to five with a study or guest room. A combined 5 BHK starts from about 3,100 sq ft aggregate carpet area and unlocks something a single unit cannot: genuinely separate zones. A private parents' wing, a formal living and dining spine, a family lounge, and utility or staff space that stays out of the main house." },
       { type: "h2", text: "Cost, honestly" },
-      { type: "p", text: "A combined unit is not one-and-a-quarter of a 4 BHK — it is close to two. Expect the ₹7 Crore to ₹15 Crore band versus ₹5 Crore to ₹10 Crore for a premium 4 BHK, plus higher stamp duty, GST, parking, club and maintenance on the larger aggregate. Merging work is also planned at design stage, so it must be reflected in the approved plan and agreement rather than done later." },
+      { type: "p", text: "A combined home may involve two separate units and costs. Ask for the exact pairing, approved merged plan, area statement and written total price. Any structural changes and approvals must be confirmed before booking." },
       { type: "h2", text: "Resale and liquidity" },
       { type: "p", text: "The 4 BHK is the deepest end-user segment in central Ahmedabad, which means a wider buyer pool at resale. Combined 5 BHK homes are rarer and can command a strong premium, but the buyer pool is narrower and sale timelines are typically longer. If liquidity matters more than absolute space, that trade-off should decide it." },
       { type: "h2", text: "Who each one suits" },
@@ -232,8 +233,8 @@ export const INSIGHTS: Record<string, InsightPost> = {
     ],
     faq: [
       { q: "Is a 5 BHK available in Nehrunagar, Ahmedabad?", a: "Standalone five-bedroom new-build stock is effectively unavailable in Nehrunagar. At The Universe by Venus, 5 BHK outcomes are created as jodi, duplex or combined-unit configurations on approved 4 BHK plans, subject to current inventory." },
-      { q: "How much more does a 5 BHK cost than a 4 BHK?", a: "Because a 5 BHK here is usually two units merged, expect close to double — roughly the ₹7 Crore to ₹15 Crore band versus ₹5 Crore to ₹10 Crore for a premium 4 BHK, plus proportionally higher duties and charges." },
-      { q: "Which resells more easily in Ahmedabad, a 4 BHK or a 5 BHK?", a: "The 4 BHK has the deeper end-user market in central Ahmedabad and typically resells faster. Combined 5 BHK homes can fetch a premium but appeal to a narrower buyer pool." },
+      { q: "How much more does a 5 BHK cost than a 4 BHK?", a: "There is no reliable fixed price ratio. Request current unit-specific quotes and all charges for both options." },
+      { q: "Which resells more easily in Ahmedabad, a 4 BHK or a 5 BHK?", a: "Resale depends on the exact home, price and demand at the time. Ask a local adviser for recent comparable transactions rather than assuming a resale premium." },
       { q: "Can two apartments be merged after possession?", a: "Merging should be planned at design stage where officially permitted, so that the approved plan, structural clearance and agreement all reflect the combined unit before booking." },
     ],
   },
@@ -253,27 +254,28 @@ export const INSIGHTS: Record<string, InsightPost> = {
     body: [
       { type: "p", text: "Venus markets several projects across Ahmedabad at any given time, and buyers often shortlist two or three before realising they serve completely different needs. The differences that actually matter are location, configuration, possession timeline and whether the asset is residential or commercial." },
       { type: "h2", text: "The Universe by Venus, Nehru Nagar" },
-      { type: "p", text: "The flagship: a newly launched ten-block ultra-luxury residential community with grade-level high-street retail in central Nehru Nagar. Brochure-documented 4 BHK RERA carpet areas run from approximately 1,546 to 2,459 sq ft, with architecture by Hafeez Contractor, landscape by SWA Group and interiors by Hirsch Bedner Associates. It suits buyers who want a central address, pre-launch pricing and the largest amenity programme in the portfolio." },
+      { type: "p", text: "The flagship: a newly launched ten-block ultra-luxury residential community with grade-level high-street retail in central Nehru Nagar. Brochure-documented 4 BHK RERA carpet areas run from approximately 1,546 to 2,459 sq ft, with architecture by Hafeez Contractor, landscape by SWA Group and interiors by Hirsch Bedner Associates. It suits buyers comparing a newly launched central address with a broad amenity plan. Request current pricing and approved plans." },
       { type: "h2", text: "The Planet by Venus, Shela" },
-      { type: "p", text: "A newly launched 3 BHK development with shops on Club O7 Road in Shela. South-west Ahmedabad has grown quickly on the back of SP Ring Road access, schools and retail, and pricing here is more accessible than the centre. This is the natural option if a well-planned 3 BHK matches your budget and family size better than a 4 BHK." },
+      { type: "p", text: "An ongoing 3 Bed development with shops off S.P. Ring Road on Club O7 Road. The developer lists a central landscaped garden and family amenities. Compare its current construction schedule and a complete cost sheet with any completed project on your shortlist." },
       { type: "h2", text: "Venus Deshna, Naranpura" },
       { type: "p", text: "3 BHK premium residences under construction in Naranpura — a mature, end-user driven west Ahmedabad neighbourhood with metro access, established schools and everyday retail. Demand here comes largely from families who already live in the area and want a new building without leaving it." },
       { type: "h2", text: "Venus Pashmina, Bodakdev" },
-      { type: "p", text: "Ready-to-move ultra-luxury 4 and 5 BHK residences behind Rajpath Club in Bodakdev. Ready inventory removes construction risk and lets you inspect the actual home, but completed stock is usually priced at market rather than at launch levels. Choose this if possession timing matters more than pre-launch pricing." },
+      { type: "p", text: "Ready-to-move ultra-luxury 4 and 5 BHK residences behind Rajpath Club in Bodakdev. Ready inventory removes construction risk and lets you inspect the actual home, and lets you inspect the actual home. Compare a current written quote and total costs with other options." },
       { type: "h2", text: "Stratum @ Venus Grounds, Nehru Nagar" },
       { type: "p", text: "Ready commercial offices and retail in Nehru Nagar. It is the portfolio's answer for professional firms, clinics, studios and brand retail that need a central Ahmedabad catchment, and for investors seeking a rent-yielding asset alongside a residence." },
       { type: "h2", text: "How to decide" },
-      { type: "ul", items: ["Want central and ultra-luxury with pre-launch pricing: The Universe by Venus, Nehru Nagar", "Need possession now in prime west Ahmedabad: Venus Pashmina, Bodakdev", "Shortlisting a 3 BHK in a growing corridor: The Planet by Venus, Shela", "Want a new building inside a mature family locality: Venus Deshna, Naranpura", "Buying commercial or retail space: Stratum @ Venus Grounds, Nehru Nagar"] },
+      { type: "ul", items: ["Want a newly launched central luxury project: The Universe by Venus, Nehru Nagar", "Need to inspect a ready residence: Venus Pashmina, Bodakdev", "Shortlisting an ongoing 3 Bed project: The Planet by Venus, Club O7 Road", "Want a new 3 Bed project in Naranpura: Venus Deshna", "Looking for ready commercial or retail space: Stratum @ Venus Grounds, Nehru Nagar"] },
       { type: "h2", text: "Diligence that applies to all of them" },
       { type: "p", text: "Compare RERA carpet area rather than saleable area, ask for the approved plan and price sheet for the exact unit offered, and confirm the payment schedule, possession timeline and all statutory charges in writing. For commercial space, also verify carpet-to-chargeable ratio, power load, parking and permitted usage." },
     ],
     faq: [
       { q: "Which Venus project in Ahmedabad is ready to move?", a: "Venus Pashmina in Bodakdev offers ready-to-move ultra-luxury 4 and 5 BHK residences, and Stratum @ Venus Grounds in Nehru Nagar is ready commercial space." },
-      { q: "Which Venus project is newly launched?", a: "The Universe by Venus in Nehru Nagar and The Planet by Venus in Shela are the newly launched projects." },
+      { q: "Which Venus project is newly launched?", a: "Venus Infra lists The Universe by Venus in Nehru Nagar as newly launched. The Planet and Deshna are listed as ongoing." },
       { q: "Does Venus have a commercial project in Ahmedabad?", a: "Yes. Stratum @ Venus Grounds in Nehru Nagar offers commercial offices and retail units, ready to move." },
       { q: "Which Venus project offers 3 BHK homes?", a: "The Planet by Venus in Shela and Venus Deshna in Naranpura are planned as 3 BHK premium residences." },
     ],
   },
+  ...RESEARCHED_INSIGHTS,
 };
 
 export const INSIGHT_SLUGS = Object.keys(INSIGHTS);
@@ -296,6 +298,7 @@ export function buildInsightHead(slug: string) {
   }
   const url = insightUrl(slug);
 
+  const articleImage = new URL(p.heroImage ?? OG_IMAGE, BASE).href;
   const meta: Array<Record<string, string>> = [
     { title: `${p.title} | Venus Universe Insights` },
     { name: "description", content: p.description },
@@ -307,12 +310,12 @@ export function buildInsightHead(slug: string) {
     { property: "og:url", content: url },
     { property: "og:type", content: "article" },
     { property: "og:site_name", content: "Venus Universe Nehrunagar" },
-    { property: "og:image", content: OG_IMAGE },
+    { property: "og:image", content: articleImage },
     { property: "article:published_time", content: p.date },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: p.title },
     { name: "twitter:description", content: p.description },
-    { name: "twitter:image", content: OG_IMAGE },
+    { name: "twitter:image", content: articleImage },
   ];
 
   const articleSchema = {
@@ -320,7 +323,7 @@ export function buildInsightHead(slug: string) {
     "@type": "Article",
     headline: p.h1,
     description: p.description,
-    image: OG_IMAGE,
+    image: articleImage,
     datePublished: p.date,
     dateModified: p.updated ?? p.date,
     inLanguage: "en-IN",

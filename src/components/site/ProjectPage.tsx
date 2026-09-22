@@ -8,22 +8,30 @@ import { Contact } from "@/components/site/Contact";
 import { FAQ } from "@/components/site/FAQ";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { VENUS_PROJECTS, PROJECT_SLUGS, type ProjectConfig } from "@/lib/seo/venusProjects";
+import { INSIGHTS, INSIGHT_SLUGS } from "@/content/insights";
 
 /** Shared template for every Venus project page. */
 export function ProjectPage({ config }: { config: ProjectConfig }) {
   const { content } = useSiteContent();
   const others = PROJECT_SLUGS.map((s) => VENUS_PROJECTS[s]).filter((p) => p.slug !== config.slug);
+  const guides = INSIGHT_SLUGS.map((slug) => INSIGHTS[slug]).filter((post) => {
+    const text = `${post.title} ${post.excerpt}`.toLowerCase();
+    return text.includes(config.name.toLowerCase()) || text.includes(config.location.split(",")[0].toLowerCase());
+  }).slice(0, 3);
+  const relatedGuides = guides.length ? guides : INSIGHT_SLUGS.slice(0, 3).map((slug) => INSIGHTS[slug]);
 
   return (
     <div className="bg-background text-foreground overflow-x-hidden">
       <Header brand={content.brand.name} />
       <main>
-        <section className="relative pt-28 md:pt-32 pb-12 bg-charcoal noise-overlay">
+        <section className="relative isolate overflow-hidden bg-charcoal pt-28 pb-12 md:pt-32 md:pb-16">
+          <img src={config.images[0].src} alt={config.images[0].alt} className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-45" fetchPriority="high" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal-deep via-charcoal-deep/90 to-charcoal-deep/35" />
           <div className="container-luxe">
             <nav aria-label="Breadcrumb" className="mb-5 text-[12px] text-muted-foreground">
               <Link to="/" className="hover:text-gold transition">Home</Link>
               <span className="mx-2">/</span>
-              <Link to="/venus-projects-ahmedabad" className="hover:text-gold transition">Venus Projects</Link>
+              <Link to="/projects" className="hover:text-gold transition">Venus Projects</Link>
               <span className="mx-2">/</span>
               <span className="text-ivory/80">{config.name}</span>
             </nav>
@@ -46,6 +54,11 @@ export function ProjectPage({ config }: { config: ProjectConfig }) {
               <p className="mt-5 text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl">
                 {config.intro}
               </p>
+
+              <div className="mt-6 flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.15em]">
+                <span className="border border-gold/50 px-3 py-2 text-gold">{config.status}</span>
+                <span className="border border-white/20 px-3 py-2 text-ivory/75">{config.projectType}</span>
+              </div>
 
               <dl className="mt-8 grid gap-px bg-border/60 sm:grid-cols-3">
                 {[
@@ -79,11 +92,33 @@ export function ProjectPage({ config }: { config: ProjectConfig }) {
                   </Link>
                 ) : null}
               </div>
+              <p className="mt-8 text-xs text-ivory/65">{config.images[0].caption}. Visuals are illustrative; inspect the completed space or approved plans for the exact unit.</p>
             </motion.div>
           </div>
         </section>
 
-        <section className="py-14 md:py-16 bg-background">
+        <nav aria-label={`${config.name} sections`} className="sticky top-[3.5rem] z-30 border-y border-white/10 bg-charcoal-deep/95 backdrop-blur">
+          <div className="container-luxe flex gap-6 overflow-x-auto py-4 text-xs text-ivory/80">
+            <a href="#project-overview" className="shrink-0 hover:text-gold">Overview</a>
+            <a href="#project-details" className="shrink-0 hover:text-gold">Details</a>
+            <a href="#project-gallery" className="shrink-0 hover:text-gold">Gallery</a>
+            <a href="#project-amenities" className="shrink-0 hover:text-gold">Amenities</a>
+            <a href="#faq" className="shrink-0 hover:text-gold">FAQs</a>
+            <a href="#contact" className="shrink-0 hover:text-gold">Enquire</a>
+          </div>
+        </nav>
+
+        <section id="project-gallery" className="scroll-mt-28 border-b border-white/10 bg-charcoal-deep py-14 md:py-20">
+          <div className="container-luxe">
+            <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">Project gallery</p><h2 className="mt-2 font-display text-3xl text-ivory md:text-4xl">A closer look at {config.name}</h2></div><a href={config.developerSource} target="_blank" rel="noopener noreferrer" className="text-sm text-gold hover:text-ivory">View developer project page ↗</a></div>
+            <div className="mt-7 grid gap-4 md:grid-cols-2">
+              {config.images.slice(1).map((image) => <figure key={image.src} className="overflow-hidden border border-white/10 bg-background"><img src={image.src} alt={image.alt} loading="lazy" className="h-64 w-full object-cover md:h-80" /><figcaption className="px-4 py-3 text-xs text-muted-foreground">{image.caption}</figcaption></figure>)}
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Images sourced from the official Venus Infra project gallery. Artist's impressions may differ from delivered finishes, views and layouts.</p>
+          </div>
+        </section>
+
+        <section id="project-overview" className="scroll-mt-28 py-14 md:py-16 bg-background">
           <div className="container-luxe grid gap-8 lg:grid-cols-3">
             <div className="lg:col-span-1">
               <p className="eyebrow">Project Highlights</p>
@@ -98,7 +133,7 @@ export function ProjectPage({ config }: { config: ProjectConfig }) {
             </div>
 
             {/* Page-end long-form content section for topical depth */}
-            <div className="lg:col-span-2 space-y-8">
+            <div id="project-details" className="lg:col-span-2 space-y-8 scroll-mt-28">
               {config.content.map((block) => (
                 <article key={block.heading}>
                   <h2 className="font-display text-2xl md:text-3xl text-ivory leading-tight">{block.heading}</h2>
@@ -112,13 +147,48 @@ export function ProjectPage({ config }: { config: ProjectConfig }) {
           </div>
         </section>
 
+        <section id="project-amenities" className="scroll-mt-28 border-t border-white/10 bg-charcoal py-14 md:py-16">
+          <div className="container-luxe grid gap-8 lg:grid-cols-[1fr_2fr]">
+            <div><p className="eyebrow">Project details</p><h2 className="mt-3 font-display text-3xl text-ivory">Spaces and features</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">These features are listed by the developer. Confirm the applicable amenity schedule, access and maintenance terms for the space you choose.</p></div>
+            <div className="grid gap-3 sm:grid-cols-2">{config.amenities.map((amenity, index) => <div key={amenity} className="flex gap-3 border border-white/10 bg-background/50 p-4"><span className="text-xs text-gold">{String(index + 1).padStart(2, "0")}</span><span className="text-sm text-ivory">{amenity}</span></div>)}</div>
+          </div>
+          <div className="container-luxe mt-8 border-t border-white/10 pt-6 text-sm text-muted-foreground">
+            <span className="text-ivory">Verification:</span> {config.reraNumber ? <>RERA registration stated by developer: <span className="break-all text-ivory">{config.reraNumber}</span>. </> : null}<a href={config.developerSource} target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-4">Official developer source ↗</a>. Confirm current project records and approvals before paying a booking amount.
+          </div>
+        </section>
+
+        <section className="border-t border-white/5 bg-charcoal py-14 md:py-16" aria-labelledby="project-planning-heading">
+          <div className="container-luxe">
+            <p className="eyebrow">Before your visit</p>
+            <h2 id="project-planning-heading" className="mt-3 font-display text-2xl text-ivory md:text-3xl">Plan your {config.name} enquiry</h2>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">The right comparison starts with the current documents for the exact unit or space you are considering. Ask the team for these details before making a decision.</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { title: "Current availability", detail: "Confirm the units or spaces currently offered and their position in the project." },
+                { title: "Floor plan & area", detail: "Request the approved layout and clearly labelled usable or RERA carpet area." },
+                { title: "Complete price sheet", detail: "Ask for the latest unit price, taxes, parking and other applicable charges." },
+                { title: "Project documents", detail: "Review the relevant approvals, registration details and possession documents." },
+              ].map((item, index) => <div key={item.title} className="border border-white/10 bg-background/50 p-5"><span className="text-xs text-gold">0{index + 1}</span><h3 className="mt-4 text-sm font-semibold text-ivory">{item.title}</h3><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{item.detail}</p></div>)}
+            </div>
+            <a href="#contact" className="mt-8 inline-flex min-h-11 items-center rounded-md px-6 text-sm font-semibold text-black" style={{ background: "var(--accent-red)" }}>Request project details</a>
+          </div>
+        </section>
+
         <FAQ
           items={config.faq}
           title={<>{config.name} — Frequently Asked Questions</>}
           intro={`Commonly asked questions about ${config.name} in ${config.location}.`}
+          ctaLabel={`Enquire about ${config.name}`}
         />
 
-        <Contact contact={content.contact} />
+        <Contact contact={content.contact} projectName={config.name} />
+
+        <section className="border-t border-white/5 bg-background py-14">
+          <div className="container-luxe">
+            <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="eyebrow">Helpful reading</p><h2 className="mt-2 font-display text-2xl text-ivory">Guides for your decision</h2></div><Link to="/insights" className="text-sm text-gold hover:text-ivory">All insights</Link></div>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">{relatedGuides.map((post) => <Link key={post.slug} to="/insights/$slug" params={{ slug: post.slug }} className="group border border-white/10 bg-card p-5 hover:border-gold/50"><p className="text-[11px] uppercase tracking-wider text-gold">{post.category}</p><h3 className="mt-2 text-base text-ivory group-hover:text-gold">{post.title}</h3><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{post.excerpt}</p></Link>)}</div>
+          </div>
+        </section>
 
         <section className="py-12 bg-charcoal border-t border-white/5">
           <div className="container-luxe">
@@ -140,8 +210,8 @@ export function ProjectPage({ config }: { config: ProjectConfig }) {
               ))}
             </div>
             <div className="mt-6">
-              <Link
-                to="/venus-projects-ahmedabad"
+                <Link
+                  to="/projects"
                 className="inline-flex items-center gap-2 text-sm text-ivory hover:text-gold transition"
               >
                 See all Venus projects <ArrowRight size={14} />
@@ -150,7 +220,7 @@ export function ProjectPage({ config }: { config: ProjectConfig }) {
           </div>
         </section>
       </main>
-      <Footer brand={content.brand.name} contact={content.contact} rera={content.brand.rera} />
+      <Footer brand={content.brand.name} contact={content.contact} rera="" />
       <WhatsAppButton phone={content.contact.whatsapp} />
     </div>
   );

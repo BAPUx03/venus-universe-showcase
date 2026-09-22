@@ -68,6 +68,17 @@ if (!/name=["']robots["'][^>]+content=["']noindex, follow["']/i.test(eoiHtml)) {
 const notFound = await get("/__seo_not_found__");
 if (notFound.status !== 404) failures.push(`unknown route returned ${notFound.status}, expected 404`);
 
+for (const pathname of ["/projects", "/projects/venus-pashmina-bodakdev", "/insights/category/buyer-guides"]) {
+  if (!paths.includes(pathname)) failures.push(`${pathname} is missing from the sitemap`);
+}
+
+const pashminaHtml = await (await get("/projects/venus-pashmina-bodakdev")).text();
+if (!pashminaHtml.includes("Is Venus Pashmina ready to move?")) failures.push("Pashmina FAQ question is absent from server HTML");
+if (!pashminaHtml.includes("Pashmina in Bodakdev is a ready-to-move")) failures.push("Pashmina FAQ answer is absent from server HTML");
+if (!pashminaHtml.includes("projects/pashmina-hero.webp")) failures.push("Pashmina project social image is absent from server HTML");
+const pashminaOgImages = [...pashminaHtml.matchAll(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"[^>]*>/g)].map((match) => match[1]);
+if (pashminaOgImages.length !== 1 || !pashminaOgImages[0].includes("projects/pashmina-hero.webp")) failures.push(`Pashmina has incorrect OG images: ${pashminaOgImages.join(", ")}`);
+
 if (failures.length) {
   console.error(`[seo] Validation failed:\n- ${failures.join("\n- ")}`);
   process.exit(1);

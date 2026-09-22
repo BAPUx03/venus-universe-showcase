@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { notifyLead } from "@/lib/notifyLead";
 import { ChevronDown } from "lucide-react";
@@ -6,7 +6,39 @@ import { Button } from "@/components/ui/button";
 import { OtpModal } from "./OtpModal";
 
 const STORAGE_KEY = "venus_lead_submitted_v1";
+const SEEN_KEY = "venus_lead_gate_seen_v1";
+const START_KEY = "venus_lead_gate_started_at_v1";
 const POPUP_DELAY_MS = 7_000;
+
+function readGateValue(key: string): string | null {
+  try {
+    const value = window.localStorage.getItem(key);
+    if (value) return value;
+  } catch {
+    // Cookies still work in browsers where local storage is unavailable.
+  }
+  try {
+    return document.cookie.split("; ").find((entry) => entry.startsWith(`${key}=`))?.slice(key.length + 1) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function saveGateValue(key: string, value: string) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Keep the cookie as a fallback for refreshes in this browser.
+  }
+  try {
+    document.cookie = `${key}=${value}; Max-Age=31536000; Path=/; SameSite=Lax`;
+  } catch {
+    // The current visit still unlocks even if persistence is blocked.
+  }
+}
+
+function hasGateState(key: string): boolean { return readGateValue(key) === "1"; }
+function saveGateState(key: string) { saveGateValue(key, "1"); }
 
 const REQUIREMENTS = [
   "Website price & availability",
@@ -86,6 +118,7 @@ export function LeadGate({
   const isComingSoon = mode === "coming_soon";
   // Open immediately on first render in coming-soon mode so there is no flash.
   const [open, setOpen] = useState(isComingSoon);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -105,23 +138,71 @@ export function LeadGate({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (hasGateState(STORAGE_KEY)) {
+      setOpen(false);
+      setSubmitted(isComingSoon);
+      return;
+    }
+    setSubmitted(false);
+    if (hasGateState(SEEN_KEY)) {
+      setOpen(true);
+      return;
+    }
     if (isComingSoon) {
+      saveGateState(SEEN_KEY);
       setOpen(true);
       return;
     }
     setOpen(false);
-    const timer = setTimeout(() => setOpen(true), POPUP_DELAY_MS);
+    const now = Date.now();
+    const savedStart = Number(readGateValue(START_KEY));
+    const start = Number.isFinite(savedStart) && savedStart > 0 ? savedStart : now;
+    if (start === now) saveGateValue(START_KEY, String(now));
+    const remaining = Math.max(0, Math.min(POPUP_DELAY_MS, POPUP_DELAY_MS - (now - start)));
+    const showGate = () => {
+      saveGateState(SEEN_KEY);
+      setOpen(true);
+    };
+    if (remaining === 0) { showGate(); return; }
+    const timer = setTimeout(showGate, remaining);
     return () => clearTimeout(timer);
   }, [isComingSoon]);
 
   useEffect(() => {
     if (!open && !submitted) return;
-    const prev = document.body.style.overflow;
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
+    const background = [...document.querySelectorAll<HTMLElement>("header, main, footer")].map((element) => ({
+      element,
+      wasInert: element.inert,
+    }));
+    background.forEach(({ element }) => { element.inert = true; });
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
+      background.forEach(({ element, wasInert }) => { element.inert = wasInert; });
+      if (open && previousFocus?.isConnected) previousFocus.focus();
     };
   }, [open, submitted]);
+
+  useEffect(() => {
+    if (!open || otpOpen) return;
+    const frame = window.requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>("button, input, select")?.focus());
+    return () => window.cancelAnimationFrame(frame);
+  }, [open, otpOpen]);
+
+  const trapFocus = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab" || otpOpen) return;
+    const controls = [...(dialogRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]") ?? [])].filter((element) => element.offsetParent !== null);
+    if (!controls.length) return;
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => {
     setForm((f) => ({ ...f, [k]: v }));
@@ -160,13 +241,9 @@ export function LeadGate({
       if (typeof window !== "undefined" && (window as { fbq?: (...a: unknown[]) => void }).fbq) {
         (window as { fbq?: (...a: unknown[]) => void }).fbq!("track", "Lead");
       }
-      try {
-        localStorage.setItem(STORAGE_KEY, "1");
-      } catch {
-        // Storage unavailable; the gate simply reappears on the next visit.
-      }
+      saveGateState(STORAGE_KEY);
       setOpen(false);
-      setSubmitted(false);
+      setSubmitted(isComingSoon);
       setPendingLead(null);
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : "We couldn't save your details. Please try again.");
@@ -179,9 +256,12 @@ export function LeadGate({
     <>
       {open && (
     <div
+      ref={dialogRef}
+      inert={otpOpen}
       role="dialog"
       aria-modal="true"
-      aria-label="Book your unit"
+      aria-labelledby="lead-gate-title"
+      onKeyDown={trapFocus}
       className={`fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 ${isComingSoon ? "" : "animate-fade-up"}`}
     >
       {/* Intentionally non-dismissible: no backdrop click, no close button and
@@ -195,7 +275,7 @@ export function LeadGate({
         <div className="px-5 py-5 sm:px-7 sm:py-6">
           <div className="text-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Official project enquiry</p>
-            <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-foreground">Book Your Unit · ₹5L Token</h2>
+            <h2 id="lead-gate-title" className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-foreground">Book Your Unit · ₹5L Token</h2>
             <p className="text-[12px] sm:text-[12.5px] text-muted-foreground">
               Get the current block-wise price list, availability and floor plans.
             </p>
@@ -321,6 +401,7 @@ export function LeadGate({
       <OtpModal
         open={otpOpen}
         phone={pendingLead?.phone ?? ""}
+        onClose={() => setOtpOpen(false)}
         onVerified={onVerified}
       />
     </>
@@ -443,10 +524,18 @@ function Select({
             <button
               key={o}
               type="button"
+              tabIndex={open ? 0 : -1}
               onMouseDown={(e) => {
                 e.preventDefault();
                 onChange(o);
                 setOpen(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onChange(o);
+                  setOpen(false);
+                }
               }}
               className={`w-full text-left px-3 py-2 text-[13px] hover:bg-muted hover:text-[color:var(--accent-red)] transition ${
                 value === o ? "text-[color:var(--accent-red)] font-medium" : "text-foreground/85"

@@ -25,6 +25,11 @@
   force = true
 
 [[redirects]]
+  from = "/pashmina"
+  to = "/projects/venus-pashmina-bodakdev"
+  status = 301
+
+[[redirects]]
   from = "/luxury-5bhk-ahmedabad"
   to = "/luxury-4bhk-ahmedabad"
   status = 301
@@ -33,6 +38,13 @@
   from = "/5bhk-nehrunagar-ahmedabad"
   to = "/4bhk-nehrunagar-ahmedabad"
   status = 301
+
+# Defense-in-depth: the build emits no source maps, but block any stray
+# .map file from ever being served publicly.
+[[redirects]]
+  from = "/*.map"
+  to = "/404"
+  status = 404
 
 [[headers]]
   for = "/*"

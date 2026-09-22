@@ -14,7 +14,7 @@ const schema = z.object({
   message: z.string().trim().max(800).optional(),
 });
 
-export function Contact({ contact }: { contact: SiteContent["contact"] }) {
+export function Contact({ contact, projectName }: { contact: SiteContent["contact"]; projectName?: string }) {
   const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [err, setErr] = useState("");
@@ -31,7 +31,7 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
     }
     setErr("");
     const lead = {
-      requirement: "Contact Form",
+      requirement: projectName ? `${projectName} enquiry` : "Contact Form",
       budget: "—",
       first_name: parsed.data.first_name,
       last_name: parsed.data.last_name,
@@ -41,7 +41,7 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
         : parsed.data.phone.length === 10
           ? `+91${parsed.data.phone}`
           : `+${parsed.data.phone}`,
-      message: parsed.data.message?.trim() || undefined,
+      message: [projectName ? `Project: ${projectName}` : "", parsed.data.message?.trim() || ""].filter(Boolean).join(" | ") || undefined,
       source: "contact_form",
     };
     setPendingLead(lead);
@@ -71,18 +71,17 @@ export function Contact({ contact }: { contact: SiteContent["contact"] }) {
     <Section
       id="contact"
       eyebrow="Contact"
-      title={<>Begin the <span className="text-gradient-gold italic">conversation.</span></>}
+      title={projectName ? <>Enquire about <span className="text-gradient-gold italic">{projectName}.</span></> : <>Begin the <span className="text-gradient-gold italic">conversation.</span></>}
       className="bg-charcoal"
     >
       <div className="grid lg:grid-cols-5 gap-6 lg:gap-8">
         <div className="lg:col-span-2 space-y-5">
           <ContactRow icon={<Phone size={16} />} label="Phone" value={contact.phone} href={`tel:${contact.phone.replace(/\s/g, "")}`} />
-          <ContactRow icon={<MapPin size={16} />} label="Sales Gallery" value={contact.address} />
+          <ContactRow icon={<MapPin size={16} />} label="Enquiry office" value={contact.address} />
+          {projectName ? <p className="text-xs text-muted-foreground">Appointments for {projectName} are arranged after your enquiry.</p> : null}
           <div className="luxe-border bg-card/60 p-5">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold mb-2">Visit Hours</p>
-            <p className="text-ivory/85 text-sm leading-relaxed">
-              Open all 7 days · 10:00 AM – 8:00 PM
-            </p>
+            <p className="text-[11px] uppercase tracking-[0.25em] text-gold mb-2">{projectName ? "Project viewing" : "Visit Hours"}</p>
+            {projectName ? <p className="text-ivory/85 text-sm leading-relaxed">Ask our team to arrange a viewing or share the latest project information.</p> : <p className="text-ivory/85 text-sm leading-relaxed">Open all 7 days · 10:00 AM – 8:00 PM</p>}
             <div className="mt-3 inline-flex items-center gap-2 border border-gold/40 bg-gold/10 px-3 py-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
               <span className="text-[10.5px] uppercase tracking-[0.22em] text-gold">

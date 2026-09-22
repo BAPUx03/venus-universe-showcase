@@ -14,12 +14,17 @@ const isNetlify = process.env.DEPLOY_TARGET === "netlify";
 // plugin can be skipped on Windows while remaining enabled on Linux deploys.
 const mcpPlugins = process.platform === "win32" ? [] : [mcpPlugin()];
 
+// Never ship source maps to the public production build — keeps the
+// original, unminified source out of reach for casual inspection.
+const noSourcemapVite = { build: { sourcemap: false } };
+
 export default defineConfig(
   isNetlify
     ? {
         tanstackStart: { target: "netlify" },
         plugins: mcpPlugins,
+        vite: noSourcemapVite,
       }
-    : { plugins: mcpPlugins },
+    : { plugins: mcpPlugins, vite: noSourcemapVite },
 );
 

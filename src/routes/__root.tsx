@@ -2,6 +2,7 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 
 import appCss from "../styles.css?url";
 import { PRIMARY_SOCIAL_IMAGE } from "@/lib/seo/socialImages";
+import { AntiInspect } from "@/components/site/AntiInspect";
 
 const ROOT_SOCIAL_IMAGE = PRIMARY_SOCIAL_IMAGE;
 
@@ -34,10 +35,6 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#111210" },
       { name: "format-detection", content: "telephone=yes" },
-      { name: "geo.region", content: "IN-GJ" },
-      { name: "geo.placename", content: "Nehrunagar, Ahmedabad" },
-      { name: "geo.position", content: "23.0307;72.5497" },
-      { name: "ICBM", content: "23.0307, 72.5497" },
       { name: "google-site-verification", content: "EsiEUaZCt4V6r35C8aHJ_9CWa_2q9xwuLWriwS-vPzY" },
       { title: "The Universe by Venus | Premium 4 BHK Nehrunagar" },
       { property: "og:title", content: "The Universe by Venus | Premium 4 BHK Nehrunagar" },
@@ -89,5 +86,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  return <Outlet />;
+  return (
+    <>
+      <AntiInspect />
+      <Outlet />
+    </>
+  );
 }

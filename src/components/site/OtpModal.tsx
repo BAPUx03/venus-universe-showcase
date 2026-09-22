@@ -18,6 +18,23 @@ export function OtpModal({ open, phone, onClose, onVerified }: Props) {
   const [err, setErr] = useState("");
   const [resendIn, setResendIn] = useState(30);
   const inputsRef = useRef<Array<HTMLInputElement | null>>([]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const frame = requestAnimationFrame(() => dialogRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+
+  const trapFocus = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") return;
+    const controls = [...(dialogRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled])") ?? [])].filter((element) => element.offsetParent !== null);
+    if (!controls.length) { event.preventDefault(); return; }
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -116,7 +133,7 @@ export function OtpModal({ open, phone, onClose, onVerified }: Props) {
   if (!open) return null;
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-4">
+    <div ref={dialogRef} tabIndex={-1} onKeyDown={trapFocus} role="dialog" aria-modal="true" className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-4">
       <div className="absolute inset-0 bg-black/85 backdrop-blur-md" onClick={onClose} />
       <div className="relative w-full max-w-[440px] bg-background rounded-2xl shadow-2xl overflow-hidden border border-gold/35">
         {onClose && (

@@ -23,6 +23,7 @@ import { Route as PropertyInAhmedabad7To10CroreRouteImport } from './routes/prop
 import { Route as PropertyInAhmedabad5To7CroreRouteImport } from './routes/property-in-ahmedabad-5-to-7-crore'
 import { Route as PropertyInAhmedabad10To15CroreRouteImport } from './routes/property-in-ahmedabad-10-to-15-crore'
 import { Route as PenthouseAhmedabadRouteImport } from './routes/penthouse-ahmedabad'
+import { Route as PashminaRouteImport } from './routes/pashmina'
 import { Route as NriPropertyInvestmentAhmedabadRouteImport } from './routes/nri-property-investment-ahmedabad'
 import { Route as NriInvestmentAhmedabadRouteImport } from './routes/nri-investment-ahmedabad'
 import { Route as NriBuyPropertyAhmedabadFromUsaRouteImport } from './routes/nri-buy-property-ahmedabad-from-usa'
@@ -51,6 +52,7 @@ import { Route as BestLuxuryProjectAhmedabadRouteImport } from './routes/best-lu
 import { Route as R5bhkNehrunagarAhmedabadRouteImport } from './routes/5bhk-nehrunagar-ahmedabad'
 import { Route as R4bhkNehrunagarAhmedabadRouteImport } from './routes/4bhk-nehrunagar-ahmedabad'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as ProjectsVenusPashminaBodakdevRouteImport } from './routes/projects/venus-pashmina-bodakdev'
 import { Route as ProjectsVenusDeshnaNaranpuraRouteImport } from './routes/projects/venus-deshna-naranpura'
@@ -60,6 +62,7 @@ import { Route as ProjectsStratumVenusGroundsNehrunagarRouteImport } from './rou
 import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
+import { Route as InsightsCategoryCategoryRouteImport } from './routes/insights/category/$category'
 import { Route as ApiPublicOtpRouteImport } from './routes/api/public/otp'
 import { Route as ApiPublicNotifyLeadRouteImport } from './routes/api/public/notify-lead'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
@@ -140,6 +143,11 @@ const PropertyInAhmedabad10To15CroreRoute =
 const PenthouseAhmedabadRoute = PenthouseAhmedabadRouteImport.update({
   id: '/penthouse-ahmedabad',
   path: '/penthouse-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PashminaRoute = PashminaRouteImport.update({
+  id: '/pashmina',
+  path: '/pashmina',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NriPropertyInvestmentAhmedabadRoute =
@@ -296,6 +304,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/insights/',
   path: '/insights/',
@@ -346,6 +359,12 @@ const Char91DotmcpChar93ListToolsRoute =
   Char91DotmcpChar93ListToolsRouteImport.update({
     id: '/.mcp/list-tools',
     path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InsightsCategoryCategoryRoute =
+  InsightsCategoryCategoryRouteImport.update({
+    id: '/insights/category/$category',
+    path: '/insights/category/$category',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicOtpRoute = ApiPublicOtpRouteImport.update({
@@ -400,6 +419,7 @@ export interface FileRoutesByFullPath {
   '/nri-buy-property-ahmedabad-from-usa': typeof NriBuyPropertyAhmedabadFromUsaRoute
   '/nri-investment-ahmedabad': typeof NriInvestmentAhmedabadRoute
   '/nri-property-investment-ahmedabad': typeof NriPropertyInvestmentAhmedabadRoute
+  '/pashmina': typeof PashminaRoute
   '/penthouse-ahmedabad': typeof PenthouseAhmedabadRoute
   '/property-in-ahmedabad-10-to-15-crore': typeof PropertyInAhmedabad10To15CroreRoute
   '/property-in-ahmedabad-5-to-7-crore': typeof PropertyInAhmedabad5To7CroreRoute
@@ -423,9 +443,11 @@ export interface FileRoutesByFullPath {
   '/projects/venus-deshna-naranpura': typeof ProjectsVenusDeshnaNaranpuraRoute
   '/projects/venus-pashmina-bodakdev': typeof ProjectsVenusPashminaBodakdevRoute
   '/insights/': typeof InsightsIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/notify-lead': typeof ApiPublicNotifyLeadRoute
   '/api/public/otp': typeof ApiPublicOtpRoute
+  '/insights/category/$category': typeof InsightsCategoryCategoryRoute
   '/api/public/hooks/reconcile-leads': typeof ApiPublicHooksReconcileLeadsRoute
 }
 export interface FileRoutesByTo {
@@ -457,6 +479,7 @@ export interface FileRoutesByTo {
   '/nri-buy-property-ahmedabad-from-usa': typeof NriBuyPropertyAhmedabadFromUsaRoute
   '/nri-investment-ahmedabad': typeof NriInvestmentAhmedabadRoute
   '/nri-property-investment-ahmedabad': typeof NriPropertyInvestmentAhmedabadRoute
+  '/pashmina': typeof PashminaRoute
   '/penthouse-ahmedabad': typeof PenthouseAhmedabadRoute
   '/property-in-ahmedabad-10-to-15-crore': typeof PropertyInAhmedabad10To15CroreRoute
   '/property-in-ahmedabad-5-to-7-crore': typeof PropertyInAhmedabad5To7CroreRoute
@@ -480,9 +503,11 @@ export interface FileRoutesByTo {
   '/projects/venus-deshna-naranpura': typeof ProjectsVenusDeshnaNaranpuraRoute
   '/projects/venus-pashmina-bodakdev': typeof ProjectsVenusPashminaBodakdevRoute
   '/insights': typeof InsightsIndexRoute
+  '/projects': typeof ProjectsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/notify-lead': typeof ApiPublicNotifyLeadRoute
   '/api/public/otp': typeof ApiPublicOtpRoute
+  '/insights/category/$category': typeof InsightsCategoryCategoryRoute
   '/api/public/hooks/reconcile-leads': typeof ApiPublicHooksReconcileLeadsRoute
 }
 export interface FileRoutesById {
@@ -515,6 +540,7 @@ export interface FileRoutesById {
   '/nri-buy-property-ahmedabad-from-usa': typeof NriBuyPropertyAhmedabadFromUsaRoute
   '/nri-investment-ahmedabad': typeof NriInvestmentAhmedabadRoute
   '/nri-property-investment-ahmedabad': typeof NriPropertyInvestmentAhmedabadRoute
+  '/pashmina': typeof PashminaRoute
   '/penthouse-ahmedabad': typeof PenthouseAhmedabadRoute
   '/property-in-ahmedabad-10-to-15-crore': typeof PropertyInAhmedabad10To15CroreRoute
   '/property-in-ahmedabad-5-to-7-crore': typeof PropertyInAhmedabad5To7CroreRoute
@@ -538,9 +564,11 @@ export interface FileRoutesById {
   '/projects/venus-deshna-naranpura': typeof ProjectsVenusDeshnaNaranpuraRoute
   '/projects/venus-pashmina-bodakdev': typeof ProjectsVenusPashminaBodakdevRoute
   '/insights/': typeof InsightsIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/notify-lead': typeof ApiPublicNotifyLeadRoute
   '/api/public/otp': typeof ApiPublicOtpRoute
+  '/insights/category/$category': typeof InsightsCategoryCategoryRoute
   '/api/public/hooks/reconcile-leads': typeof ApiPublicHooksReconcileLeadsRoute
 }
 export interface FileRouteTypes {
@@ -574,6 +602,7 @@ export interface FileRouteTypes {
     | '/nri-buy-property-ahmedabad-from-usa'
     | '/nri-investment-ahmedabad'
     | '/nri-property-investment-ahmedabad'
+    | '/pashmina'
     | '/penthouse-ahmedabad'
     | '/property-in-ahmedabad-10-to-15-crore'
     | '/property-in-ahmedabad-5-to-7-crore'
@@ -597,9 +626,11 @@ export interface FileRouteTypes {
     | '/projects/venus-deshna-naranpura'
     | '/projects/venus-pashmina-bodakdev'
     | '/insights/'
+    | '/projects/'
     | '/.mcp/invoke-tool/$tool'
     | '/api/public/notify-lead'
     | '/api/public/otp'
+    | '/insights/category/$category'
     | '/api/public/hooks/reconcile-leads'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -631,6 +662,7 @@ export interface FileRouteTypes {
     | '/nri-buy-property-ahmedabad-from-usa'
     | '/nri-investment-ahmedabad'
     | '/nri-property-investment-ahmedabad'
+    | '/pashmina'
     | '/penthouse-ahmedabad'
     | '/property-in-ahmedabad-10-to-15-crore'
     | '/property-in-ahmedabad-5-to-7-crore'
@@ -654,9 +686,11 @@ export interface FileRouteTypes {
     | '/projects/venus-deshna-naranpura'
     | '/projects/venus-pashmina-bodakdev'
     | '/insights'
+    | '/projects'
     | '/.mcp/invoke-tool/$tool'
     | '/api/public/notify-lead'
     | '/api/public/otp'
+    | '/insights/category/$category'
     | '/api/public/hooks/reconcile-leads'
   id:
     | '__root__'
@@ -688,6 +722,7 @@ export interface FileRouteTypes {
     | '/nri-buy-property-ahmedabad-from-usa'
     | '/nri-investment-ahmedabad'
     | '/nri-property-investment-ahmedabad'
+    | '/pashmina'
     | '/penthouse-ahmedabad'
     | '/property-in-ahmedabad-10-to-15-crore'
     | '/property-in-ahmedabad-5-to-7-crore'
@@ -711,9 +746,11 @@ export interface FileRouteTypes {
     | '/projects/venus-deshna-naranpura'
     | '/projects/venus-pashmina-bodakdev'
     | '/insights/'
+    | '/projects/'
     | '/.mcp/invoke-tool/$tool'
     | '/api/public/notify-lead'
     | '/api/public/otp'
+    | '/insights/category/$category'
     | '/api/public/hooks/reconcile-leads'
   fileRoutesById: FileRoutesById
 }
@@ -746,6 +783,7 @@ export interface RootRouteChildren {
   NriBuyPropertyAhmedabadFromUsaRoute: typeof NriBuyPropertyAhmedabadFromUsaRoute
   NriInvestmentAhmedabadRoute: typeof NriInvestmentAhmedabadRoute
   NriPropertyInvestmentAhmedabadRoute: typeof NriPropertyInvestmentAhmedabadRoute
+  PashminaRoute: typeof PashminaRoute
   PenthouseAhmedabadRoute: typeof PenthouseAhmedabadRoute
   PropertyInAhmedabad10To15CroreRoute: typeof PropertyInAhmedabad10To15CroreRoute
   PropertyInAhmedabad5To7CroreRoute: typeof PropertyInAhmedabad5To7CroreRoute
@@ -769,9 +807,11 @@ export interface RootRouteChildren {
   ProjectsVenusDeshnaNaranpuraRoute: typeof ProjectsVenusDeshnaNaranpuraRoute
   ProjectsVenusPashminaBodakdevRoute: typeof ProjectsVenusPashminaBodakdevRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiPublicNotifyLeadRoute: typeof ApiPublicNotifyLeadRoute
   ApiPublicOtpRoute: typeof ApiPublicOtpRoute
+  InsightsCategoryCategoryRoute: typeof InsightsCategoryCategoryRoute
   ApiPublicHooksReconcileLeadsRoute: typeof ApiPublicHooksReconcileLeadsRoute
 }
 
@@ -873,6 +913,13 @@ declare module '@tanstack/react-router' {
       path: '/penthouse-ahmedabad'
       fullPath: '/penthouse-ahmedabad'
       preLoaderRoute: typeof PenthouseAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pashmina': {
+      id: '/pashmina'
+      path: '/pashmina'
+      fullPath: '/pashmina'
+      preLoaderRoute: typeof PashminaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nri-property-investment-ahmedabad': {
@@ -1071,6 +1118,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights/': {
       id: '/insights/'
       path: '/insights'
@@ -1132,6 +1186,13 @@ declare module '@tanstack/react-router' {
       path: '/.mcp/list-tools'
       fullPath: '/.mcp/list-tools'
       preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/category/$category': {
+      id: '/insights/category/$category'
+      path: '/insights/category/$category'
+      fullPath: '/insights/category/$category'
+      preLoaderRoute: typeof InsightsCategoryCategoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/otp': {
@@ -1196,6 +1257,7 @@ const rootRouteChildren: RootRouteChildren = {
   NriBuyPropertyAhmedabadFromUsaRoute: NriBuyPropertyAhmedabadFromUsaRoute,
   NriInvestmentAhmedabadRoute: NriInvestmentAhmedabadRoute,
   NriPropertyInvestmentAhmedabadRoute: NriPropertyInvestmentAhmedabadRoute,
+  PashminaRoute: PashminaRoute,
   PenthouseAhmedabadRoute: PenthouseAhmedabadRoute,
   PropertyInAhmedabad10To15CroreRoute: PropertyInAhmedabad10To15CroreRoute,
   PropertyInAhmedabad5To7CroreRoute: PropertyInAhmedabad5To7CroreRoute,
@@ -1223,9 +1285,11 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsVenusDeshnaNaranpuraRoute: ProjectsVenusDeshnaNaranpuraRoute,
   ProjectsVenusPashminaBodakdevRoute: ProjectsVenusPashminaBodakdevRoute,
   InsightsIndexRoute: InsightsIndexRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiPublicNotifyLeadRoute: ApiPublicNotifyLeadRoute,
   ApiPublicOtpRoute: ApiPublicOtpRoute,
+  InsightsCategoryCategoryRoute: InsightsCategoryCategoryRoute,
   ApiPublicHooksReconcileLeadsRoute: ApiPublicHooksReconcileLeadsRoute,
 }
 export const routeTree = rootRouteImport

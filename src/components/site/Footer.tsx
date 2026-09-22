@@ -22,8 +22,8 @@ export function Footer({ brand, contact, rera }: { brand: string; contact: SiteC
               </span>
             </div>
             <p className="mt-4 text-sm text-muted-foreground max-w-md leading-relaxed">
-              Premium 4 BHK residences, with larger-format, jodi, duplex or penthouse configurations
-              where officially applicable.
+              Explore The Universe by Venus and other Venus projects across Ahmedabad. Ask for current
+              availability and official project details before selecting a property.
             </p>
             <div className="mt-5 flex items-center gap-3">
               {SOCIALS.map(({ label, icon: Icon, url }) => (
@@ -59,9 +59,10 @@ export function Footer({ brand, contact, rera }: { brand: string; contact: SiteC
             <ul className="space-y-2.5 text-sm text-ivory/80">
               {["About", "Highlights", "Residences", "Amenities", "Gallery", "Contact"].map((l) => (
                 <li key={l}>
-                  <a href={`#${l.toLowerCase()}`} className="hover:text-gold transition">{l}</a>
+                  <a href={`/#${l.toLowerCase()}`} className="hover:text-gold transition">{l}</a>
                 </li>
               ))}
+              <li><Link to="/projects" className="hover:text-gold transition">Projects</Link></li>
               <li>
                 <Link to="/insights" className="hover:text-gold transition">Insights</Link>
               </li>
@@ -130,7 +131,7 @@ export function Footer({ brand, contact, rera }: { brand: string; contact: SiteC
           <div>
             <p className="font-semibold text-ivory/90 mb-2.5 text-[11px] uppercase tracking-wider text-gold/90">Venus Projects</p>
             <ul className="space-y-1.5 text-muted-foreground">
-              <li><Link to="/venus-projects-ahmedabad" className="hover:text-gold transition">All Venus Projects</Link></li>
+              <li><Link to="/projects" className="hover:text-gold transition">All Venus Projects</Link></li>
               <li><Link to="/projects/the-universe-by-venus-nehrunagar" className="hover:text-gold transition">The Universe by Venus</Link></li>
               <li><Link to="/projects/the-planet-by-venus-shela" className="hover:text-gold transition">The Planet by Venus, Shela</Link></li>
               <li><Link to="/projects/venus-deshna-naranpura" className="hover:text-gold transition">Venus Deshna, Naranpura</Link></li>
@@ -154,7 +155,7 @@ export function Footer({ brand, contact, rera }: { brand: string; contact: SiteC
             </Link>{" "}
             {new Date().getFullYear()} {brand}. All rights reserved.
           </p>
-          <p className="uppercase tracking-[0.22em]">{rera}</p>
+          {rera ? <p className="uppercase tracking-[0.22em]">{rera}</p> : null}
         </div>
 
         <p className="mt-6 text-[10.5px] text-muted-foreground/70 leading-relaxed">

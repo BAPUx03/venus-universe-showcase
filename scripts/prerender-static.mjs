@@ -63,7 +63,15 @@ const sitemapPaths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => 
 
 // Conversion and admin routes are deliberately absent from the sitemap but
 // still need real route HTML on a static deployment.
-const htmlPaths = [...new Set([...sitemapPaths, "/eoi", "/studio"])];
+const htmlPaths = [...new Set([
+  ...sitemapPaths,
+  "/venus-projects-ahmedabad", // retained URL, canonical points to /projects
+  "/insights/category/location-guides",
+  "/insights/category/nri-guides",
+  "/insights/category/tax-and-legal",
+  "/eoi",
+  "/studio",
+])];
 
 for (const pathname of htmlPaths) {
   const response = await request(pathname);
