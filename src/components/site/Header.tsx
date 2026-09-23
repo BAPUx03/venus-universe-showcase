@@ -28,7 +28,7 @@ export function Header({ brand }: { brand: string }) {
     <header className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${scrolled ? "bg-black/94 backdrop-blur-xl border-b border-gold/25 shadow-lg py-2" : "bg-black/75 backdrop-blur-md py-3"}`}>
       <div className="container-luxe flex items-center justify-between gap-4">
         <Link to="/" aria-label={`${brand} home`} className="flex items-center group">
-          <img src={logo} alt={brand} style={{ filter: "brightness(0) saturate(100%) invert(76%) sepia(31%) saturate(767%) hue-rotate(2deg) brightness(90%) contrast(88%)" }} className={`${scrolled ? "h-5 md:h-6" : "h-6 md:h-7"} w-auto object-contain transition-all duration-300`} />
+          <img src={logo} alt={brand} className={`${scrolled ? "h-5 md:h-6" : "h-6 md:h-7"} w-auto object-contain transition-all duration-300`} />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
