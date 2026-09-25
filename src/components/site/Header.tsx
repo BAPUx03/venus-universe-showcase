@@ -15,7 +15,7 @@ export function Header({ brand }: { brand: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const contactHref = pathname.startsWith("/projects/") ? "#contact" : "/#contact";
+  const contactHref = pathname.startsWith("/insights") ? "/#contact" : "#contact";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
