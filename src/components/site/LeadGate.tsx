@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { notifyLead } from "@/lib/notifyLead";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OtpModal } from "./OtpModal";
 
 const STORAGE_KEY = "venus_lead_submitted_v1";
-const SEEN_KEY = "venus_lead_gate_seen_v1";
-const START_KEY = "venus_lead_gate_started_at_v1";
 const POPUP_DELAY_MS = 7_000;
 
 function readGateValue(key: string): string | null {
@@ -144,27 +142,12 @@ export function LeadGate({
       return;
     }
     setSubmitted(false);
-    if (hasGateState(SEEN_KEY)) {
-      setOpen(true);
-      return;
-    }
     if (isComingSoon) {
-      saveGateState(SEEN_KEY);
       setOpen(true);
       return;
     }
     setOpen(false);
-    const now = Date.now();
-    const savedStart = Number(readGateValue(START_KEY));
-    const start = Number.isFinite(savedStart) && savedStart > 0 ? savedStart : now;
-    if (start === now) saveGateValue(START_KEY, String(now));
-    const remaining = Math.max(0, Math.min(POPUP_DELAY_MS, POPUP_DELAY_MS - (now - start)));
-    const showGate = () => {
-      saveGateState(SEEN_KEY);
-      setOpen(true);
-    };
-    if (remaining === 0) { showGate(); return; }
-    const timer = setTimeout(showGate, remaining);
+    const timer = window.setTimeout(() => setOpen(true), POPUP_DELAY_MS);
     return () => clearTimeout(timer);
   }, [isComingSoon]);
 
@@ -195,6 +178,10 @@ export function LeadGate({
   }, [open, otpOpen]);
 
   const trapFocus = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape" && !isComingSoon && !otpOpen) {
+      setOpen(false);
+      return;
+    }
     if (event.key !== "Tab" || otpOpen) return;
     const controls = [...(dialogRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]") ?? [])].filter((element) => element.offsetParent !== null);
     if (!controls.length) return;
@@ -264,13 +251,25 @@ export function LeadGate({
       onKeyDown={trapFocus}
       className={`fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 ${isComingSoon ? "" : "animate-fade-up"}`}
     >
-      {/* Intentionally non-dismissible: no backdrop click, no close button and
-          no Escape handler. Verifying the OTP is the only exit. */}
       <div
         className={`absolute inset-0 ${isComingSoon ? "bg-black" : "bg-black/80 backdrop-blur-md"}`}
+        onClick={isComingSoon ? undefined : () => setOpen(false)}
+        aria-hidden="true"
       />
 
       <div className="relative w-full max-w-[480px] sm:max-w-[520px] max-h-[95vh] overflow-y-auto bg-background border border-gold/35 rounded-lg shadow-luxe">
+        {!isComingSoon && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Close enquiry form"
+            onClick={() => setOpen(false)}
+            className="absolute right-2 top-2 z-10 text-muted-foreground hover:text-foreground"
+          >
+            <X size={18} />
+          </Button>
+        )}
         <div className="h-1 w-full bg-primary" aria-hidden="true" />
         <div className="px-5 py-5 sm:px-7 sm:py-6">
           <div className="text-center">
