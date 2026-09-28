@@ -18,7 +18,7 @@ import { LeadGate } from "@/components/site/LeadGate";
 import { DesignTeam } from "@/components/site/DesignTeam";
 import { NriSection } from "@/components/site/NriSection";
 import type { LandingConfig } from "@/lib/seo/landingPages";
-import { LANDING_PAGES, LANDING_BODIES, LANDING_SLUGS } from "@/lib/seo/landingPages";
+import { LANDING_BODIES } from "@/lib/seo/landingPages";
 
 /**
  * Shared landing template used by all programmatic SEO routes.
@@ -27,7 +27,6 @@ import { LANDING_PAGES, LANDING_BODIES, LANDING_SLUGS } from "@/lib/seo/landingP
  */
 export function LandingPage({ config }: { config: LandingConfig }) {
   const { content } = useSiteContent();
-  const otherSlugs = LANDING_SLUGS.map((slug) => LANDING_PAGES[slug]).filter((c) => c.slug !== config.slug);
   const bodyParas = LANDING_BODIES[config.slug] ?? [];
 
   return (
@@ -56,7 +55,10 @@ export function LandingPage({ config }: { config: LandingConfig }) {
                 {config.intro}
               </p>
               {bodyParas.map((para, i) => (
-                <p key={i} className="mt-4 text-[15px] text-muted-foreground/90 leading-relaxed max-w-3xl">
+                <p
+                  key={i}
+                  className="mt-4 text-[15px] text-muted-foreground/90 leading-relaxed max-w-3xl"
+                >
                   {para}
                 </p>
               ))}
@@ -105,35 +107,50 @@ export function LandingPage({ config }: { config: LandingConfig }) {
               </h2>
               <div className="gold-divider my-5" />
               <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed">
-                The Universe by Venus in Nehru Nagar is the group's flagship launch — ultra-luxury 4 BHK
-                residences with grade-level high-street retail, brochure-backed RERA carpet areas and a
-                global design team led by Hafeez Contractor. If your requirement is different, the wider
-                Venus portfolio covers other budgets, locations and possession timelines across Ahmedabad.
+                The Universe by Venus in Nehru Nagar is the group's flagship launch — ultra-luxury 4
+                BHK residences with grade-level high-street retail, brochure-backed RERA carpet
+                areas and a global design team led by Hafeez Contractor. If your requirement is
+                different, the wider Venus portfolio covers other budgets, locations and possession
+                timelines across Ahmedabad.
               </p>
               <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed">
-                Venus Pashmina in Bodakdev is ready to move with 4 and 5 BHK homes. The Planet by Venus
-                on Club O7 Road, Shela and Venus Deshna in Naranpura are planned as 3 BHK residences, and
-                Stratum @ Venus Grounds in Nehru Nagar offers ready commercial offices and retail.
+                Venus Pashmina in Bodakdev is ready to move with 4 and 5 BHK homes. The Planet by
+                Venus on Club O7 Road, Shela and Venus Deshna in Naranpura are planned as 3 BHK
+                residences, and Stratum @ Venus Grounds in Nehru Nagar offers ready commercial
+                offices and retail.
               </p>
               <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed">
-                Whichever project you shortlist, compare RERA carpet area rather than saleable area, ask
-                for the approved plan and price sheet for the exact unit offered, and confirm the payment
-                schedule, possession timeline and statutory charges in writing before booking.
+                Whichever project you shortlist, compare RERA carpet area rather than saleable area,
+                ask for the approved plan and price sheet for the exact unit offered, and confirm
+                the payment schedule, possession timeline and statutory charges in writing before
+                booking.
               </p>
             </div>
             <div>
               <p className="eyebrow">Venus Projects</p>
               <ul className="mt-5 space-y-2.5 text-[14px]">
                 {[
-                  { to: "/projects/the-universe-by-venus-nehrunagar", label: "The Universe by Venus, Nehru Nagar" },
+                  {
+                    to: "/projects/the-universe-by-venus-nehrunagar",
+                    label: "The Universe by Venus, Nehru Nagar",
+                  },
                   { to: "/projects/venus-pashmina-bodakdev", label: "Venus Pashmina, Bodakdev" },
-                  { to: "/projects/the-planet-by-venus-shela", label: "The Planet by Venus, Shela" },
+                  {
+                    to: "/projects/the-planet-by-venus-shela",
+                    label: "The Planet by Venus, Shela",
+                  },
                   { to: "/projects/venus-deshna-naranpura", label: "Venus Deshna, Naranpura" },
-                  { to: "/projects/stratum-venus-grounds-nehrunagar", label: "Stratum @ Venus Grounds" },
-                  { to: "/venus-projects-ahmedabad", label: "All Venus projects in Ahmedabad" },
+                  {
+                    to: "/projects/stratum-venus-grounds-nehrunagar",
+                    label: "Stratum @ Venus Grounds",
+                  },
+                  { to: "/projects", label: "All Venus projects in Ahmedabad" },
                 ].map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to as never} className="text-muted-foreground hover:text-gold transition">
+                    <Link
+                      to={l.to as never}
+                      className="text-muted-foreground hover:text-gold transition"
+                    >
                       {l.label}
                     </Link>
                   </li>
@@ -143,7 +160,7 @@ export function LandingPage({ config }: { config: LandingConfig }) {
           </div>
         </section>
 
-        {/* Internal linking hub for sibling programmatic pages */}
+        {/* Curated discovery links. Avoid a site-wide exact-match keyword cloud. */}
         <section className="py-12 bg-charcoal border-t border-white/5">
           <div className="container-luxe">
             <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-white/60 mb-4">
@@ -156,13 +173,20 @@ export function LandingPage({ config }: { config: LandingConfig }) {
               >
                 The Universe by Venus
               </Link>
-              {otherSlugs.map((c) => (
+              {[
+                { to: "/projects", label: "Venus Projects" },
+                { to: "/luxury-real-estate-ahmedabad", label: "Ahmedabad Property" },
+                { to: "/3-bhk-ahmedabad", label: "3 BHK" },
+                { to: "/luxury-4bhk-ahmedabad", label: "4 BHK" },
+                { to: "/luxury-5bhk-ahmedabad", label: "5 BHK" },
+                { to: "/insights", label: "Buyer Guides" },
+              ].map((item) => (
                 <Link
-                  key={c.slug}
-                  to={"/" + c.slug as never}
+                  key={item.to}
+                  to={item.to as never}
                   className="px-4 py-2 rounded-md border border-white/15 text-ivory text-sm hover:bg-white/5 transition"
                 >
-                  {c.breadcrumbLabel}
+                  {item.label}
                 </Link>
               ))}
             </div>

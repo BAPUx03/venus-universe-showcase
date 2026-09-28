@@ -4,7 +4,9 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const serverBundle = [resolve(".output/server/index.mjs"), resolve("dist/server/server.js")].find(existsSync);
+const serverBundle = [resolve(".output/server/index.mjs"), resolve("dist/server/server.js")].find(
+  existsSync,
+);
 if (!serverBundle) {
   console.error("[seo] Build output is missing. Run npm run build first.");
   process.exit(1);
@@ -24,15 +26,27 @@ async function get(pathname) {
 }
 
 function extract(html, pattern) {
-  return html.match(pattern)?.[1]?.replace(/<[^>]+>/g, "").trim() ?? "";
+  return (
+    html
+      .match(pattern)?.[1]
+      ?.replace(/<[^>]+>/g, "")
+      .trim() ?? ""
+  );
 }
 
 const sitemapResponse = await get("/sitemap.xml");
 if (!sitemapResponse.ok) failures.push(`sitemap returned ${sitemapResponse.status}`);
 const sitemap = await sitemapResponse.text();
-const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
+  (match) => new URL(match[1]).pathname,
+);
 
-for (const retired of ["/luxury-5bhk-ahmedabad", "/5bhk-nehrunagar-ahmedabad", "/eoi"]) {
+for (const retired of [
+  "/venus-projects-ahmedabad",
+  "/5bhk-nehrunagar-ahmedabad",
+  "/luxury-5bhk-nehrunagar",
+  "/eoi",
+]) {
   if (paths.includes(retired)) failures.push(`${retired} must not be in the sitemap`);
 }
 
@@ -45,7 +59,10 @@ for (const pathname of paths) {
   }
   const html = await response.text();
   const title = extract(html, /<title>(.*?)<\/title>/is);
-  const description = extract(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/is);
+  const description = extract(
+    html,
+    /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/is,
+  );
   const canonical = extract(html, /<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/is);
   const h1 = extract(html, /<h1[^>]*>(.*?)<\/h1>/is);
 
@@ -56,7 +73,8 @@ for (const pathname of paths) {
   if (canonical && new URL(canonical).pathname.replace(/\/$/, "") !== pathname.replace(/\/$/, "")) {
     failures.push(`${pathname} canonical points to ${canonical}`);
   }
-  if (titles.has(title)) failures.push(`${pathname} duplicates the title used by ${titles.get(title)}`);
+  if (titles.has(title))
+    failures.push(`${pathname} duplicates the title used by ${titles.get(title)}`);
   titles.set(title, pathname);
 }
 
@@ -66,22 +84,61 @@ if (!/name=["']robots["'][^>]+content=["']noindex, follow["']/i.test(eoiHtml)) {
 }
 
 const notFound = await get("/__seo_not_found__");
-if (notFound.status !== 404) failures.push(`unknown route returned ${notFound.status}, expected 404`);
+if (notFound.status !== 404)
+  failures.push(`unknown route returned ${notFound.status}, expected 404`);
 
-for (const pathname of ["/projects", "/projects/venus-pashmina-bodakdev", "/insights/category/buyer-guides"]) {
+for (const pathname of [
+  "/projects",
+  "/projects/venus-pashmina-bodakdev",
+  "/3-bhk-ahmedabad",
+  "/luxury-4bhk-ahmedabad",
+  "/luxury-5bhk-ahmedabad",
+  "/locations/nehrunagar",
+  "/locations/bodakdev",
+  "/locations/naranpura",
+  "/locations/shela",
+  "/insights/category/buyer-guides",
+]) {
   if (!paths.includes(pathname)) failures.push(`${pathname} is missing from the sitemap`);
 }
 
+for (const [pathname, destination] of [
+  ["/venus-projects-ahmedabad", "/projects"],
+  ["/5bhk-nehrunagar-ahmedabad", "/luxury-5bhk-ahmedabad"],
+  ["/luxury-5bhk-nehrunagar", "/luxury-5bhk-ahmedabad"],
+]) {
+  const response = await get(pathname);
+  if (![301, 308].includes(response.status))
+    failures.push(`${pathname} returned ${response.status}, expected a permanent redirect`);
+  const location = response.headers.get("location");
+  if (location && new URL(location, origin).pathname !== destination)
+    failures.push(`${pathname} redirects to ${location}, expected ${destination}`);
+}
+
+const fiveBhkHtml = await (await get("/luxury-5bhk-ahmedabad")).text();
+if (!fiveBhkHtml.includes("Luxury 5 BHK Apartments in Ahmedabad"))
+  failures.push("5 BHK hub H1 is absent from server HTML");
+if (!fiveBhkHtml.includes("Venus Pashmina"))
+  failures.push("5 BHK hub does not include its verified matching project");
+
 const pashminaHtml = await (await get("/projects/venus-pashmina-bodakdev")).text();
-if (!pashminaHtml.includes("Is Venus Pashmina ready to move?")) failures.push("Pashmina FAQ question is absent from server HTML");
-if (!pashminaHtml.includes("Pashmina in Bodakdev is a ready-to-move")) failures.push("Pashmina FAQ answer is absent from server HTML");
-if (!pashminaHtml.includes("projects/pashmina-hero.webp")) failures.push("Pashmina project social image is absent from server HTML");
-const pashminaOgImages = [...pashminaHtml.matchAll(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"[^>]*>/g)].map((match) => match[1]);
-if (pashminaOgImages.length !== 1 || !pashminaOgImages[0].includes("projects/pashmina-hero.webp")) failures.push(`Pashmina has incorrect OG images: ${pashminaOgImages.join(", ")}`);
+if (!pashminaHtml.includes("Is Venus Pashmina ready to move?"))
+  failures.push("Pashmina FAQ question is absent from server HTML");
+if (!pashminaHtml.includes("Pashmina in Bodakdev is a ready-to-move"))
+  failures.push("Pashmina FAQ answer is absent from server HTML");
+if (!pashminaHtml.includes("projects/pashmina-hero.webp"))
+  failures.push("Pashmina project social image is absent from server HTML");
+const pashminaOgImages = [
+  ...pashminaHtml.matchAll(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"[^>]*>/g),
+].map((match) => match[1]);
+if (pashminaOgImages.length !== 1 || !pashminaOgImages[0].includes("projects/pashmina-hero.webp"))
+  failures.push(`Pashmina has incorrect OG images: ${pashminaOgImages.join(", ")}`);
 
 if (failures.length) {
   console.error(`[seo] Validation failed:\n- ${failures.join("\n- ")}`);
   process.exit(1);
 }
 
-console.log(`[seo] Validated ${paths.length} indexable URLs, /eoi noindex, and genuine 404 handling.`);
+console.log(
+  `[seo] Validated ${paths.length} indexable URLs, /eoi noindex, and genuine 404 handling.`,
+);

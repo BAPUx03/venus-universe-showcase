@@ -15,20 +15,23 @@ const BASE = "https://venusuniverse.in";
 export const Route = createFileRoute("/insights/")({
   head: () => ({
     meta: [
-      { title: "Insights — Luxury Living in Nehrunagar, Ahmedabad | Venus Universe" },
+      { title: "Ahmedabad Property Insights & Venus Project Guides" },
       {
         name: "description",
         content:
-          "Guides on luxury real estate in Nehrunagar & Ahmedabad — investment outlook, home configurations and NRI buying advice from Venus Universe.",
+          "Ahmedabad property insights, Venus project guides, location comparisons, NRI resources and practical buyer due diligence.",
       },
       {
         name: "keywords",
         content:
-          "Nehrunagar real estate, Ahmedabad luxury property guide, NRI property Ahmedabad, luxury apartment insights, Nehrunagar investment",
+          "Ahmedabad property insights, Venus project guides, location guides Ahmedabad, NRI property Ahmedabad, buyer guides",
       },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { property: "og:title", content: "Venus Universe Insights" },
-      { property: "og:description", content: "Guides on luxury real estate in Nehrunagar, Ahmedabad." },
+      { property: "og:title", content: "Ahmedabad Property Insights & Venus Project Guides" },
+      {
+        property: "og:description",
+        content: "Project, location, NRI and buyer guides for Ahmedabad property decisions.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${BASE}/insights` },
       { name: "twitter:card", content: "summary_large_image" },
@@ -94,13 +97,17 @@ function InsightsIndex() {
             >
               <div className="flex items-center gap-3 mb-4">
                 <span className="gold-rule" />
-                <span className="eyebrow flex items-center gap-2"><BookOpen size={13} className="text-gold" /> Insights</span>
+                <span className="eyebrow flex items-center gap-2">
+                  <BookOpen size={13} className="text-gold" /> Insights
+                </span>
               </div>
               <h1 className="font-display text-4xl md:text-5xl leading-[1.05] text-ivory">
-                Luxury living in <span className="text-gradient-gold italic">Nehrunagar</span>, Ahmedabad
+                Ahmedabad Property Insights &amp;{" "}
+                <span className="text-gradient-gold italic">Venus Project Guides</span>
               </h1>
               <p className="mt-5 text-muted-foreground leading-relaxed">
-                Guides and perspectives on buying, investing and living well in central Ahmedabad — from the team behind Venus Universe.
+                Project, location, NRI and buyer guides designed to help you compare verified
+                details before choosing a property in Ahmedabad.
               </p>
             </motion.div>
 
@@ -153,14 +160,24 @@ function InsightsIndex() {
                 ) : null}
                 <div className="flex flex-col justify-center p-7 md:p-10">
                   <span className="eyebrow">Featured guide · {featured.category}</span>
-                  <h2 className="mt-4 max-w-3xl font-display text-2xl text-ivory group-hover:text-gold md:text-3xl">{featured.title}</h2>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{featured.excerpt}</p>
+                  <h2 className="mt-4 max-w-3xl font-display text-2xl text-ivory group-hover:text-gold md:text-3xl">
+                    {featured.title}
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                    {featured.excerpt}
+                  </p>
                   <div className="mt-5 flex items-center gap-2 text-[11px] text-muted-foreground/70">
                     <Clock size={13} />
-                    {new Date(featured.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })} · {featured.readMins} min read
+                    {new Date(featured.date).toLocaleDateString("en-IN", {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    })}{" "}
+                    · {featured.readMins} min read
                   </div>
                   <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-gold">
-                    Read the guide <ArrowRight size={15} className="transition group-hover:translate-x-1" />
+                    Read the guide{" "}
+                    <ArrowRight size={15} className="transition group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>
@@ -208,14 +225,23 @@ function InsightsIndex() {
                     </div>
                   )}
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="text-[10.5px] uppercase tracking-[0.22em] text-gold">{p.category}</div>
+                    <div className="text-[10.5px] uppercase tracking-[0.22em] text-gold">
+                      {p.category}
+                    </div>
                     <h3 className="mt-2 font-display text-xl text-ivory group-hover:text-gold transition leading-snug">
                       {p.title}
                     </h3>
-                    <p className="mt-2 text-[13px] text-muted-foreground leading-relaxed">{p.excerpt}</p>
+                    <p className="mt-2 text-[13px] text-muted-foreground leading-relaxed">
+                      {p.excerpt}
+                    </p>
                     <div className="mt-auto flex items-center gap-2 pt-4 text-[11px] text-muted-foreground/70">
                       <Clock size={12} />
-                      {new Date(p.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })} · {p.readMins} min read
+                      {new Date(p.date).toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}{" "}
+                      · {p.readMins} min read
                     </div>
                   </div>
                 </Link>

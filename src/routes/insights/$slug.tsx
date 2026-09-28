@@ -82,7 +82,7 @@ function InsightPostPage() {
               className="mt-8 max-w-4xl overflow-hidden border border-white/10 bg-card"
             >
               <img src={post.heroImage} alt={`${post.h1} — developer architectural rendering`} className="h-72 w-full object-cover md:h-[430px]" fetchPriority="high" />
-              <figcaption className="px-4 py-3 text-xs text-muted-foreground">Official developer image · Artist's impression</figcaption>
+              <figcaption className="px-4 py-3 text-xs text-muted-foreground">Architectural rendering · Artist's impression</figcaption>
             </motion.figure>
           ) : null}
 
@@ -111,8 +111,6 @@ function InsightPostPage() {
               );
             })}
           </div>
-
-          {post.sources?.length ? <aside className="mt-12 max-w-3xl border-t border-white/10 pt-6" aria-label="Sources"><h2 className="font-display text-xl text-ivory">Sources and verification</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Project details were checked against these primary sources on 22 September 2026. Confirm live availability and unit documents directly before booking.</p><ul className="mt-3 space-y-2">{post.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-sm text-gold underline underline-offset-4">{source.label} ↗</a></li>)}</ul></aside> : null}
 
           {post.relatedProject ? <Link to={("/projects/" + post.relatedProject) as never} className="mt-8 flex max-w-3xl items-center justify-between border border-gold/35 bg-card p-5 text-sm text-ivory hover:border-gold"><span>Explore the full project profile, gallery and FAQs</span><span className="text-gold">View project →</span></Link> : null}
 

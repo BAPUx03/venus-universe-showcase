@@ -1,13 +1,5 @@
-# Project image sources
+# Project image notes
 
-Checked on 22 September 2026. The images in `public/projects/` are optimized WebP copies of the matching images on Venus Infra's official project pages. The developer labels its galleries as architectural renditions or artist's impressions; the website uses the same disclosure. Confirm publication rights with the image owner before deploying to a separate organization.
+The project gallery assets in `public/projects/` are optimized WebP files. Keep each image paired with the correct property and label architectural renderings as artist's impressions. The Planet construction image is an older progress image and must not be described as current site status.
 
-| Local prefix | Official project page |
-| --- | --- |
-| `universe-` | https://www.venusinfra.in/projects/the-universe |
-| `planet-` | https://www.venusinfra.in/the-planet |
-| `deshna-` | https://www.venusinfra.in/venus-deshna |
-| `pashmina-` | https://www.venusinfra.in/venus-pashmina |
-| `stratum-` | https://www.venusinfra.in/stratum |
-
-The `planet-site.webp` image is a dated construction image from the developer's Planet page. It must not be presented as a live site update.
+Confirm publication rights and current project details before deployment. Public project and guide pages contain no outbound source or credit links.

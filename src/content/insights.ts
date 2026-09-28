@@ -185,7 +185,6 @@ export const INSIGHTS: Record<string, InsightPost> = {
     updated: "2026-09-22",
     readMins: 5,
     excerpt: "Compare approved usable area, layout and the full unit cost without relying on unsourced market price bands.",
-    sources: [{ label: "Venus Infra ? The Universe by Venus", url: "https://www.venusinfra.in/projects/the-universe" }],
     body: [
       { type: "p", text: "A headline apartment price is only useful when paired with the exact unit's layout and complete cost sheet. Two 4 BHK homes can have different usable space, balconies, views, parking and payment schedules. Start with documents for the units actually available." },
       { type: "h2", text: "Compare the area statement" },
@@ -270,7 +269,7 @@ export const INSIGHTS: Record<string, InsightPost> = {
     ],
     faq: [
       { q: "Which Venus project in Ahmedabad is ready to move?", a: "Venus Pashmina in Bodakdev offers ready-to-move ultra-luxury 4 and 5 BHK residences, and Stratum @ Venus Grounds in Nehru Nagar is ready commercial space." },
-      { q: "Which Venus project is newly launched?", a: "Venus Infra lists The Universe by Venus in Nehru Nagar as newly launched. The Planet and Deshna are listed as ongoing." },
+      { q: "Which Venus project is newly launched?", a: "The Universe by Venus in Nehru Nagar is newly launched. The Planet and Deshna are listed as ongoing." },
       { q: "Does Venus have a commercial project in Ahmedabad?", a: "Yes. Stratum @ Venus Grounds in Nehru Nagar offers commercial offices and retail units, ready to move." },
       { q: "Which Venus project offers 3 BHK homes?", a: "The Planet by Venus in Shela and Venus Deshna in Naranpura are planned as 3 BHK premium residences." },
     ],

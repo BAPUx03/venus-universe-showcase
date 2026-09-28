@@ -51,6 +51,7 @@ import { Route as EoiRouteImport } from './routes/eoi'
 import { Route as BestLuxuryProjectAhmedabadRouteImport } from './routes/best-luxury-project-ahmedabad'
 import { Route as R5bhkNehrunagarAhmedabadRouteImport } from './routes/5bhk-nehrunagar-ahmedabad'
 import { Route as R4bhkNehrunagarAhmedabadRouteImport } from './routes/4bhk-nehrunagar-ahmedabad'
+import { Route as R3BhkAhmedabadRouteImport } from './routes/3-bhk-ahmedabad'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
@@ -59,6 +60,8 @@ import { Route as ProjectsVenusDeshnaNaranpuraRouteImport } from './routes/proje
 import { Route as ProjectsTheUniverseByVenusNehrunagarRouteImport } from './routes/projects/the-universe-by-venus-nehrunagar'
 import { Route as ProjectsThePlanetByVenusShelaRouteImport } from './routes/projects/the-planet-by-venus-shela'
 import { Route as ProjectsStratumVenusGroundsNehrunagarRouteImport } from './routes/projects/stratum-venus-grounds-nehrunagar'
+import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
+import { Route as LocationsLocationRouteImport } from './routes/locations/$location'
 import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -299,6 +302,11 @@ const R4bhkNehrunagarAhmedabadRoute =
     path: '/4bhk-nehrunagar-ahmedabad',
     getParentRoute: () => rootRouteImport,
   } as any)
+const R3BhkAhmedabadRoute = R3BhkAhmedabadRouteImport.update({
+  id: '/3-bhk-ahmedabad',
+  path: '/3-bhk-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -344,6 +352,16 @@ const ProjectsStratumVenusGroundsNehrunagarRoute =
     path: '/projects/stratum-venus-grounds-nehrunagar',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsLocationRoute = LocationsLocationRouteImport.update({
+  id: '/locations/$location',
+  path: '/locations/$location',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsightsSlugRoute = InsightsSlugRouteImport.update({
   id: '/insights/$slug',
   path: '/insights/$slug',
@@ -392,6 +410,7 @@ const ApiPublicHooksReconcileLeadsRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/3-bhk-ahmedabad': typeof R3BhkAhmedabadRoute
   '/4bhk-nehrunagar-ahmedabad': typeof R4bhkNehrunagarAhmedabadRoute
   '/5bhk-nehrunagar-ahmedabad': typeof R5bhkNehrunagarAhmedabadRoute
   '/best-luxury-project-ahmedabad': typeof BestLuxuryProjectAhmedabadRoute
@@ -437,6 +456,8 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/locations/$location': typeof LocationsLocationRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/stratum-venus-grounds-nehrunagar': typeof ProjectsStratumVenusGroundsNehrunagarRoute
   '/projects/the-planet-by-venus-shela': typeof ProjectsThePlanetByVenusShelaRoute
   '/projects/the-universe-by-venus-nehrunagar': typeof ProjectsTheUniverseByVenusNehrunagarRoute
@@ -452,6 +473,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/3-bhk-ahmedabad': typeof R3BhkAhmedabadRoute
   '/4bhk-nehrunagar-ahmedabad': typeof R4bhkNehrunagarAhmedabadRoute
   '/5bhk-nehrunagar-ahmedabad': typeof R5bhkNehrunagarAhmedabadRoute
   '/best-luxury-project-ahmedabad': typeof BestLuxuryProjectAhmedabadRoute
@@ -497,6 +519,8 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/locations/$location': typeof LocationsLocationRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/stratum-venus-grounds-nehrunagar': typeof ProjectsStratumVenusGroundsNehrunagarRoute
   '/projects/the-planet-by-venus-shela': typeof ProjectsThePlanetByVenusShelaRoute
   '/projects/the-universe-by-venus-nehrunagar': typeof ProjectsTheUniverseByVenusNehrunagarRoute
@@ -513,6 +537,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/3-bhk-ahmedabad': typeof R3BhkAhmedabadRoute
   '/4bhk-nehrunagar-ahmedabad': typeof R4bhkNehrunagarAhmedabadRoute
   '/5bhk-nehrunagar-ahmedabad': typeof R5bhkNehrunagarAhmedabadRoute
   '/best-luxury-project-ahmedabad': typeof BestLuxuryProjectAhmedabadRoute
@@ -558,6 +583,8 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/locations/$location': typeof LocationsLocationRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/stratum-venus-grounds-nehrunagar': typeof ProjectsStratumVenusGroundsNehrunagarRoute
   '/projects/the-planet-by-venus-shela': typeof ProjectsThePlanetByVenusShelaRoute
   '/projects/the-universe-by-venus-nehrunagar': typeof ProjectsTheUniverseByVenusNehrunagarRoute
@@ -575,6 +602,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/3-bhk-ahmedabad'
     | '/4bhk-nehrunagar-ahmedabad'
     | '/5bhk-nehrunagar-ahmedabad'
     | '/best-luxury-project-ahmedabad'
@@ -620,6 +648,8 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/insights/$slug'
+    | '/locations/$location'
+    | '/projects/$slug'
     | '/projects/stratum-venus-grounds-nehrunagar'
     | '/projects/the-planet-by-venus-shela'
     | '/projects/the-universe-by-venus-nehrunagar'
@@ -635,6 +665,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/3-bhk-ahmedabad'
     | '/4bhk-nehrunagar-ahmedabad'
     | '/5bhk-nehrunagar-ahmedabad'
     | '/best-luxury-project-ahmedabad'
@@ -680,6 +711,8 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/insights/$slug'
+    | '/locations/$location'
+    | '/projects/$slug'
     | '/projects/stratum-venus-grounds-nehrunagar'
     | '/projects/the-planet-by-venus-shela'
     | '/projects/the-universe-by-venus-nehrunagar'
@@ -695,6 +728,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/3-bhk-ahmedabad'
     | '/4bhk-nehrunagar-ahmedabad'
     | '/5bhk-nehrunagar-ahmedabad'
     | '/best-luxury-project-ahmedabad'
@@ -740,6 +774,8 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/insights/$slug'
+    | '/locations/$location'
+    | '/projects/$slug'
     | '/projects/stratum-venus-grounds-nehrunagar'
     | '/projects/the-planet-by-venus-shela'
     | '/projects/the-universe-by-venus-nehrunagar'
@@ -756,6 +792,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R3BhkAhmedabadRoute: typeof R3BhkAhmedabadRoute
   R4bhkNehrunagarAhmedabadRoute: typeof R4bhkNehrunagarAhmedabadRoute
   R5bhkNehrunagarAhmedabadRoute: typeof R5bhkNehrunagarAhmedabadRoute
   BestLuxuryProjectAhmedabadRoute: typeof BestLuxuryProjectAhmedabadRoute
@@ -801,6 +838,8 @@ export interface RootRouteChildren {
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
+  LocationsLocationRoute: typeof LocationsLocationRoute
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
   ProjectsStratumVenusGroundsNehrunagarRoute: typeof ProjectsStratumVenusGroundsNehrunagarRoute
   ProjectsThePlanetByVenusShelaRoute: typeof ProjectsThePlanetByVenusShelaRoute
   ProjectsTheUniverseByVenusNehrunagarRoute: typeof ProjectsTheUniverseByVenusNehrunagarRoute
@@ -1111,6 +1150,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R4bhkNehrunagarAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/3-bhk-ahmedabad': {
+      id: '/3-bhk-ahmedabad'
+      path: '/3-bhk-ahmedabad'
+      fullPath: '/3-bhk-ahmedabad'
+      preLoaderRoute: typeof R3BhkAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -1165,6 +1211,20 @@ declare module '@tanstack/react-router' {
       path: '/projects/stratum-venus-grounds-nehrunagar'
       fullPath: '/projects/stratum-venus-grounds-nehrunagar'
       preLoaderRoute: typeof ProjectsStratumVenusGroundsNehrunagarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/$location': {
+      id: '/locations/$location'
+      path: '/locations/$location'
+      fullPath: '/locations/$location'
+      preLoaderRoute: typeof LocationsLocationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insights/$slug': {
@@ -1228,6 +1288,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R3BhkAhmedabadRoute: R3BhkAhmedabadRoute,
   R4bhkNehrunagarAhmedabadRoute: R4bhkNehrunagarAhmedabadRoute,
   R5bhkNehrunagarAhmedabadRoute: R5bhkNehrunagarAhmedabadRoute,
   BestLuxuryProjectAhmedabadRoute: BestLuxuryProjectAhmedabadRoute,
@@ -1277,6 +1338,8 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   InsightsSlugRoute: InsightsSlugRoute,
+  LocationsLocationRoute: LocationsLocationRoute,
+  ProjectsSlugRoute: ProjectsSlugRoute,
   ProjectsStratumVenusGroundsNehrunagarRoute:
     ProjectsStratumVenusGroundsNehrunagarRoute,
   ProjectsThePlanetByVenusShelaRoute: ProjectsThePlanetByVenusShelaRoute,

@@ -1,13 +1,48 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { HERO_VIDEO_MP4_FALLBACK_URL, HERO_VIDEO_URL } from "@/lib/media";
 import { PREMIUM_IMAGES } from "@/lib/premiumImages";
 import type { SiteContent } from "@/content/defaultContent";
 
-export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"]; headingLevel?: "h1" | "h2" }) {
+export function Hero({
+  hero,
+  headingLevel = "h1",
+}: {
+  hero: SiteContent["hero"];
+  headingLevel?: "h1" | "h2";
+}) {
+  const [loadVideo, setLoadVideo] = useState(false);
   const configuredVideo = hero.videoUrl?.trim();
-  const webmSrc = configuredVideo && /\.webm(?:\?|$)/i.test(configuredVideo) ? configuredVideo : HERO_VIDEO_URL;
-  const mp4Src = configuredVideo && /\.mp4(?:\?|$)/i.test(configuredVideo) ? configuredVideo : HERO_VIDEO_MP4_FALLBACK_URL;
+  const webmSrc =
+    configuredVideo && /\.webm(?:\?|$)/i.test(configuredVideo) ? configuredVideo : HERO_VIDEO_URL;
+  const mp4Src =
+    configuredVideo && /\.mp4(?:\?|$)/i.test(configuredVideo)
+      ? configuredVideo
+      : HERO_VIDEO_MP4_FALLBACK_URL;
   const Heading = headingLevel;
+
+  useEffect(() => {
+    let timer: number | undefined;
+    const enableVideo = () => {
+      const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+        .connection;
+      const avoidsMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const compactViewport = window.matchMedia("(max-width: 767px)").matches;
+
+      if (!connection?.saveData && !avoidsMotion && !compactViewport) {
+        timer = window.setTimeout(() => setLoadVideo(true), 1200);
+      }
+    };
+
+    if (document.readyState === "complete") enableVideo();
+    else window.addEventListener("load", enableVideo, { once: true });
+
+    return () => {
+      window.removeEventListener("load", enableVideo);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, []);
+
   return (
     <section
       id="home"
@@ -16,20 +51,33 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
     >
       {/* Background */}
       <div className="absolute inset-0">
-        <video
-          key={webmSrc}
-          poster={PREMIUM_IMAGES.arrival.src}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+        <img
+          src={PREMIUM_IMAGES.arrival.src}
+          srcSet={PREMIUM_IMAGES.arrival.srcSet}
+          sizes="100vw"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
           aria-hidden="true"
           className="w-full h-full object-cover"
-        >
-          <source src={webmSrc} type="video/webm" />
-          <source src={mp4Src} type="video/mp4" />
-        </video>
+          style={{ objectPosition: PREMIUM_IMAGES.arrival.position }}
+        />
+        {loadVideo && (
+          <video
+            key={webmSrc}
+            poster={PREMIUM_IMAGES.arrival.src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+          >
+            <source src={webmSrc} type="video/webm" />
+            <source src={mp4Src} type="video/mp4" />
+          </video>
+        )}
         {/* Gradient overlays — softer for clean editorial look */}
         <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.12_0.03_35/0.9)] via-[oklch(0.16_0.035_35/0.45)] to-black/20" />
         <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.05_25/0.72)] via-transparent to-transparent" />
@@ -50,7 +98,8 @@ export function Hero({ hero, headingLevel = "h1" }: { hero: SiteContent["hero"];
             </span>
           </div>
           <Heading className="font-display font-bold text-[clamp(1.75rem,4vw,3.5rem)] leading-[1.1] text-white tracking-tight">
-            Premium <span className="text-gradient-gold italic">4 BHK Residences</span> in Nehrunagar, Ahmedabad
+            Premium <span className="text-gradient-gold italic">4 BHK Residences</span> in
+            Nehrunagar, Ahmedabad
           </Heading>
           <p className="mt-5 text-[11px] font-semibold tracking-[0.22em] uppercase text-white/75">
             The Universe by Venus · Nehrunagar, Ahmedabad · Now Live

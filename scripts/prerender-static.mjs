@@ -11,7 +11,9 @@ if (process.env.DEPLOY_TARGET !== "netlify") {
   process.exit(0);
 }
 
-const serverBundle = [resolve(".output/server/index.mjs"), resolve("dist/server/server.js")].find(existsSync);
+const serverBundle = [resolve(".output/server/index.mjs"), resolve("dist/server/server.js")].find(
+  existsSync,
+);
 if (!serverBundle) {
   console.error("[prerender] Server bundle not found.");
   process.exit(1);
@@ -63,15 +65,17 @@ const sitemapPaths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => 
 
 // Conversion and admin routes are deliberately absent from the sitemap but
 // still need real route HTML on a static deployment.
-const htmlPaths = [...new Set([
-  ...sitemapPaths,
-  "/venus-projects-ahmedabad", // retained URL, canonical points to /projects
-  "/insights/category/location-guides",
-  "/insights/category/nri-guides",
-  "/insights/category/tax-and-legal",
-  "/eoi",
-  "/studio",
-])];
+const htmlPaths = [
+  ...new Set([
+    ...sitemapPaths,
+    "/insights/category/project-guides",
+    "/insights/category/location-guides",
+    "/insights/category/nri-guides",
+    "/insights/category/tax-and-legal",
+    "/eoi",
+    "/studio",
+  ]),
+];
 
 for (const pathname of htmlPaths) {
   const response = await request(pathname);
@@ -79,7 +83,8 @@ for (const pathname of htmlPaths) {
     throw new Error(`${pathname} render failed with ${response.status}`);
   }
   const html = await response.text();
-  const relativePath = pathname === "/" ? "index.html" : `${pathname.replace(/^\//, "")}/index.html`;
+  const relativePath =
+    pathname === "/" ? "index.html" : `${pathname.replace(/^\//, "")}/index.html`;
   writePublic(relativePath, html);
 }
 

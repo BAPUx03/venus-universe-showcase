@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LandingPage } from "@/components/site/LandingPage";
-import { LANDING_PAGES, buildLandingHead } from "@/lib/seo/landingPages";
+import { DiscoveryHubPage } from "@/components/site/DiscoveryHubPage";
+import { buildDiscoveryHead, getDiscoveryHub } from "@/lib/seo/discoveryHubs";
 
-const SLUG = "luxury-real-estate-ahmedabad";
+const PATH = "/luxury-real-estate-ahmedabad";
 
 export const Route = createFileRoute("/luxury-real-estate-ahmedabad")({
-  head: () => buildLandingHead(SLUG),
-  component: () => <LandingPage config={LANDING_PAGES[SLUG]} />,
+  head: () => buildDiscoveryHead(PATH),
+  component: () => <DiscoveryHubPage config={getDiscoveryHub(PATH)!} />,
 });

@@ -12,8 +12,35 @@ const BASE = "https://venusuniverse.in";
 export interface ProjectConfig {
   slug: string;
   name: string;
+  shortName: string;
+  developer: string;
+  city: "Ahmedabad";
+  area: string;
+  microMarket: string;
+  lastVerified: string;
+  published: boolean;
+  indexable: boolean;
+  featured: boolean;
   status: "New launch" | "Under construction" | "Ready to move";
   projectType: "Residential" | "Commercial" | "Mixed use";
+  configurations: string[];
+  priceDisplay: "On Request";
+  possession: string;
+  address?: string;
+  latitude?: number;
+  longitude?: number;
+  carpetArea?: string;
+  unitSizes?: string[];
+  reraUrl?: string;
+  architect?: string;
+  floorPlans?: Array<{ label: string; previewImage?: string; gated: boolean }>;
+  brochure?: { url?: string; gated: boolean };
+  nearbyLandmarks?: string[];
+  connectivity?: string[];
+  relatedLocationSlugs: string[];
+  relatedConfigurationSlugs: string[];
+  relatedProjectSlugs: string[];
+  relatedArticleSlugs: string[];
   ogImage: string;
   title: string;
   description: string;
@@ -28,7 +55,6 @@ export interface ProjectConfig {
   /** Long-form, page-end content section paragraphs */
   content: Array<{ heading: string; paras: string[] }>;
   faq: Array<{ q: string; a: string }>;
-  developerSource: string;
   reraNumber?: string;
   images: Array<{ src: string; alt: string; caption: string }>;
   amenities: string[];
@@ -40,14 +66,54 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
   "the-universe-by-venus-nehrunagar": {
     slug: "the-universe-by-venus-nehrunagar",
     name: "The Universe by Venus",
-    developerSource: "https://www.venusinfra.in/projects/the-universe",
+    shortName: "The Universe",
+    developer: "Venus",
+    city: "Ahmedabad",
+    area: "Nehru Nagar",
+    microMarket: "Central Ahmedabad",
+    lastVerified: "2026-09-22",
+    published: true,
+    indexable: true,
+    featured: true,
+    configurations: ["4 BHK"],
+    priceDisplay: "On Request",
+    possession: "Under construction; confirm the current schedule",
+    carpetArea: "Approx. 1,546 to 2,459 sq ft RERA carpet across published 4 BHK plans",
+    architect: "Hafeez Contractor",
+    floorPlans: [{ label: "Block-specific 4 BHK plans", gated: true }],
+    brochure: { gated: true },
+    relatedLocationSlugs: ["nehrunagar"],
+    relatedConfigurationSlugs: ["luxury-4bhk-ahmedabad"],
+    relatedProjectSlugs: ["venus-pashmina-bodakdev", "stratum-venus-grounds-nehrunagar"],
+    relatedArticleSlugs: [],
     reraNumber: "PR/GJ/AHMEDABAD/AHMEDABAD CITY/AUDA/MAA17082/080726/311232",
     images: [
-      { src: "/projects/universe-hero.webp", alt: "The Universe by Venus residential towers at Nehru Nagar, architectural rendering", caption: "The Universe by Venus · Architectural rendering" },
-      { src: "/projects/universe-architecture.webp", alt: "The Universe by Venus tower architecture at night, artist's impression", caption: "Tower architecture · Artist's impression" },
-      { src: "/projects/universe-gallery.webp", alt: "The Universe by Venus project gallery rendering", caption: "Project gallery · Artist's impression" },
+      {
+        src: "/projects/universe-hero.webp",
+        alt: "The Universe by Venus residential towers at Nehru Nagar, architectural rendering",
+        caption: "The Universe by Venus · Architectural rendering",
+      },
+      {
+        src: "/projects/universe-architecture.webp",
+        alt: "The Universe by Venus tower architecture at night, artist's impression",
+        caption: "Tower architecture · Artist's impression",
+      },
+      {
+        src: "/projects/universe-gallery.webp",
+        alt: "The Universe by Venus project gallery rendering",
+        caption: "Project gallery · Artist's impression",
+      },
     ],
-    amenities: ["Grand clubhouse", "Swimming pool", "Gymnasium", "Pickleball and basketball courts", "Jogging track", "Children's play areas", "Landscaped gardens", "High-street retail"],
+    amenities: [
+      "Grand clubhouse",
+      "Swimming pool",
+      "Gymnasium",
+      "Pickleball and basketball courts",
+      "Jogging track",
+      "Children's play areas",
+      "Landscaped gardens",
+      "High-street retail",
+    ],
     status: "New launch",
     projectType: "Mixed use",
     ogImage: "/projects/universe-hero.webp",
@@ -87,11 +153,26 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
       },
     ],
     faq: [
-      { q: "Where is The Universe by Venus located?", a: "It is in Nehru Nagar, central Ahmedabad, with access to CG Road, Ashram Road, Paldi and IIM-A." },
-      { q: "What is the status of The Universe by Venus?", a: "The project is live and under construction. Current pricing, availability and floor plans are shared directly by the sales team." },
-      { q: "Does the project include retail?", a: "Yes. The scheme is planned as ultra-luxury residences with grade-level high-street retail within the same development." },
-      { q: "Who is designing The Universe by Venus?", a: "Venus Infra credits Hafeez Contractor for architecture, SWA Group for principal landscape, HBA for interiors and LET Design for lighting." },
-      { q: "How can I check a specific apartment?", a: "Ask for its approved plan, RERA carpet statement, current inventory status, full price sheet and draft agreement before making a booking decision." },
+      {
+        q: "Where is The Universe by Venus located?",
+        a: "It is in Nehru Nagar, central Ahmedabad, with access to CG Road, Ashram Road, Paldi and IIM-A.",
+      },
+      {
+        q: "What is the status of The Universe by Venus?",
+        a: "The project is live and under construction. Current pricing, availability and floor plans are shared directly by the sales team.",
+      },
+      {
+        q: "Does the project include retail?",
+        a: "Yes. The scheme is planned as ultra-luxury residences with grade-level high-street retail within the same development.",
+      },
+      {
+        q: "Who is designing The Universe by Venus?",
+        a: "The project lists Hafeez Contractor for architecture, SWA Group for principal landscape, HBA for interiors and LET Design for lighting.",
+      },
+      {
+        q: "How can I check a specific apartment?",
+        a: "Ask for its approved plan, RERA carpet statement, current inventory status, full price sheet and draft agreement before making a booking decision.",
+      },
     ],
     internalLink: { label: "Explore the project", to: "/" },
   },
@@ -99,14 +180,53 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
   "the-planet-by-venus-shela": {
     slug: "the-planet-by-venus-shela",
     name: "The Planet by Venus",
-    developerSource: "https://www.venusinfra.in/the-planet",
+    shortName: "The Planet",
+    developer: "Venus",
+    city: "Ahmedabad",
+    area: "Shela",
+    microMarket: "South-west Ahmedabad",
+    lastVerified: "2026-09-22",
+    published: true,
+    indexable: true,
+    featured: false,
+    configurations: ["3 BHK", "Retail"],
+    priceDisplay: "On Request",
+    possession: "Under construction; confirm the current schedule",
+    architect: "Mansi Shah Architects",
+    floorPlans: [{ label: "3 BHK unit plans", gated: true }],
+    brochure: { gated: true },
+    relatedLocationSlugs: ["shela"],
+    relatedConfigurationSlugs: ["3-bhk-ahmedabad"],
+    relatedProjectSlugs: ["venus-deshna-naranpura"],
+    relatedArticleSlugs: ["the-planet-club-o7-road-3bhk-guide"],
     reraNumber: "PR/GJ/AHMEDABAD/DASKROI/Ahmedabad Municipal Corporation/MAA14626/311224/311230",
     images: [
-      { src: "/projects/planet-hero.webp", alt: "The Planet by Venus residential project on Club O7 Road, artist's impression", caption: "The Planet by Venus · Artist's impression" },
-      { src: "/projects/planet-gallery.webp", alt: "The Planet by Venus amenity and building rendering", caption: "Project gallery · Artist's impression" },
-      { src: "/projects/planet-site.webp", alt: "The Planet by Venus construction progress photograph from developer", caption: "Developer construction update · May 2026; confirm current progress" },
+      {
+        src: "/projects/planet-hero.webp",
+        alt: "The Planet by Venus residential project on Club O7 Road, artist's impression",
+        caption: "The Planet by Venus · Artist's impression",
+      },
+      {
+        src: "/projects/planet-gallery.webp",
+        alt: "The Planet by Venus amenity and building rendering",
+        caption: "Project gallery · Artist's impression",
+      },
+      {
+        src: "/projects/planet-site.webp",
+        alt: "The Planet by Venus construction progress photograph from developer",
+        caption: "Developer construction update · May 2026; confirm current progress",
+      },
     ],
-    amenities: ["Central landscaped garden", "Clubhouse", "Banquet and multipurpose hall", "Library", "Children's play spaces", "Gym and yoga spaces", "Sports areas", "Retail shops"],
+    amenities: [
+      "Central landscaped garden",
+      "Clubhouse",
+      "Banquet and multipurpose hall",
+      "Library",
+      "Children's play spaces",
+      "Gym and yoga spaces",
+      "Sports areas",
+      "Retail shops",
+    ],
     status: "Under construction",
     projectType: "Mixed use",
     ogImage: "/projects/planet-hero.webp",
@@ -145,24 +265,74 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
       },
     ],
     faq: [
-      { q: "Where is The Planet by Venus located?", a: "It is on Club O7 Road in Shela, south-west Ahmedabad, with quick access to SP Ring Road." },
-      { q: "What configurations does The Planet by Venus offer?", a: "It offers 3 Bed residences and shops. Venus Infra currently lists it as ongoing." },
-      { q: "How does it compare with The Universe by Venus?", a: "The Planet is a 3 BHK project in Shela, while The Universe by Venus is an ultra-luxury 4 BHK development in central Nehru Nagar." },
-      { q: "Is The Planet ready to move?", a: "No. Venus Infra lists The Planet as ongoing. Ask for the current construction update and proposed possession schedule." },
-      { q: "What is The Planet's RERA registration?", a: "The developer lists PR/GJ/AHMEDABAD/DASKROI/Ahmedabad Municipal Corporation/MAA14626/311224/311230. Verify the live record before booking." },
+      {
+        q: "Where is The Planet by Venus located?",
+        a: "It is on Club O7 Road in Shela, south-west Ahmedabad, with quick access to SP Ring Road.",
+      },
+      {
+        q: "What configurations does The Planet by Venus offer?",
+        a: "It offers 3 Bed residences and shops. The project is currently listed as ongoing.",
+      },
+      {
+        q: "How does it compare with The Universe by Venus?",
+        a: "The Planet is a 3 BHK project in Shela, while The Universe by Venus is an ultra-luxury 4 BHK development in central Nehru Nagar.",
+      },
+      {
+        q: "Is The Planet ready to move?",
+        a: "No. The Planet is listed as ongoing. Ask for the current construction update and proposed possession schedule.",
+      },
+      {
+        q: "What is The Planet's RERA registration?",
+        a: "The developer lists PR/GJ/AHMEDABAD/DASKROI/Ahmedabad Municipal Corporation/MAA14626/311224/311230. Verify the live record before booking.",
+      },
     ],
   },
 
   "venus-deshna-naranpura": {
     slug: "venus-deshna-naranpura",
     name: "Venus Deshna",
-    developerSource: "https://www.venusinfra.in/venus-deshna",
-    reraNumber: "PR/GJ/AHMEDABAD/AHMEDABAD CITY/Ahmedabad Municipal Corporation/RAA13916/310724/311228",
+    shortName: "Deshna",
+    developer: "Venus",
+    city: "Ahmedabad",
+    area: "Naranpura",
+    microMarket: "West Ahmedabad",
+    lastVerified: "2026-09-22",
+    published: true,
+    indexable: true,
+    featured: false,
+    configurations: ["3 BHK"],
+    priceDisplay: "On Request",
+    possession: "Under construction; confirm the current schedule",
+    floorPlans: [{ label: "3 BHK unit plans", gated: true }],
+    brochure: { gated: true },
+    relatedLocationSlugs: ["naranpura"],
+    relatedConfigurationSlugs: ["3-bhk-ahmedabad"],
+    relatedProjectSlugs: ["the-planet-by-venus-shela"],
+    relatedArticleSlugs: ["venus-deshna-naranpura-3bhk-guide"],
+    reraNumber:
+      "PR/GJ/AHMEDABAD/AHMEDABAD CITY/Ahmedabad Municipal Corporation/RAA13916/310724/311228",
     images: [
-      { src: "/projects/deshna-hero.webp", alt: "Venus Deshna residential building in Naranpura, artist's impression", caption: "Venus Deshna · Artist's impression" },
-      { src: "/projects/deshna-gallery.webp", alt: "Venus Deshna residential project rendering", caption: "Project gallery · Artist's impression" },
+      {
+        src: "/projects/deshna-hero.webp",
+        alt: "Venus Deshna residential building in Naranpura, artist's impression",
+        caption: "Venus Deshna · Artist's impression",
+      },
+      {
+        src: "/projects/deshna-gallery.webp",
+        alt: "Venus Deshna residential project rendering",
+        caption: "Project gallery · Artist's impression",
+      },
     ],
-    amenities: ["Air-conditioned clubhouse", "Gym", "Children's play area", "Open-to-sky play area", "Indoor games", "Gathering lawn", "Gated entry and CCTV", "Piped gas supply"],
+    amenities: [
+      "Air-conditioned clubhouse",
+      "Gym",
+      "Children's play area",
+      "Open-to-sky play area",
+      "Indoor games",
+      "Gathering lawn",
+      "Gated entry and CCTV",
+      "Piped gas supply",
+    ],
     status: "Under construction",
     projectType: "Residential",
     ogImage: "/projects/deshna-hero.webp",
@@ -201,24 +371,74 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
       },
     ],
     faq: [
-      { q: "What is the status of Venus Deshna?", a: "Venus Deshna is under construction in Naranpura, Ahmedabad." },
-      { q: "What configuration is available at Venus Deshna?", a: "It is planned as 3 BHK premium residences. Exact carpet areas and pricing should be confirmed with the sales team." },
-      { q: "Is Naranpura a good area to buy in Ahmedabad?", a: "Naranpura is a mature, end-user driven west Ahmedabad neighbourhood with metro access, schools and daily retail, and limited new premium supply." },
-      { q: "How many towers are planned at Venus Deshna?", a: "The developer describes two towers in a 13-storey, purely residential development." },
-      { q: "What should I request for a Deshna apartment?", a: "Request the unit-specific approved plan, area statement, current construction schedule, complete cost sheet and parking allocation." },
+      {
+        q: "What is the status of Venus Deshna?",
+        a: "Venus Deshna is under construction in Naranpura, Ahmedabad.",
+      },
+      {
+        q: "What configuration is available at Venus Deshna?",
+        a: "It is planned as 3 BHK premium residences. Exact carpet areas and pricing should be confirmed with the sales team.",
+      },
+      {
+        q: "Is Naranpura a good area to buy in Ahmedabad?",
+        a: "Naranpura is a mature, end-user driven west Ahmedabad neighbourhood with metro access, schools and daily retail, and limited new premium supply.",
+      },
+      {
+        q: "How many towers are planned at Venus Deshna?",
+        a: "The developer describes two towers in a 13-storey, purely residential development.",
+      },
+      {
+        q: "What should I request for a Deshna apartment?",
+        a: "Request the unit-specific approved plan, area statement, current construction schedule, complete cost sheet and parking allocation.",
+      },
     ],
   },
 
   "venus-pashmina-bodakdev": {
     slug: "venus-pashmina-bodakdev",
     name: "Venus Pashmina",
-    developerSource: "https://www.venusinfra.in/venus-pashmina",
+    shortName: "Pashmina",
+    developer: "Venus",
+    city: "Ahmedabad",
+    area: "Bodakdev",
+    microMarket: "West Ahmedabad",
+    lastVerified: "2026-09-22",
+    published: true,
+    indexable: true,
+    featured: true,
+    configurations: ["4 BHK", "5 BHK"],
+    priceDisplay: "On Request",
+    possession: "Ready to move; confirm unit-level handover documents",
+    floorPlans: [{ label: "4 and 5 BHK unit plans", gated: true }],
+    brochure: { gated: true },
+    relatedLocationSlugs: ["bodakdev"],
+    relatedConfigurationSlugs: ["luxury-4bhk-ahmedabad", "luxury-5bhk-ahmedabad"],
+    relatedProjectSlugs: ["the-universe-by-venus-nehrunagar"],
+    relatedArticleSlugs: ["venus-pashmina-bodakdev-buying-guide"],
     reraNumber: "PR/GJ/AHMEDABAD/AHMEDABAD CITY/AUDA/RAA08400/030521",
     images: [
-      { src: "/projects/pashmina-hero.webp", alt: "Venus Pashmina tower behind Rajpath Club, artist's impression", caption: "Venus Pashmina · Artist's impression" },
-      { src: "/projects/pashmina-gallery.webp", alt: "Venus Pashmina luxury residence rendering", caption: "Project gallery · Artist's impression" },
+      {
+        src: "/projects/pashmina-hero.webp",
+        alt: "Venus Pashmina tower behind Rajpath Club, artist's impression",
+        caption: "Venus Pashmina · Artist's impression",
+      },
+      {
+        src: "/projects/pashmina-gallery.webp",
+        alt: "Venus Pashmina luxury residence rendering",
+        caption: "Project gallery · Artist's impression",
+      },
     ],
-    amenities: ["Club Pashmina", "Approx. 50,000 sq ft amenity floor", "Podium garden", "Community hall", "Gathering lawn", "Gym", "Indoor games", "Children's play area", "Senior citizen sit-out"],
+    amenities: [
+      "Club Pashmina",
+      "Approx. 50,000 sq ft amenity floor",
+      "Podium garden",
+      "Community hall",
+      "Gathering lawn",
+      "Gym",
+      "Indoor games",
+      "Children's play area",
+      "Senior citizen sit-out",
+    ],
     status: "Ready to move",
     projectType: "Residential",
     ogImage: "/projects/pashmina-hero.webp",
@@ -257,23 +477,70 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
       },
     ],
     faq: [
-      { q: "Is Venus Pashmina ready to move?", a: "Yes. Venus Pashmina in Bodakdev is a ready-to-move ultra-luxury development." },
-      { q: "What configurations are available at Venus Pashmina?", a: "It offers ultra-luxury 4 BHK and 5 BHK residences. Current availability should be confirmed with the sales team." },
-      { q: "Where exactly is Venus Pashmina?", a: "It is in Bodakdev, behind Rajpath Club, in prime west Ahmedabad close to SG Highway." },
-      { q: "What amenities does the developer list?", a: "Venus Infra lists Club Pashmina, a podium garden, community hall, gathering lawn, gym, indoor games and children's play space. Inspect which spaces are operational." },
-      { q: "What documents matter for a ready home?", a: "Ask for the exact apartment plan and area statement, parking allocation, occupancy or handover documents and a complete cost sheet." },
+      {
+        q: "Is Venus Pashmina ready to move?",
+        a: "Yes. Venus Pashmina in Bodakdev is a ready-to-move ultra-luxury development.",
+      },
+      {
+        q: "What configurations are available at Venus Pashmina?",
+        a: "It offers ultra-luxury 4 BHK and 5 BHK residences. Current availability should be confirmed with the sales team.",
+      },
+      {
+        q: "Where exactly is Venus Pashmina?",
+        a: "It is in Bodakdev, behind Rajpath Club, in prime west Ahmedabad close to SG Highway.",
+      },
+      {
+        q: "What amenities are listed at Pashmina?",
+        a: "The project lists Club Pashmina, a podium garden, community hall, gathering lawn, gym, indoor games and children's play space. Inspect which spaces are operational.",
+      },
+      {
+        q: "What documents matter for a ready home?",
+        a: "Ask for the exact apartment plan and area statement, parking allocation, occupancy or handover documents and a complete cost sheet.",
+      },
     ],
   },
 
   "stratum-venus-grounds-nehrunagar": {
     slug: "stratum-venus-grounds-nehrunagar",
     name: "Stratum @ Venus Grounds",
-    developerSource: "https://www.venusinfra.in/stratum",
+    shortName: "Stratum",
+    developer: "Venus",
+    city: "Ahmedabad",
+    area: "Nehru Nagar",
+    microMarket: "Central Ahmedabad",
+    lastVerified: "2026-09-22",
+    published: true,
+    indexable: true,
+    featured: false,
+    configurations: ["Office", "Retail"],
+    priceDisplay: "On Request",
+    possession: "Ready to move; confirm space-level handover terms",
+    architect: "AEDAS, Singapore",
+    floorPlans: [{ label: "Office and retail layouts", gated: true }],
+    brochure: { gated: true },
+    relatedLocationSlugs: ["nehrunagar"],
+    relatedConfigurationSlugs: [],
+    relatedProjectSlugs: ["the-universe-by-venus-nehrunagar"],
+    relatedArticleSlugs: ["stratum-venus-grounds-nehrunagar-office-guide"],
     images: [
-      { src: "/projects/stratum-hero.webp", alt: "Stratum at Venus Grounds commercial building in Nehru Nagar, artist's impression", caption: "Stratum @ Venus Grounds · Artist's impression" },
-      { src: "/projects/stratum-gallery.webp", alt: "Stratum at Venus Grounds commercial project rendering", caption: "Project gallery · Artist's impression" },
+      {
+        src: "/projects/stratum-hero.webp",
+        alt: "Stratum at Venus Grounds commercial building in Nehru Nagar, artist's impression",
+        caption: "Stratum @ Venus Grounds · Artist's impression",
+      },
+      {
+        src: "/projects/stratum-gallery.webp",
+        alt: "Stratum at Venus Grounds commercial project rendering",
+        caption: "Project gallery · Artist's impression",
+      },
     ],
-    amenities: ["Office spaces", "Retail and showroom spaces", "Activatrium lounge", "Customisable office layouts", "Leasing options subject to availability"],
+    amenities: [
+      "Office spaces",
+      "Retail and showroom spaces",
+      "Activatrium lounge",
+      "Customisable office layouts",
+      "Leasing options subject to availability",
+    ],
     status: "Ready to move",
     projectType: "Commercial",
     ogImage: "/projects/stratum-hero.webp",
@@ -312,16 +579,42 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
       },
     ],
     faq: [
-      { q: "What is Stratum @ Venus Grounds?", a: "It is a ready-to-move commercial development in Nehru Nagar, Ahmedabad, offering office spaces and retail units." },
-      { q: "Is Stratum @ Venus Grounds ready for possession?", a: "Yes, it is a ready-to-move commercial address. Current availability should be confirmed with the sales team." },
-      { q: "Who is it suited to?", a: "Professional firms, clinics, studios, corporate offices and premium retail brands that need a central Ahmedabad location." },
-      { q: "What office size does the developer mention?", a: "Venus Infra advertises office spaces from 1,000 sq ft onwards. Confirm the available unit's exact approved area." },
-      { q: "Can a Stratum office be leased?", a: "The developer mentions leasing options. Ask for current inventory, permitted use and the draft lease terms for the specific space." },
+      {
+        q: "What is Stratum @ Venus Grounds?",
+        a: "It is a ready-to-move commercial development in Nehru Nagar, Ahmedabad, offering office spaces and retail units.",
+      },
+      {
+        q: "Is Stratum @ Venus Grounds ready for possession?",
+        a: "Yes, it is a ready-to-move commercial address. Current availability should be confirmed with the sales team.",
+      },
+      {
+        q: "Who is it suited to?",
+        a: "Professional firms, clinics, studios, corporate offices and premium retail brands that need a central Ahmedabad location.",
+      },
+      {
+        q: "What office size is listed?",
+        a: "Office spaces are advertised from 1,000 sq ft onwards. Confirm the available unit's exact approved area.",
+      },
+      {
+        q: "Can a Stratum office be leased?",
+        a: "The developer mentions leasing options. Ask for current inventory, permitted use and the draft lease terms for the specific space.",
+      },
     ],
   },
 };
 
 export const PROJECT_SLUGS = Object.keys(VENUS_PROJECTS);
+
+export const PUBLISHED_PROJECTS = PROJECT_SLUGS.map((slug) => VENUS_PROJECTS[slug]).filter(
+  (project) => project.published,
+);
+
+export const INDEXABLE_PROJECTS = PUBLISHED_PROJECTS.filter((project) => project.indexable);
+
+export function getPublishedProject(slug: string) {
+  const project = VENUS_PROJECTS[slug];
+  return project?.published ? project : undefined;
+}
 
 export const PROJECT_HUB_SLUG = "projects";
 
@@ -335,7 +628,13 @@ export function projectHubUrl() {
 
 const OG_IMAGE = PRIMARY_SOCIAL_IMAGE;
 
-function baseMeta(title: string, description: string, keywords: string, url: string, image = OG_IMAGE) {
+function baseMeta(
+  title: string,
+  description: string,
+  keywords: string,
+  url: string,
+  image = OG_IMAGE,
+) {
   return [
     { title },
     { name: "description", content: description },
@@ -370,7 +669,6 @@ export function buildProjectHead(slug: string) {
     url,
     image: c.images.map((item) => new URL(item.src, BASE).href),
     description: c.description,
-    sameAs: c.developerSource,
     address: {
       "@type": "PostalAddress",
       streetAddress: c.location,
@@ -400,8 +698,14 @@ export function buildProjectHead(slug: string) {
     ],
   };
 
+  const meta = baseMeta(c.title, c.description, c.keywords, url, image);
+  if (!c.indexable) {
+    const robots = meta.find((item) => item.name === "robots");
+    if (robots) robots.content = "noindex, follow";
+  }
+
   return {
-    meta: baseMeta(c.title, c.description, c.keywords, url, image),
+    meta,
     links: [{ rel: "canonical", href: url }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(placeSchema) },
@@ -417,17 +721,17 @@ export function buildProjectHubHead() {
   const description =
     "Venus projects in Ahmedabad: luxury flats and under-construction launches across Nehru Nagar, Shela, Naranpura and Bodakdev — The Universe, The Planet, Deshna, Pashmina and Stratum.";
   const keywords =
-    "Venus projects Ahmedabad, Venus Group projects, Venus infra Ahmedabad, new Venus launches Ahmedabad, Venus real estate Ahmedabad";
+    "Venus projects Ahmedabad, Venus Group projects, new Venus launches Ahmedabad, Venus real estate Ahmedabad";
 
   const listSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Venus projects in Ahmedabad",
-    itemListElement: PROJECT_SLUGS.map((slug, i) => ({
+    itemListElement: INDEXABLE_PROJECTS.map((project, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: VENUS_PROJECTS[slug].name,
-      url: projectUrl(slug),
+      name: project.name,
+      url: projectUrl(project.slug),
     })),
   };
 

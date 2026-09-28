@@ -1,12 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-/**
- * Retired: the project has no standalone 5 BHK inventory, so this page is
- * permanently folded into the 4 BHK page. netlify.toml carries the same 301
- * for the static deployment.
- */
+/** Consolidate an unsupported legacy location claim into the verified city hub. */
 export const Route = createFileRoute("/5bhk-nehrunagar-ahmedabad")({
   beforeLoad: () => {
-    throw redirect({ href: "/4bhk-nehrunagar-ahmedabad", statusCode: 301 });
+    throw redirect({ href: "/luxury-5bhk-ahmedabad", statusCode: 301 });
   },
 });

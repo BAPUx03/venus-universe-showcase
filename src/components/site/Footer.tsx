@@ -1,32 +1,84 @@
-import { Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
+import { Instagram, Linkedin, Youtube } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { SiteContent } from "@/content/defaultContent";
 
 const SOCIALS = [
   { label: "Instagram", icon: Instagram, url: "https://instagram.com/venusinfraofficial" },
   { label: "YouTube", icon: Youtube, url: "https://www.youtube.com/@VenusGroup" },
-  { label: "Facebook", icon: Facebook, url: "" },
   { label: "LinkedIn", icon: Linkedin, url: "" },
 ] as const;
 
-export function Footer({ brand, contact, rera }: { brand: string; contact: SiteContent["contact"]; rera: string }) {
+const GROUPS = [
+  {
+    title: "Projects",
+    links: [
+      ["All Venus Projects", "/projects"],
+      ["The Universe", "/projects/the-universe-by-venus-nehrunagar"],
+      ["Venus Pashmina", "/projects/venus-pashmina-bodakdev"],
+      ["The Planet", "/projects/the-planet-by-venus-shela"],
+      ["Venus Deshna", "/projects/venus-deshna-naranpura"],
+      ["Stratum", "/projects/stratum-venus-grounds-nehrunagar"],
+    ],
+  },
+  {
+    title: "Locations",
+    links: [
+      ["Nehru Nagar", "/locations/nehrunagar"],
+      ["Bodakdev", "/locations/bodakdev"],
+      ["Naranpura", "/locations/naranpura"],
+      ["Shela", "/locations/shela"],
+    ],
+  },
+  {
+    title: "Configurations",
+    links: [
+      ["3 BHK Ahmedabad", "/3-bhk-ahmedabad"],
+      ["4 BHK Ahmedabad", "/luxury-4bhk-ahmedabad"],
+      ["5 BHK Ahmedabad", "/luxury-5bhk-ahmedabad"],
+      ["Luxury Property Ahmedabad", "/luxury-real-estate-ahmedabad"],
+    ],
+  },
+  {
+    title: "Buyer Guides",
+    links: [
+      ["All Insights", "/insights"],
+      ["Project Guides", "/insights/category/project-guides"],
+      ["Buyer Guides", "/insights/category/buyer-guides"],
+      ["Location Guides", "/insights/category/location-guides"],
+      ["NRI Guides", "/insights/category/nri-guides"],
+      ["Tax & Legal", "/insights/category/tax-and-legal"],
+    ],
+  },
+] as const;
+
+export function Footer({
+  brand,
+  contact,
+  rera,
+}: {
+  brand: string;
+  contact: SiteContent["contact"];
+  rera: string;
+}) {
   return (
-    <footer className="bg-charcoal-deep border-t border-border/60 pt-16 pb-8">
+    <footer className="border-t border-border/60 bg-charcoal-deep pb-8 pt-16">
       <div className="container-luxe">
-        <div className="grid md:grid-cols-4 gap-10">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-gradient-gold" />
-              <span className="font-display text-xl text-ivory">
-                {brand.split(" ")[0]} <span className="text-gradient-gold italic">{brand.split(" ").slice(1).join(" ")}</span>
-              </span>
-            </div>
-            <p className="mt-4 text-sm text-muted-foreground max-w-md leading-relaxed">
-              Explore The Universe by Venus and other Venus projects across Ahmedabad. Ask for current
-              availability and official project details before selecting a property.
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_2fr]">
+          <div>
+            <p className="font-display text-xl text-ivory">{brand}</p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Explore The Universe by Venus and a curated portfolio of Venus projects across
+              Ahmedabad. Confirm current project and unit details before making a booking decision.
             </p>
-            <div className="mt-5 flex items-center gap-3">
-              {SOCIALS.map(({ label, icon: Icon, url }) => (
+            <p className="mt-5 text-sm text-ivory/80">{contact.address}</p>
+            <a
+              href={`tel:${contact.phone.replace(/\s/g, "")}`}
+              className="mt-2 inline-block text-sm text-gold hover:text-ivory"
+            >
+              {contact.phone}
+            </a>
+            <div className="mt-5 flex gap-3">
+              {SOCIALS.map(({ label, icon: Icon, url }) =>
                 url ? (
                   <a
                     key={label}
@@ -34,134 +86,49 @@ export function Footer({ brand, contact, rera }: { brand: string; contact: SiteC
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${label} Official`}
-                    title={`${label} Official`}
-                    className="w-9 h-9 inline-flex items-center justify-center border border-border/80 text-ivory/80 hover:border-gold hover:text-gold transition"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-border text-ivory/80 hover:border-gold hover:text-gold"
                   >
-                    <Icon size={15} />
+                    <Icon size={16} />
                   </a>
-                ) : (
-                  <button
-                    key={label}
-                    type="button"
-                    aria-label={`${label} coming soon`}
-                    title={`${label} coming soon`}
-                    className="w-9 h-9 inline-flex items-center justify-center border border-border text-ivory/40 transition cursor-default"
-                  >
-                    <Icon size={15} />
-                  </button>
-                )
-              ))}
+                ) : null,
+              )}
             </div>
           </div>
 
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold mb-4">Explore</p>
-            <ul className="space-y-2.5 text-sm text-ivory/80">
-              {["About", "Highlights", "Residences", "Amenities", "Gallery", "Contact"].map((l) => (
-                <li key={l}>
-                  <a href={`/#${l.toLowerCase()}`} className="hover:text-gold transition">{l}</a>
-                </li>
-              ))}
-              <li><Link to="/projects" className="hover:text-gold transition">Projects</Link></li>
-              <li>
-                <Link to="/insights" className="hover:text-gold transition">Insights</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold mb-4">Sales Gallery</p>
-            <p className="text-sm text-ivory/80 leading-relaxed">{contact.address}</p>
-            <p className="mt-3 text-sm text-ivory/80">
-              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="hover:text-gold transition">
-                {contact.phone}
-              </a>
-            </p>
-          </div>
-        </div>
-
-        {/* SEO Directory & Programmatic Internal Link Mesh */}
-        <div className="mt-12 pt-8 border-t border-border/40 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 text-[12px]">
-          <div>
-            <p className="font-semibold text-ivory/90 mb-2.5 text-[11px] uppercase tracking-wider text-gold/90">Residences</p>
-            <ul className="space-y-1.5 text-muted-foreground">
-              <li><Link to="/luxury-4bhk-ahmedabad" className="hover:text-gold transition">Luxury 4 BHK Ahmedabad</Link></li>
-              <li><Link to="/luxury-4bhk-nehrunagar" className="hover:text-gold transition">Luxury 4 BHK Nehrunagar</Link></li>
-              <li><Link to="/luxury-5bhk-nehrunagar" className="hover:text-gold transition">Luxury 5 BHK Nehrunagar</Link></li>
-              <li><Link to="/4bhk-nehrunagar-ahmedabad" className="hover:text-gold transition">4 BHK Nehrunagar</Link></li>
-              <li><Link to="/penthouse-ahmedabad" className="hover:text-gold transition">Penthouse & Duplex</Link></li>
-              <li><Link to="/large-carpet-area-flats-ahmedabad" className="hover:text-gold transition">Large Carpet Area Flats</Link></li>
-            </ul>
-          </div>
-          <div>
-            <p className="font-semibold text-ivory/90 mb-2.5 text-[11px] uppercase tracking-wider text-gold/90">Budget Bands</p>
-            <ul className="space-y-1.5 text-muted-foreground">
-              <li><Link to="/property-in-ahmedabad-5-to-7-crore" className="hover:text-gold transition">Property ₹5Cr to ₹7Cr</Link></li>
-              <li><Link to="/property-in-ahmedabad-7-to-10-crore" className="hover:text-gold transition">Property ₹7Cr to ₹10Cr</Link></li>
-              <li><Link to="/property-in-ahmedabad-10-to-15-crore" className="hover:text-gold transition">Property ₹10Cr to ₹15Cr</Link></li>
-              <li><Link to="/luxury-real-estate-ahmedabad" className="hover:text-gold transition">Luxury Real Estate Hub</Link></li>
-            </ul>
-          </div>
-          <div>
-            <p className="font-semibold text-ivory/90 mb-2.5 text-[11px] uppercase tracking-wider text-gold/90">Micro-Markets</p>
-            <ul className="space-y-1.5 text-muted-foreground">
-              <li><Link to="/property-in-nehrunagar-ahmedabad" className="hover:text-gold transition">Property in Nehrunagar</Link></li>
-              <li><Link to="/luxury-apartments-cg-road-ahmedabad" className="hover:text-gold transition">Flats near CG Road</Link></li>
-              <li><Link to="/luxury-apartments-ashram-road-ahmedabad" className="hover:text-gold transition">Flats near Ashram Road</Link></li>
-              <li><Link to="/flats-near-iim-ahmedabad" className="hover:text-gold transition">Flats near IIM Ahmedabad</Link></li>
-              <li><Link to="/luxury-apartments-shivranjani-ahmedabad" className="hover:text-gold transition">Shivranjani Corridor</Link></li>
-            </ul>
-          </div>
-          <div>
-            <p className="font-semibold text-ivory/90 mb-2.5 text-[11px] uppercase tracking-wider text-gold/90">NRI & Diligence</p>
-            <ul className="space-y-1.5 text-muted-foreground">
-              <li><Link to="/nri-investment-ahmedabad" className="hover:text-gold transition">NRI Investment Guide</Link></li>
-              <li><Link to="/nri-property-investment-ahmedabad" className="hover:text-gold transition">NRI Property Investment</Link></li>
-              <li><Link to="/nri-buy-property-ahmedabad-from-usa" className="hover:text-gold transition">Buying from USA</Link></li>
-              <li><Link to="/nri-buy-property-ahmedabad-from-dubai" className="hover:text-gold transition">Buying from Dubai</Link></li>
-              <li><Link to="/luxury-flats-in-ahmedabad" className="hover:text-gold transition">Luxury Flats in Ahmedabad</Link></li>
-              <li><Link to="/flats-for-sale-in-ahmedabad" className="hover:text-gold transition">Flats for Sale in Ahmedabad</Link></li>
-              <li><Link to="/under-construction-projects-ahmedabad" className="hover:text-gold transition">Under-Construction Projects</Link></li>
-              <li><Link to="/nri-buy-property-ahmedabad" className="hover:text-gold transition">NRI Remote Purchasing</Link></li>
-              <li><Link to="/hafeez-contractor-project-ahmedabad" className="hover:text-gold transition">Hafeez Contractor Project</Link></li>
-              <li><Link to="/rera-registered-project-ahmedabad" className="hover:text-gold transition">RERA Details & Carpet</Link></li>
-              <li><Link to="/insights/$slug" params={{ slug: "stamp-duty-tds-nri-tax-guide-ahmedabad-property" }} className="hover:text-gold transition">Stamp Duty & TDS Guide</Link></li>
-            </ul>
-          </div>
-          <div>
-            <p className="font-semibold text-ivory/90 mb-2.5 text-[11px] uppercase tracking-wider text-gold/90">Venus Projects</p>
-            <ul className="space-y-1.5 text-muted-foreground">
-              <li><Link to="/projects" className="hover:text-gold transition">All Venus Projects</Link></li>
-              <li><Link to="/projects/the-universe-by-venus-nehrunagar" className="hover:text-gold transition">The Universe by Venus</Link></li>
-              <li><Link to="/projects/the-planet-by-venus-shela" className="hover:text-gold transition">The Planet by Venus, Shela</Link></li>
-              <li><Link to="/projects/venus-deshna-naranpura" className="hover:text-gold transition">Venus Deshna, Naranpura</Link></li>
-              <li><Link to="/projects/venus-pashmina-bodakdev" className="hover:text-gold transition">Venus Pashmina, Bodakdev</Link></li>
-              <li><Link to="/projects/stratum-venus-grounds-nehrunagar" className="hover:text-gold transition">Stratum @ Venus Grounds</Link></li>
-            </ul>
-          </div>
+          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-8 md:grid-cols-4">
+            {GROUPS.map((group) => (
+              <div key={group.title}>
+                <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+                  {group.title}
+                </p>
+                <ul className="space-y-2.5 text-sm text-muted-foreground">
+                  {group.links.map(([label, to]) => (
+                    <li key={to}>
+                      <Link to={to as never} className="hover:text-gold">
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
         <div className="gold-divider my-10" />
-
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-[11px] text-muted-foreground">
+        <div className="flex flex-col gap-3 text-[11px] text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>
-            <Link
-              to="/studio"
-              aria-label="Admin"
-              title="Admin"
-              className="hover:text-gold transition cursor-pointer"
-            >
+            <Link to="/studio" aria-label="Admin" title="Admin" className="hover:text-gold">
               ©
             </Link>{" "}
             {new Date().getFullYear()} {brand}. All rights reserved.
           </p>
-          {rera ? <p className="uppercase tracking-[0.22em]">{rera}</p> : null}
+          {rera ? <p className="uppercase tracking-[0.18em]">{rera}</p> : null}
         </div>
-
-        <p className="mt-6 text-[10.5px] text-muted-foreground/70 leading-relaxed">
-          Disclaimer: All images, plans, dimensions, specifications and amenities depicted are
-          artistic conceptualisations and may not represent actuals. Prices and offers are
-          indicative and subject to change without notice.
+        <p className="mt-6 text-[10.5px] leading-relaxed text-muted-foreground/70">
+          Disclaimer: Images, plans, dimensions, specifications, status and amenities may change or
+          be illustrative. Confirm the approved documents, current availability and commercial terms
+          for the exact unit or space before purchase.
         </p>
       </div>
     </footer>

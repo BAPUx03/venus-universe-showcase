@@ -8,9 +8,15 @@ export const Route = createFileRoute("/robots.txt")({
       GET: async () => {
         let seo = defaultContent.seo;
         try {
-          const { data } = await supabase.from("site_content").select("value").eq("key", "seo").maybeSingle();
+          const { data } = await supabase
+            .from("site_content")
+            .select("value")
+            .eq("key", "seo")
+            .maybeSingle();
           if (data?.value) seo = { ...seo, ...(data.value as object) };
-        } catch {}
+        } catch {
+          // Keep the checked-in SEO defaults when the CMS is unavailable.
+        }
         const allow = seo.allowIndexing !== false;
         const siteUrl = (seo.siteUrl || "https://venusuniverse.in").replace(/\/$/, "");
 
@@ -93,7 +99,10 @@ Sitemap: ${siteUrl}/sitemap.xml
 `
           : `User-agent: *\nDisallow: /\n`;
         return new Response(body, {
-          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+          },
         });
       },
     },

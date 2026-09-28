@@ -5,21 +5,46 @@ import { notifyLead } from "@/lib/notifyLead";
 import { Section } from "./Section";
 import { OtpModal } from "./OtpModal";
 import type { SiteContent } from "@/content/defaultContent";
+import { trackEvent } from "@/lib/analytics";
 
 const schema = z.object({
   first_name: z.string().trim().min(1).max(60),
   last_name: z.string().trim().min(1).max(60),
   email: z.string().trim().email().max(120),
-  phone: z.string().trim().regex(/^\+?[0-9]{6,15}$/, "Enter a valid number with country code"),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\+?[0-9]{6,15}$/, "Enter a valid number with country code"),
   message: z.string().trim().max(800).optional(),
 });
 
-export function Contact({ contact, projectName }: { contact: SiteContent["contact"]; projectName?: string }) {
-  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone: "", message: "" });
+export function Contact({
+  contact,
+  projectName,
+}: {
+  contact: SiteContent["contact"];
+  projectName?: string;
+}) {
+  const [form, setForm] = useState({
+    first_name: "",
+    last_name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [err, setErr] = useState("");
   const [otpOpen, setOtpOpen] = useState(false);
-  type Lead = { first_name: string; last_name: string; email: string; phone: string; requirement: string; budget: string; message?: string; source: string };
+  type Lead = {
+    first_name: string;
+    last_name: string;
+    email: string;
+    phone: string;
+    requirement: string;
+    budget: string;
+    message?: string;
+    source: string;
+  };
   const [pendingLead, setPendingLead] = useState<Lead | null>(null);
 
   const submit = (e: React.FormEvent) => {
@@ -41,10 +66,17 @@ export function Contact({ contact, projectName }: { contact: SiteContent["contac
         : parsed.data.phone.length === 10
           ? `+91${parsed.data.phone}`
           : `+${parsed.data.phone}`,
-      message: [projectName ? `Project: ${projectName}` : "", parsed.data.message?.trim() || ""].filter(Boolean).join(" | ") || undefined,
+      message:
+        [projectName ? `Project: ${projectName}` : "", parsed.data.message?.trim() || ""]
+          .filter(Boolean)
+          .join(" | ") || undefined,
       source: "contact_form",
     };
     setPendingLead(lead);
+    trackEvent("otp_start", {
+      cta: "contact_form",
+      page_type: projectName ? "project_or_hub" : "homepage",
+    });
     setOtpOpen(true);
   };
 
@@ -54,6 +86,14 @@ export function Contact({ contact, projectName }: { contact: SiteContent["contac
     setStatus("sending");
     try {
       await notifyLead(pendingLead);
+      trackEvent("otp_success", {
+        cta: "contact_form",
+        page_type: projectName ? "project_or_hub" : "homepage",
+      });
+      trackEvent("generate_lead", {
+        cta: "contact_form",
+        page_type: projectName ? "project_or_hub" : "homepage",
+      });
       if (typeof window !== "undefined" && (window as { fbq?: (...a: unknown[]) => void }).fbq) {
         (window as { fbq?: (...a: unknown[]) => void }).fbq!("track", "Lead");
       }
@@ -71,17 +111,46 @@ export function Contact({ contact, projectName }: { contact: SiteContent["contac
     <Section
       id="contact"
       eyebrow="Contact"
-      title={projectName ? <>Enquire about <span className="text-gradient-gold italic">{projectName}.</span></> : <>Begin the <span className="text-gradient-gold italic">conversation.</span></>}
+      title={
+        projectName ? (
+          <>
+            Enquire about <span className="text-gradient-gold italic">{projectName}.</span>
+          </>
+        ) : (
+          <>
+            Begin the <span className="text-gradient-gold italic">conversation.</span>
+          </>
+        )
+      }
       className="bg-charcoal"
     >
       <div className="grid lg:grid-cols-5 gap-6 lg:gap-8">
         <div className="lg:col-span-2 space-y-5">
-          <ContactRow icon={<Phone size={16} />} label="Phone" value={contact.phone} href={`tel:${contact.phone.replace(/\s/g, "")}`} />
+          <ContactRow
+            icon={<Phone size={16} />}
+            label="Phone"
+            value={contact.phone}
+            href={`tel:${contact.phone.replace(/\s/g, "")}`}
+          />
           <ContactRow icon={<MapPin size={16} />} label="Enquiry office" value={contact.address} />
-          {projectName ? <p className="text-xs text-muted-foreground">Appointments for {projectName} are arranged after your enquiry.</p> : null}
+          {projectName ? (
+            <p className="text-xs text-muted-foreground">
+              Appointments for {projectName} are arranged after your enquiry.
+            </p>
+          ) : null}
           <div className="luxe-border bg-card/60 p-5">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gold mb-2">{projectName ? "Project viewing" : "Visit Hours"}</p>
-            {projectName ? <p className="text-ivory/85 text-sm leading-relaxed">Ask our team to arrange a viewing or share the latest project information.</p> : <p className="text-ivory/85 text-sm leading-relaxed">Open all 7 days · 10:00 AM – 8:00 PM</p>}
+            <p className="text-[11px] uppercase tracking-[0.25em] text-gold mb-2">
+              {projectName ? "Project viewing" : "Visit Hours"}
+            </p>
+            {projectName ? (
+              <p className="text-ivory/85 text-sm leading-relaxed">
+                Ask our team to arrange a viewing or share the latest project information.
+              </p>
+            ) : (
+              <p className="text-ivory/85 text-sm leading-relaxed">
+                Open all 7 days · 10:00 AM – 8:00 PM
+              </p>
+            )}
             <div className="mt-3 inline-flex items-center gap-2 border border-gold/40 bg-gold/10 px-3 py-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
               <span className="text-[10.5px] uppercase tracking-[0.22em] text-gold">
@@ -89,18 +158,41 @@ export function Contact({ contact, projectName }: { contact: SiteContent["contac
               </span>
             </div>
             <p className="mt-2 text-[12px] text-ivory/60 leading-relaxed">
-              Share your preferred time and our concierge will coordinate the project walkthrough with you.
+              Share your preferred time and our concierge will coordinate the project walkthrough
+              with you.
             </p>
           </div>
         </div>
 
-        <form onSubmit={submit} className="lg:col-span-3 bg-card/70 luxe-border p-6 md:p-9 grid sm:grid-cols-2 gap-3">
-          <Input label="First Name" value={form.first_name} onChange={(v) => setForm({ ...form, first_name: v })} />
-          <Input label="Last Name" value={form.last_name} onChange={(v) => setForm({ ...form, last_name: v })} />
-          <Input label="Email" type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} />
-          <Input label="Phone with country code" value={form.phone} onChange={(v) => setForm({ ...form, phone: v.replace(/[^+\d]/g, "").slice(0, 16) })} />
+        <form
+          onSubmit={submit}
+          className="lg:col-span-3 bg-card/70 luxe-border p-6 md:p-9 grid sm:grid-cols-2 gap-3"
+        >
+          <Input
+            label="First Name"
+            value={form.first_name}
+            onChange={(v) => setForm({ ...form, first_name: v })}
+          />
+          <Input
+            label="Last Name"
+            value={form.last_name}
+            onChange={(v) => setForm({ ...form, last_name: v })}
+          />
+          <Input
+            label="Email"
+            type="email"
+            value={form.email}
+            onChange={(v) => setForm({ ...form, email: v })}
+          />
+          <Input
+            label="Phone with country code"
+            value={form.phone}
+            onChange={(v) => setForm({ ...form, phone: v.replace(/[^+\d]/g, "").slice(0, 16) })}
+          />
           <label className="sm:col-span-2 block">
-            <span className="block text-[10.5px] uppercase tracking-[0.22em] text-ivory/60 mb-1.5">Message</span>
+            <span className="block text-[10.5px] uppercase tracking-[0.22em] text-ivory/60 mb-1.5">
+              Message
+            </span>
             <textarea
               rows={4}
               value={form.message}
@@ -152,7 +244,9 @@ function ContactRow({
         {icon}
       </span>
       <div>
-        <div className="text-[10.5px] uppercase tracking-[0.25em] text-muted-foreground">{label}</div>
+        <div className="text-[10.5px] uppercase tracking-[0.25em] text-muted-foreground">
+          {label}
+        </div>
         <div className="mt-1 text-ivory/90 text-sm leading-relaxed">{value}</div>
       </div>
     </div>
@@ -179,7 +273,9 @@ function Input({
 }) {
   return (
     <label className="block">
-      <span className="block text-[10.5px] uppercase tracking-[0.22em] text-ivory/60 mb-1.5">{label}</span>
+      <span className="block text-[10.5px] uppercase tracking-[0.22em] text-ivory/60 mb-1.5">
+        {label}
+      </span>
       <input
         type={type}
         value={value}

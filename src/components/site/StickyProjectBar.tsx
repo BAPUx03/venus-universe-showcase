@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 export function StickyProjectBar() {
   const [show, setShow] = useState(false);
@@ -52,6 +53,9 @@ export function StickyProjectBar() {
         </div>
         <a
           href="#contact"
+          onClick={() =>
+            trackEvent("cta_click", { cta: "sticky_project_bar", page_type: "homepage" })
+          }
           className="shrink-0 px-3 md:px-6 py-1.5 md:py-2.5 text-[10.5px] md:text-[13px] font-semibold rounded-md text-black shadow-gold hover:brightness-110 transition whitespace-nowrap"
           style={{ background: "var(--accent-red)" }}
         >

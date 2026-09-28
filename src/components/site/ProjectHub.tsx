@@ -7,9 +7,19 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { Contact } from "./Contact";
 import { WhatsAppButton } from "./WhatsAppButton";
-import { VENUS_PROJECTS, PROJECT_SLUGS } from "@/lib/seo/venusProjects";
+import { PUBLISHED_PROJECTS } from "@/lib/seo/venusProjects";
 
-const FILTERS = ["All", "New launch", "Under construction", "Ready to move", "Residential", "Commercial"] as const;
+const FILTERS = [
+  "All",
+  "Residential",
+  "Commercial",
+  "3 BHK",
+  "4 BHK",
+  "5 BHK",
+  "Ready to move",
+  "Under construction",
+  "New launch",
+] as const;
 type Filter = (typeof FILTERS)[number];
 
 const EASE = [0.2, 0.7, 0.2, 1] as const;
@@ -23,11 +33,17 @@ const STATUS_TONE: Record<string, string> = {
 export function ProjectHub() {
   const { content } = useSiteContent();
   const [filter, setFilter] = useState<Filter>("All");
-  const projects = PROJECT_SLUGS.map((slug) => VENUS_PROJECTS[slug]);
-  const visibleProjects = projects.filter((project) =>
-    filter === "All" || project.status === filter || project.projectType === filter || ((filter === "Residential" || filter === "Commercial") && project.projectType === "Mixed use")
+  const projects = PUBLISHED_PROJECTS;
+  const visibleProjects = projects.filter(
+    (project) =>
+      filter === "All" ||
+      project.status === filter ||
+      project.projectType === filter ||
+      project.configurations.includes(filter) ||
+      ((filter === "Residential" || filter === "Commercial") &&
+        project.projectType === "Mixed use"),
   );
-  const featured = projects[0];
+  const featured = projects.find((project) => project.featured) ?? projects[0];
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -42,7 +58,9 @@ export function ProjectHub() {
           />
           <div className="container-luxe relative">
             <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
-              <Link to="/" className="hover:text-gold">Home</Link>
+              <Link to="/" className="hover:text-gold">
+                Home
+              </Link>
               <span className="mx-2">/</span>
               <span className="text-ivory">Projects</span>
             </nav>
@@ -56,10 +74,11 @@ export function ProjectHub() {
                 <p className="eyebrow">Venus portfolio · Ahmedabad</p>
               </div>
               <h1 className="mt-4 max-w-4xl font-display text-4xl leading-tight text-ivory md:text-6xl">
-                Find the right <span className="text-gradient-gold italic">Venus project</span> for you.
+                Venus Projects in <span className="text-gradient-gold italic">Ahmedabad</span>
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-                Explore residences and commercial spaces across Ahmedabad. Compare location, configuration and construction status, then request the latest project information.
+                Explore residences and commercial spaces across Ahmedabad. Compare location,
+                configuration and construction status, then request the latest project information.
               </p>
               <div className="mt-9 flex flex-wrap gap-3 text-xs text-ivory/70">
                 <span>{projects.length} project profiles</span>
@@ -74,7 +93,10 @@ export function ProjectHub() {
 
         {/* ─────────── Featured project spotlight ─────────── */}
         {featured ? (
-          <section className="border-t border-white/5 py-14 md:py-20" aria-labelledby="featured-heading">
+          <section
+            className="border-t border-white/5 py-14 md:py-20"
+            aria-labelledby="featured-heading"
+          >
             <div className="container-luxe">
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
@@ -83,7 +105,12 @@ export function ProjectHub() {
                 transition={{ duration: 0.8, ease: EASE }}
               >
                 <p className="eyebrow">Flagship development</p>
-                <h2 id="featured-heading" className="mt-2 font-display text-3xl text-ivory md:text-4xl">Currently in the spotlight</h2>
+                <h2
+                  id="featured-heading"
+                  className="mt-2 font-display text-3xl text-ivory md:text-4xl"
+                >
+                  Currently in the spotlight
+                </h2>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 32 }}
@@ -104,7 +131,9 @@ export function ProjectHub() {
                       className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent md:bg-gradient-to-r" />
-                    <span className={`absolute left-5 top-5 rounded-full border bg-charcoal-deep/85 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] ${STATUS_TONE[featured.status] ?? "border-white/25 text-ivory"}`}>
+                    <span
+                      className={`absolute left-5 top-5 rounded-full border bg-charcoal-deep/85 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] ${STATUS_TONE[featured.status] ?? "border-white/25 text-ivory"}`}
+                    >
                       {featured.status}
                     </span>
                   </div>
@@ -113,14 +142,19 @@ export function ProjectHub() {
                       <Building2 size={15} className="text-gold" />
                       {featured.projectType}
                     </span>
-                    <h3 className="mt-4 font-display text-3xl leading-tight text-ivory group-hover:text-gold md:text-4xl">{featured.name}</h3>
+                    <h3 className="mt-4 font-display text-3xl leading-tight text-ivory group-hover:text-gold md:text-4xl">
+                      {featured.name}
+                    </h3>
                     <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
                       <MapPin size={15} className="mt-0.5 shrink-0 text-gold" />
                       {featured.location}
                     </p>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">{featured.configuration}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+                      {featured.configuration}
+                    </p>
                     <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-gold">
-                      View project <ArrowRight size={15} className="transition group-hover:translate-x-1" />
+                      View project{" "}
+                      <ArrowRight size={15} className="transition group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
@@ -130,7 +164,10 @@ export function ProjectHub() {
         ) : null}
 
         {/* ─────────── Portfolio grid ─────────── */}
-        <section className="border-t border-white/5 py-14 md:py-20" aria-labelledby="portfolio-heading">
+        <section
+          className="border-t border-white/5 py-14 md:py-20"
+          aria-labelledby="portfolio-heading"
+        >
           <div className="container-luxe">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -140,13 +177,26 @@ export function ProjectHub() {
               className="flex flex-wrap items-end justify-between gap-4"
             >
               <div>
-                <p className="eyebrow flex items-center gap-2"><LayoutGrid size={14} className="text-gold" /> The portfolio</p>
-                <h2 id="portfolio-heading" className="mt-2 font-display text-3xl text-ivory md:text-4xl">Explore projects</h2>
+                <p className="eyebrow flex items-center gap-2">
+                  <LayoutGrid size={14} className="text-gold" /> The portfolio
+                </p>
+                <h2
+                  id="portfolio-heading"
+                  className="mt-2 font-display text-3xl text-ivory md:text-4xl"
+                >
+                  Explore projects
+                </h2>
               </div>
-              <p className="text-sm text-muted-foreground">Showing {visibleProjects.length} of {projects.length}</p>
+              <p className="text-sm text-muted-foreground">
+                Showing {visibleProjects.length} of {projects.length}
+              </p>
             </motion.div>
 
-            <div className="relative mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            <div
+              className="relative mt-8 flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter projects"
+            >
               {FILTERS.map((option) => (
                 <button
                   key={option}
@@ -162,7 +212,9 @@ export function ProjectHub() {
                       className="absolute inset-0 rounded-full border border-gold bg-gold"
                     />
                   ) : null}
-                  <span className={`relative z-10 ${filter === option ? "text-black" : ""}`}>{option}</span>
+                  <span className={`relative z-10 ${filter === option ? "text-black" : ""}`}>
+                    {option}
+                  </span>
                 </button>
               ))}
             </div>
@@ -191,27 +243,37 @@ export function ProjectHub() {
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                        <span className={`absolute bottom-4 left-5 rounded-full border bg-charcoal-deep/85 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] ${STATUS_TONE[project.status] ?? "border-white/25 text-ivory"}`}>
+                        <span
+                          className={`absolute bottom-4 left-5 rounded-full border bg-charcoal-deep/85 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] ${STATUS_TONE[project.status] ?? "border-white/25 text-ivory"}`}
+                        >
                           {project.status}
                         </span>
                       </div>
                       <div className="flex flex-1 flex-col p-6">
                         <div className="flex items-start justify-between gap-4">
-                          <h3 className="font-display text-2xl leading-tight text-ivory group-hover:text-gold">{project.name}</h3>
+                          <h3 className="font-display text-2xl leading-tight text-ivory group-hover:text-gold">
+                            {project.name}
+                          </h3>
                           <span className="font-display text-3xl text-gold/25">0{index + 1}</span>
                         </div>
                         <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
                           <MapPin size={15} className="mt-0.5 shrink-0 text-gold" />
                           {project.location}
                         </p>
-                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{project.configuration}</p>
+                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                          {project.configuration}
+                        </p>
                         <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-5">
                           <span className="flex items-center gap-2 text-xs text-ivory/70">
                             <Building2 size={15} />
                             {project.projectType}
                           </span>
                           <span className="flex items-center gap-1 text-xs font-medium text-gold">
-                            View project <ArrowRight size={15} className="transition group-hover:translate-x-1" />
+                            View project{" "}
+                            <ArrowRight
+                              size={15}
+                              className="transition group-hover:translate-x-1"
+                            />
                           </span>
                         </div>
                       </div>
@@ -225,7 +287,10 @@ export function ProjectHub() {
                 No projects match this filter yet. Try a different category.
               </p>
             ) : null}
-            <p className="mt-7 text-sm text-muted-foreground">Availability, specifications and prices can change. Confirm the latest details for the unit you select.</p>
+            <p className="mt-7 text-sm text-muted-foreground">
+              Availability, specifications and prices can change. Confirm the latest details for the
+              unit you select.
+            </p>
           </div>
         </section>
 
@@ -241,11 +306,19 @@ export function ProjectHub() {
               <p className="eyebrow">A clearer shortlist</p>
               <h2 className="mt-3 font-display text-3xl text-ivory">How to compare projects</h2>
               <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                Start with the location and the home or workspace you actually need. Compare the approved carpet area and layout, construction or possession status, and the total cost for the specific unit. Ask for the current brochure and official documents before making a booking decision.
+                Start with the location and the home or workspace you actually need. Compare the
+                approved carpet area and layout, construction or possession status, and the total
+                cost for the specific unit. Ask for the current brochure and official documents
+                before making a booking decision.
               </p>
             </motion.div>
             <div className="grid gap-3 sm:grid-cols-2">
-              {["Location and daily travel", "Configuration and usable area", "Project status and timeline", "Current inventory and price"].map((item, index) => (
+              {[
+                "Location and daily travel",
+                "Configuration and usable area",
+                "Project status and timeline",
+                "Current inventory and price",
+              ].map((item, index) => (
                 <motion.div
                   key={item}
                   initial={{ opacity: 0, y: 20 }}
@@ -275,8 +348,12 @@ export function ProjectHub() {
               <p className="eyebrow">Buyer resources</p>
               <h2 className="mt-2 font-display text-2xl text-ivory">Learn before you choose.</h2>
             </div>
-            <Link to="/insights" className="group inline-flex items-center gap-2 text-sm text-gold hover:text-ivory">
-              Explore guides and insights <ArrowRight size={16} className="transition group-hover:translate-x-1" />
+            <Link
+              to="/insights"
+              className="group inline-flex items-center gap-2 text-sm text-gold hover:text-ivory"
+            >
+              Explore guides and insights{" "}
+              <ArrowRight size={16} className="transition group-hover:translate-x-1" />
             </Link>
           </motion.div>
         </section>

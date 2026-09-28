@@ -1,12 +1,10 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { DiscoveryHubPage } from "@/components/site/DiscoveryHubPage";
+import { buildDiscoveryHead, getDiscoveryHub } from "@/lib/seo/discoveryHubs";
 
-/**
- * Retired: the project has no standalone 5 BHK inventory, so this page is
- * permanently folded into the 4 BHK page. netlify.toml carries the same 301
- * for the static deployment.
- */
+const PATH = "/luxury-5bhk-ahmedabad";
+
 export const Route = createFileRoute("/luxury-5bhk-ahmedabad")({
-  beforeLoad: () => {
-    throw redirect({ href: "/luxury-4bhk-ahmedabad", statusCode: 301 });
-  },
+  head: () => buildDiscoveryHead(PATH),
+  component: () => <DiscoveryHubPage config={getDiscoveryHub(PATH)!} />,
 });

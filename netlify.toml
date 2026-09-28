@@ -30,13 +30,18 @@
   status = 301
 
 [[redirects]]
-  from = "/luxury-5bhk-ahmedabad"
-  to = "/luxury-4bhk-ahmedabad"
+  from = "/venus-projects-ahmedabad"
+  to = "/projects"
   status = 301
 
 [[redirects]]
   from = "/5bhk-nehrunagar-ahmedabad"
-  to = "/4bhk-nehrunagar-ahmedabad"
+  to = "/luxury-5bhk-ahmedabad"
+  status = 301
+
+[[redirects]]
+  from = "/luxury-5bhk-nehrunagar"
+  to = "/luxury-5bhk-ahmedabad"
   status = 301
 
 # Defense-in-depth: the build emits no source maps, but block any stray
