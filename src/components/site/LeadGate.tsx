@@ -56,7 +56,6 @@ const REQUIREMENTS = [
   "Larger-format residence",
   "Jodi / Duplex / Penthouse — if available",
   "Investment",
-  "Project details",
 ];
 const BUDGETS = ["₹2 Cr – ₹3 Cr", "₹4 Cr – ₹5 Cr", "₹6 Cr – ₹7 Cr", "₹8 Cr – ₹10 Cr", "₹10 Cr+"];
 
