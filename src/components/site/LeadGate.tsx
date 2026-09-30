@@ -96,8 +96,8 @@ const COUNTRY_CODES = [
 ];
 
 const schema = z.object({
-  requirement: z.enum(REQUIREMENTS, { message: "Select your requirement" }),
-  budget: z.enum(BUDGETS, { message: "Select your budget" }),
+  requirement: z.string().refine((value) => REQUIREMENTS.includes(value), "Select your requirement"),
+  budget: z.string().refine((value) => BUDGETS.includes(value), "Select your budget"),
   first_name: z.string().trim().min(1, "Required").max(60),
   last_name: z.string().trim().min(1, "Required").max(60),
   email: z.string().trim().email("Invalid email").max(120),
@@ -373,7 +373,7 @@ export function LeadGate({
                 className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2.5"
               >
                 <Select
-                  label="Requirement"
+                  label="Requirement *"
                   placeholder="Select Requirement"
                   value={form.requirement}
                   onChange={(v) => set("requirement", v)}
@@ -381,7 +381,7 @@ export function LeadGate({
                   error={errors.requirement}
                 />
                 <Select
-                  label="Budget (INR)"
+                  label="Budget (INR) *"
                   placeholder="Select Budget"
                   value={form.budget}
                   onChange={(v) => set("budget", v)}
@@ -389,21 +389,21 @@ export function LeadGate({
                   error={errors.budget}
                 />
                 <Field
-                  label="First Name"
+                  label="First Name *"
                   placeholder="First Name"
                   value={form.first_name}
                   onChange={(v) => set("first_name", v)}
                   error={errors.first_name}
                 />
                 <Field
-                  label="Last Name"
+                  label="Last Name *"
                   placeholder="Last Name"
                   value={form.last_name}
                   onChange={(v) => set("last_name", v)}
                   error={errors.last_name}
                 />
                 <Field
-                  label="Email Address"
+                  label="Email Address *"
                   type="email"
                   placeholder="your@email.com"
                   value={form.email}
@@ -411,7 +411,7 @@ export function LeadGate({
                   error={errors.email}
                 />
                 <PhoneField
-                  label="Phone Number"
+                  label="Phone Number *"
                   countryCode={form.country_code}
                   onCountryChange={(v) => set("country_code", v)}
                   value={form.phone}

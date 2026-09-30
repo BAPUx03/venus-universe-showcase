@@ -47,7 +47,7 @@ function EoiPage() {
   const { content } = useSiteContent();
   const eoi = content.eoi;
   const brand = content.brand;
-  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone: "", requirement: "4 BHK", budget: "Unit Booking" });
+  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone: "", requirement: "", budget: "" });
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [err, setErr] = useState("");
@@ -83,7 +83,7 @@ function EoiPage() {
         email: form.email.trim(),
         phone: normalizedPhone(form.phone),
         requirement: form.requirement,
-        budget: `Token ${eoi.amountLabel}`,
+        budget: `${form.budget} · Token ${eoi.amountLabel}`,
         source: "eoi_form",
       };
       await notifyLead(payload);
@@ -167,9 +167,27 @@ function EoiPage() {
                     onChange={(e) => setForm({ ...form, requirement: e.target.value })}
                     className="w-full px-3.5 py-3 rounded-md border border-border text-sm text-ivory bg-input/60 focus:outline-none focus:border-gold transition"
                   >
+                    <option value="" disabled>Select configuration</option>
                     <option>4 BHK</option>
                     <option>Larger-format residence</option>
                     <option>Jodi / Duplex / Penthouse — if available</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="eoi-budget" className="block text-[11px] uppercase tracking-[0.18em] text-ivory/60 font-semibold mb-1.5">Budget (INR) *</label>
+                  <select
+                    id="eoi-budget"
+                    required
+                    value={form.budget}
+                    onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                    className="w-full px-3.5 py-3 rounded-md border border-border text-sm text-ivory bg-input/60 focus:outline-none focus:border-gold transition"
+                  >
+                    <option value="" disabled>Select budget</option>
+                    <option>₹2 Cr – ₹3 Cr</option>
+                    <option>₹4 Cr – ₹5 Cr</option>
+                    <option>₹6 Cr – ₹7 Cr</option>
+                    <option>₹8 Cr – ₹10 Cr</option>
+                    <option>₹10 Cr+</option>
                   </select>
                 </div>
 

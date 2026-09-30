@@ -178,41 +178,41 @@ export function Contact({
           className="lg:col-span-3 bg-card/70 luxe-border p-6 md:p-9 grid sm:grid-cols-2 gap-3"
         >
           <Input
-            label="First Name"
+            label="First Name *"
             value={form.first_name}
             onChange={(v) => setForm({ ...form, first_name: v })}
           />
           <Input
-            label="Last Name"
+            label="Last Name *"
             value={form.last_name}
             onChange={(v) => setForm({ ...form, last_name: v })}
           />
           <Input
-            label="Email"
+            label="Email *"
             type="email"
             value={form.email}
             onChange={(v) => setForm({ ...form, email: v })}
           />
           <Input
-            label="Phone with country code"
+            label="Phone with country code *"
             value={form.phone}
             onChange={(v) => setForm({ ...form, phone: v.replace(/[^+\d]/g, "").slice(0, 16) })}
           />
           <SelectInput
-            label="Requirement"
+            label="Requirement *"
             value={form.requirement}
             options={REQUIREMENTS}
             onChange={(v) => setForm({ ...form, requirement: v })}
           />
           <SelectInput
-            label="Budget (INR)"
+            label="Budget (INR) *"
             value={form.budget}
             options={BUDGETS}
             onChange={(v) => setForm({ ...form, budget: v })}
           />
           <label className="sm:col-span-2 block">
             <span className="block text-[10.5px] uppercase tracking-[0.22em] text-ivory/60 mb-1.5">
-              Message
+              Message *
             </span>
             <textarea
               rows={4}
