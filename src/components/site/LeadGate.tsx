@@ -96,8 +96,8 @@ const COUNTRY_CODES = [
 ];
 
 const schema = z.object({
-  requirement: z.string().min(1, "Required"),
-  budget: z.string().min(1, "Required"),
+  requirement: z.enum(REQUIREMENTS, { message: "Select your requirement" }),
+  budget: z.enum(BUDGETS, { message: "Select your budget" }),
   first_name: z.string().trim().min(1, "Required").max(60),
   last_name: z.string().trim().min(1, "Required").max(60),
   email: z.string().trim().email("Invalid email").max(120),
@@ -515,6 +515,9 @@ function Field({
       </span>
       <input
         type={type}
+        required
+        aria-required="true"
+        aria-invalid={Boolean(error)}
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
@@ -546,6 +549,8 @@ function PhoneField(props: {
         } focus-within:border-[color:var(--accent-red)] focus-within:ring-1 focus-within:ring-[color:var(--accent-red)] transition`}
       >
         <select
+          required
+          aria-required="true"
           value={props.countryCode}
           onChange={(e) => props.onCountryChange(e.target.value)}
           className="px-1.5 text-[11.5px] text-foreground/80 border-r border-border bg-muted focus:outline-none max-w-[78px]"
@@ -557,6 +562,9 @@ function PhoneField(props: {
           ))}
         </select>
         <input
+          required
+          aria-required="true"
+          aria-invalid={Boolean(props.error)}
           inputMode="numeric"
           value={props.value}
           onChange={(e) => props.onChange(e.target.value)}
@@ -594,6 +602,9 @@ function Select({
       </span>
       <button
         type="button"
+        aria-required="true"
+        aria-invalid={Boolean(error)}
+        aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         onBlur={() => setTimeout(() => setOpen(false), 120)}
         className={`w-full flex items-center justify-between bg-input border rounded-md ${

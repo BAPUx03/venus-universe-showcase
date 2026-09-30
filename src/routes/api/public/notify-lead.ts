@@ -3,11 +3,11 @@ import { z } from "zod";
 
 const LeadSchema = z.object({
   first_name: z.string().trim().min(1).max(100),
-  last_name: z.string().trim().max(100).optional().default(""),
+  last_name: z.string().trim().min(1).max(100),
   email: z.string().trim().email().max(255),
-  phone: z.string().trim().min(3).max(30),
-  requirement: z.string().trim().max(200).optional().default(""),
-  budget: z.string().trim().max(200).optional().default(""),
+  phone: z.string().trim().regex(/^\+[0-9]{7,15}$/).max(16),
+  requirement: z.string().trim().min(1).max(200),
+  budget: z.string().trim().min(1).max(200),
   message: z.string().trim().max(2000).optional().default(""),
   source: z.string().trim().max(100).optional().default("website"),
 });
@@ -273,11 +273,11 @@ export const Route = createFileRoute("/api/public/notify-lead")({
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { error } = await supabaseAdmin.from("leads").insert({
             first_name: lead.first_name,
-            last_name: lead.last_name || "—",
+            last_name: lead.last_name,
             email: lead.email,
             phone: lead.phone,
-            requirement: lead.requirement || "General enquiry",
-            budget: lead.budget || "Not specified",
+            requirement: lead.requirement,
+            budget: lead.budget,
             source: lead.source,
           });
           if (error) throw error;

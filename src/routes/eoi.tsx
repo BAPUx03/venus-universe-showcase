@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { z } from "zod";
 import { ArrowLeft, ShieldCheck, Lock, CheckCircle2, Loader2, PlayCircle, X } from "lucide-react";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { notifyLead } from "@/lib/notifyLead";
@@ -33,6 +34,15 @@ function ytEmbed(url: string): string | null {
   return url;
 }
 
+const eoiSchema = z.object({
+  first_name: z.string().trim().min(1, "First name is required").max(100),
+  last_name: z.string().trim().min(1, "Last name is required").max(100),
+  email: z.string().trim().min(1, "Email is required").email("Enter a valid email").max(255),
+  phone: z.string().trim().regex(/^\+?[0-9]{10,15}$/, "Enter a valid phone number"),
+  requirement: z.string().trim().min(1, "Configuration is required").max(200),
+  budget: z.string().trim().min(1, "Budget is required").max(200),
+});
+
 function EoiPage() {
   const { content } = useSiteContent();
   const eoi = content.eoi;
@@ -55,8 +65,9 @@ function EoiPage() {
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErr("");
-    if (!form.first_name.trim() || !form.email.trim() || !form.phone.trim()) {
-      setErr("Please fill all required fields.");
+    const parsed = eoiSchema.safeParse(form);
+    if (!parsed.success) {
+      setErr(parsed.error.issues[0]?.message ?? "Please fill all required fields.");
       return;
     }
     setOtpOpen(true);
@@ -142,8 +153,8 @@ function EoiPage() {
                 <p className="text-[13px] text-muted-foreground -mt-2">Fill your details — we'll guide you through the secure Token Price payment.</p>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <Input label="First Name *" value={form.first_name} onChange={(v) => setForm({ ...form, first_name: v })} />
-                  <Input label="Last Name" value={form.last_name} onChange={(v) => setForm({ ...form, last_name: v })} />
+                   <Input label="First Name *" value={form.first_name} onChange={(v) => setForm({ ...form, first_name: v })} />
+                   <Input label="Last Name *" value={form.last_name} onChange={(v) => setForm({ ...form, last_name: v })} />
                 </div>
                 <Input label="Email *" type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} />
                 <Input label="Phone *" type="tel" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} />
@@ -151,6 +162,7 @@ function EoiPage() {
                   <label htmlFor="eoi-configuration" className="block text-[11px] uppercase tracking-[0.18em] text-ivory/60 font-semibold mb-1.5">Configuration</label>
                   <select
                     id="eoi-configuration"
+                     required
                     value={form.requirement}
                     onChange={(e) => setForm({ ...form, requirement: e.target.value })}
                     className="w-full px-3.5 py-3 rounded-md border border-border text-sm text-ivory bg-input/60 focus:outline-none focus:border-gold transition"
@@ -283,6 +295,8 @@ function Input({ label, value, onChange, type = "text" }: { label: string; value
       <input
         id={id}
         type={type}
+       required
+       aria-required="true"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full px-3.5 py-3 rounded-md border border-border text-sm text-ivory bg-input/60 focus:outline-none focus:border-gold transition"

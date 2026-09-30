@@ -8,15 +8,20 @@ import type { SiteContent } from "@/content/defaultContent";
 import { trackEvent } from "@/lib/analytics";
 
 const schema = z.object({
-  first_name: z.string().trim().min(1).max(60),
-  last_name: z.string().trim().min(1).max(60),
-  email: z.string().trim().email().max(120),
+  first_name: z.string().trim().min(1, "First name is required").max(60),
+  last_name: z.string().trim().min(1, "Last name is required").max(60),
+  email: z.string().trim().min(1, "Email is required").email("Enter a valid email").max(120),
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[0-9]{6,15}$/, "Enter a valid number with country code"),
-  message: z.string().trim().max(800).optional(),
+    .regex(/^\+?[0-9]{10,15}$/, "Enter a valid number with country code"),
+  requirement: z.string().trim().min(1, "Select your requirement").max(100),
+  budget: z.string().trim().min(1, "Select your budget").max(100),
+  message: z.string().trim().min(1, "Message is required").max(800),
 });
+
+const REQUIREMENTS = ["4 BHK", "Larger-format residence", "Jodi / Duplex / Penthouse — if available", "Investment"];
+const BUDGETS = ["₹2 Cr – ₹3 Cr", "₹4 Cr – ₹5 Cr", "₹6 Cr – ₹7 Cr", "₹8 Cr – ₹10 Cr", "₹10 Cr+"];
 
 export function Contact({
   contact,
@@ -30,6 +35,8 @@ export function Contact({
     last_name: "",
     email: "",
     phone: "",
+    requirement: "",
+    budget: "",
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -56,8 +63,10 @@ export function Contact({
     }
     setErr("");
     const lead = {
-      requirement: projectName ? `${projectName} enquiry` : "Contact Form",
-      budget: "—",
+      requirement: projectName
+        ? `${parsed.data.requirement} — ${projectName}`
+        : parsed.data.requirement,
+      budget: parsed.data.budget,
       first_name: parsed.data.first_name,
       last_name: parsed.data.last_name,
       email: parsed.data.email,
@@ -103,7 +112,7 @@ export function Contact({
       return;
     }
     setStatus("sent");
-    setForm({ first_name: "", last_name: "", email: "", phone: "", message: "" });
+    setForm({ first_name: "", last_name: "", email: "", phone: "", requirement: "", budget: "", message: "" });
     setPendingLead(null);
   };
 
@@ -189,12 +198,26 @@ export function Contact({
             value={form.phone}
             onChange={(v) => setForm({ ...form, phone: v.replace(/[^+\d]/g, "").slice(0, 16) })}
           />
+          <SelectInput
+            label="Requirement"
+            value={form.requirement}
+            options={REQUIREMENTS}
+            onChange={(v) => setForm({ ...form, requirement: v })}
+          />
+          <SelectInput
+            label="Budget (INR)"
+            value={form.budget}
+            options={BUDGETS}
+            onChange={(v) => setForm({ ...form, budget: v })}
+          />
           <label className="sm:col-span-2 block">
             <span className="block text-[10.5px] uppercase tracking-[0.22em] text-ivory/60 mb-1.5">
               Message
             </span>
             <textarea
               rows={4}
+              required
+              aria-required="true"
               value={form.message}
               maxLength={800}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -278,10 +301,42 @@ function Input({
       </span>
       <input
         type={type}
+        required
+        aria-required="true"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full bg-input/60 border border-border px-3.5 py-3 text-sm text-ivory focus:outline-none focus:border-gold transition"
       />
+    </label>
+  );
+}
+
+function SelectInput({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: string[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="block">
+      <span className="block text-[10.5px] uppercase tracking-[0.22em] text-ivory/60 mb-1.5">
+        {label}
+      </span>
+      <select
+        required
+        aria-required="true"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="w-full bg-input/60 border border-border px-3.5 py-3 text-sm text-ivory focus:outline-none focus:border-gold transition"
+      >
+        <option value="" disabled>Select {label}</option>
+        {options.map((option) => <option key={option} value={option}>{option}</option>)}
+      </select>
     </label>
   );
 }
