@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { notifyLead } from "@/lib/notifyLead";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OtpModal } from "./OtpModal";
 import { trackEvent } from "@/lib/analytics";
@@ -179,12 +179,6 @@ export function LeadGate({
     return () => clearTimeout(timer);
   }, [isComingSoon]);
 
-  const dismiss = () => {
-    if (isComingSoon || otpOpen) return;
-    saveGateState(SEEN_KEY);
-    setOpen(false);
-  };
-
   useEffect(() => {
     if (!open && !submitted) return;
     const prevBody = document.body.style.overflow;
@@ -221,11 +215,6 @@ export function LeadGate({
   }, [open, otpOpen]);
 
   const trapFocus = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Escape" && !isComingSoon && !otpOpen) {
-      event.preventDefault();
-      dismiss();
-      return;
-    }
     if (event.key !== "Tab" || otpOpen) return;
     const controls = [
       ...(dialogRef.current?.querySelectorAll<HTMLElement>(
@@ -319,21 +308,10 @@ export function LeadGate({
           className={`fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 ${isComingSoon ? "" : "animate-fade-up"}`}
         >
           <div
-            onClick={dismiss}
             className={`absolute inset-0 ${isComingSoon ? "bg-black" : "bg-black/80 backdrop-blur-md"}`}
           />
 
           <div className="relative w-full max-w-[480px] sm:max-w-[520px] max-h-[95vh] overflow-y-auto bg-background border border-gold/35 rounded-lg shadow-luxe">
-            {!isComingSoon ? (
-              <button
-                type="button"
-                onClick={dismiss}
-                aria-label="Close enquiry form"
-                className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/45 text-ivory hover:border-gold hover:text-gold"
-              >
-                <X size={18} />
-              </button>
-            ) : null}
             <div className="h-1 w-full bg-primary" aria-hidden="true" />
             <div className="px-5 py-5 sm:px-7 sm:py-6">
               <div className="text-center">
