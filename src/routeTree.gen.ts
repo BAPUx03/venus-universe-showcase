@@ -9,285 +9,82 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as VenusUniverseNehrunagarRouteImport } from './routes/venus-universe-nehrunagar'
-import { Route as VenusUniverseAhmedabadRouteImport } from './routes/venus-universe-ahmedabad'
-import { Route as VenusProjectsAhmedabadRouteImport } from './routes/venus-projects-ahmedabad'
-import { Route as UnderConstructionProjectsAhmedabadRouteImport } from './routes/under-construction-projects-ahmedabad'
-import { Route as UltraLuxuryApartmentsAhmedabadRouteImport } from './routes/ultra-luxury-apartments-ahmedabad'
-import { Route as StudioRouteImport } from './routes/studio'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as ReraRegisteredProjectAhmedabadRouteImport } from './routes/rera-registered-project-ahmedabad'
-import { Route as PropertyInNehrunagarAhmedabadRouteImport } from './routes/property-in-nehrunagar-ahmedabad'
-import { Route as PropertyInAhmedabad7To10CroreRouteImport } from './routes/property-in-ahmedabad-7-to-10-crore'
-import { Route as PropertyInAhmedabad5To7CroreRouteImport } from './routes/property-in-ahmedabad-5-to-7-crore'
-import { Route as PropertyInAhmedabad10To15CroreRouteImport } from './routes/property-in-ahmedabad-10-to-15-crore'
-import { Route as PenthouseAhmedabadRouteImport } from './routes/penthouse-ahmedabad'
-import { Route as PashminaRouteImport } from './routes/pashmina'
-import { Route as NriPropertyInvestmentAhmedabadRouteImport } from './routes/nri-property-investment-ahmedabad'
-import { Route as NriInvestmentAhmedabadRouteImport } from './routes/nri-investment-ahmedabad'
-import { Route as NriBuyPropertyAhmedabadFromUsaRouteImport } from './routes/nri-buy-property-ahmedabad-from-usa'
-import { Route as NriBuyPropertyAhmedabadFromDubaiRouteImport } from './routes/nri-buy-property-ahmedabad-from-dubai'
-import { Route as NriBuyPropertyAhmedabadRouteImport } from './routes/nri-buy-property-ahmedabad'
-import { Route as NewLuxuryProjectAhmedabadRouteImport } from './routes/new-luxury-project-ahmedabad'
-import { Route as McpRouteImport } from './routes/mcp'
-import { Route as LuxuryRealEstateAhmedabadRouteImport } from './routes/luxury-real-estate-ahmedabad'
-import { Route as LuxuryFlatsInAhmedabadRouteImport } from './routes/luxury-flats-in-ahmedabad'
-import { Route as LuxuryApartmentsShivranjaniAhmedabadRouteImport } from './routes/luxury-apartments-shivranjani-ahmedabad'
-import { Route as LuxuryApartmentsCgRoadAhmedabadRouteImport } from './routes/luxury-apartments-cg-road-ahmedabad'
-import { Route as LuxuryApartmentsCentralAhmedabadRouteImport } from './routes/luxury-apartments-central-ahmedabad'
-import { Route as LuxuryApartmentsAshramRoadAhmedabadRouteImport } from './routes/luxury-apartments-ashram-road-ahmedabad'
-import { Route as Luxury5bhkNehrunagarRouteImport } from './routes/luxury-5bhk-nehrunagar'
-import { Route as Luxury5bhkAhmedabadRouteImport } from './routes/luxury-5bhk-ahmedabad'
-import { Route as Luxury4bhkNehrunagarRouteImport } from './routes/luxury-4bhk-nehrunagar'
-import { Route as Luxury4bhkAhmedabadRouteImport } from './routes/luxury-4bhk-ahmedabad'
-import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as LargeCarpetAreaFlatsAhmedabadRouteImport } from './routes/large-carpet-area-flats-ahmedabad'
-import { Route as HafeezContractorProjectAhmedabadRouteImport } from './routes/hafeez-contractor-project-ahmedabad'
-import { Route as GatedCommunityAhmedabadRouteImport } from './routes/gated-community-ahmedabad'
-import { Route as FlatsNearIimAhmedabadRouteImport } from './routes/flats-near-iim-ahmedabad'
-import { Route as FlatsForSaleInAhmedabadRouteImport } from './routes/flats-for-sale-in-ahmedabad'
-import { Route as EoiRouteImport } from './routes/eoi'
-import { Route as BestLuxuryProjectAhmedabadRouteImport } from './routes/best-luxury-project-ahmedabad'
-import { Route as R5bhkNehrunagarAhmedabadRouteImport } from './routes/5bhk-nehrunagar-ahmedabad'
-import { Route as R4bhkNehrunagarAhmedabadRouteImport } from './routes/4bhk-nehrunagar-ahmedabad'
-import { Route as R3BhkAhmedabadRouteImport } from './routes/3-bhk-ahmedabad'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
-import { Route as InsightsIndexRouteImport } from './routes/insights/index'
-import { Route as ProjectsVenusPashminaBodakdevRouteImport } from './routes/projects/venus-pashmina-bodakdev'
-import { Route as ProjectsVenusDeshnaNaranpuraRouteImport } from './routes/projects/venus-deshna-naranpura'
-import { Route as ProjectsTheUniverseByVenusNehrunagarRouteImport } from './routes/projects/the-universe-by-venus-nehrunagar'
-import { Route as ProjectsThePlanetByVenusShelaRouteImport } from './routes/projects/the-planet-by-venus-shela'
-import { Route as ProjectsStratumVenusGroundsNehrunagarRouteImport } from './routes/projects/stratum-venus-grounds-nehrunagar'
-import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
-import { Route as LocationsLocationRouteImport } from './routes/locations/$location'
-import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as R3BhkAhmedabadRouteImport } from './routes/3-bhk-ahmedabad'
+import { Route as R4bhkNehrunagarAhmedabadRouteImport } from './routes/4bhk-nehrunagar-ahmedabad'
+import { Route as R5bhkNehrunagarAhmedabadRouteImport } from './routes/5bhk-nehrunagar-ahmedabad'
+import { Route as BestLuxuryProjectAhmedabadRouteImport } from './routes/best-luxury-project-ahmedabad'
+import { Route as EoiRouteImport } from './routes/eoi'
+import { Route as FlatsForSaleInAhmedabadRouteImport } from './routes/flats-for-sale-in-ahmedabad'
+import { Route as FlatsNearIimAhmedabadRouteImport } from './routes/flats-near-iim-ahmedabad'
+import { Route as GatedCommunityAhmedabadRouteImport } from './routes/gated-community-ahmedabad'
+import { Route as HafeezContractorProjectAhmedabadRouteImport } from './routes/hafeez-contractor-project-ahmedabad'
+import { Route as LargeCarpetAreaFlatsAhmedabadRouteImport } from './routes/large-carpet-area-flats-ahmedabad'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as Luxury4bhkAhmedabadRouteImport } from './routes/luxury-4bhk-ahmedabad'
+import { Route as Luxury4bhkNehrunagarRouteImport } from './routes/luxury-4bhk-nehrunagar'
+import { Route as Luxury5bhkAhmedabadRouteImport } from './routes/luxury-5bhk-ahmedabad'
+import { Route as Luxury5bhkNehrunagarRouteImport } from './routes/luxury-5bhk-nehrunagar'
+import { Route as LuxuryApartmentsAshramRoadAhmedabadRouteImport } from './routes/luxury-apartments-ashram-road-ahmedabad'
+import { Route as LuxuryApartmentsCentralAhmedabadRouteImport } from './routes/luxury-apartments-central-ahmedabad'
+import { Route as LuxuryApartmentsCgRoadAhmedabadRouteImport } from './routes/luxury-apartments-cg-road-ahmedabad'
+import { Route as LuxuryApartmentsShivranjaniAhmedabadRouteImport } from './routes/luxury-apartments-shivranjani-ahmedabad'
+import { Route as LuxuryFlatsInAhmedabadRouteImport } from './routes/luxury-flats-in-ahmedabad'
+import { Route as LuxuryRealEstateAhmedabadRouteImport } from './routes/luxury-real-estate-ahmedabad'
+import { Route as McpRouteImport } from './routes/mcp'
+import { Route as NewLuxuryProjectAhmedabadRouteImport } from './routes/new-luxury-project-ahmedabad'
+import { Route as NriBuyPropertyAhmedabadRouteImport } from './routes/nri-buy-property-ahmedabad'
+import { Route as NriBuyPropertyAhmedabadFromDubaiRouteImport } from './routes/nri-buy-property-ahmedabad-from-dubai'
+import { Route as NriBuyPropertyAhmedabadFromUsaRouteImport } from './routes/nri-buy-property-ahmedabad-from-usa'
+import { Route as NriInvestmentAhmedabadRouteImport } from './routes/nri-investment-ahmedabad'
+import { Route as NriPropertyInvestmentAhmedabadRouteImport } from './routes/nri-property-investment-ahmedabad'
+import { Route as PashminaRouteImport } from './routes/pashmina'
+import { Route as PenthouseAhmedabadRouteImport } from './routes/penthouse-ahmedabad'
+import { Route as PropertyInAhmedabad10To15CroreRouteImport } from './routes/property-in-ahmedabad-10-to-15-crore'
+import { Route as PropertyInAhmedabad5To7CroreRouteImport } from './routes/property-in-ahmedabad-5-to-7-crore'
+import { Route as PropertyInAhmedabad7To10CroreRouteImport } from './routes/property-in-ahmedabad-7-to-10-crore'
+import { Route as PropertyInNehrunagarAhmedabadRouteImport } from './routes/property-in-nehrunagar-ahmedabad'
+import { Route as ReraRegisteredProjectAhmedabadRouteImport } from './routes/rera-registered-project-ahmedabad'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StudioRouteImport } from './routes/studio'
+import { Route as UltraLuxuryApartmentsAhmedabadRouteImport } from './routes/ultra-luxury-apartments-ahmedabad'
+import { Route as UnderConstructionProjectsAhmedabadRouteImport } from './routes/under-construction-projects-ahmedabad'
+import { Route as VenusProjectsAhmedabadRouteImport } from './routes/venus-projects-ahmedabad'
+import { Route as VenusUniverseAhmedabadRouteImport } from './routes/venus-universe-ahmedabad'
+import { Route as VenusUniverseNehrunagarRouteImport } from './routes/venus-universe-nehrunagar'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
-import { Route as InsightsCategoryCategoryRouteImport } from './routes/insights/category/$category'
-import { Route as ApiPublicOtpRouteImport } from './routes/api/public/otp'
-import { Route as ApiPublicNotifyLeadRouteImport } from './routes/api/public/notify-lead'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as InsightsIndexRouteImport } from './routes/insights/index'
+import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
+import { Route as LocationsLocationRouteImport } from './routes/locations/$location'
+import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
+import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
+import { Route as ProjectsStratumVenusGroundsNehrunagarRouteImport } from './routes/projects/stratum-venus-grounds-nehrunagar'
+import { Route as ProjectsThePlanetByVenusShelaRouteImport } from './routes/projects/the-planet-by-venus-shela'
+import { Route as ProjectsTheUniverseByVenusNehrunagarRouteImport } from './routes/projects/the-universe-by-venus-nehrunagar'
+import { Route as ProjectsVenusDeshnaNaranpuraRouteImport } from './routes/projects/venus-deshna-naranpura'
+import { Route as ProjectsVenusPashminaBodakdevRouteImport } from './routes/projects/venus-pashmina-bodakdev'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as ApiPublicNotifyLeadRouteImport } from './routes/api/public/notify-lead'
+import { Route as ApiPublicOtpRouteImport } from './routes/api/public/otp'
+import { Route as InsightsCategoryCategoryRouteImport } from './routes/insights/category/$category'
 import { Route as ApiPublicHooksReconcileLeadsRouteImport } from './routes/api/public/hooks/reconcile-leads'
 
-const VenusUniverseNehrunagarRoute = VenusUniverseNehrunagarRouteImport.update({
-  id: '/venus-universe-nehrunagar',
-  path: '/venus-universe-nehrunagar',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VenusUniverseAhmedabadRoute = VenusUniverseAhmedabadRouteImport.update({
-  id: '/venus-universe-ahmedabad',
-  path: '/venus-universe-ahmedabad',
+const R3BhkAhmedabadRoute = R3BhkAhmedabadRouteImport.update({
+  id: '/3-bhk-ahmedabad',
+  path: '/3-bhk-ahmedabad',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VenusProjectsAhmedabadRoute = VenusProjectsAhmedabadRouteImport.update({
-  id: '/venus-projects-ahmedabad',
-  path: '/venus-projects-ahmedabad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UnderConstructionProjectsAhmedabadRoute =
-  UnderConstructionProjectsAhmedabadRouteImport.update({
-    id: '/under-construction-projects-ahmedabad',
-    path: '/under-construction-projects-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const UltraLuxuryApartmentsAhmedabadRoute =
-  UltraLuxuryApartmentsAhmedabadRouteImport.update({
-    id: '/ultra-luxury-apartments-ahmedabad',
-    path: '/ultra-luxury-apartments-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const StudioRoute = StudioRouteImport.update({
-  id: '/studio',
-  path: '/studio',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReraRegisteredProjectAhmedabadRoute =
-  ReraRegisteredProjectAhmedabadRouteImport.update({
-    id: '/rera-registered-project-ahmedabad',
-    path: '/rera-registered-project-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const PropertyInNehrunagarAhmedabadRoute =
-  PropertyInNehrunagarAhmedabadRouteImport.update({
-    id: '/property-in-nehrunagar-ahmedabad',
-    path: '/property-in-nehrunagar-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const PropertyInAhmedabad7To10CroreRoute =
-  PropertyInAhmedabad7To10CroreRouteImport.update({
-    id: '/property-in-ahmedabad-7-to-10-crore',
-    path: '/property-in-ahmedabad-7-to-10-crore',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const PropertyInAhmedabad5To7CroreRoute =
-  PropertyInAhmedabad5To7CroreRouteImport.update({
-    id: '/property-in-ahmedabad-5-to-7-crore',
-    path: '/property-in-ahmedabad-5-to-7-crore',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const PropertyInAhmedabad10To15CroreRoute =
-  PropertyInAhmedabad10To15CroreRouteImport.update({
-    id: '/property-in-ahmedabad-10-to-15-crore',
-    path: '/property-in-ahmedabad-10-to-15-crore',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const PenthouseAhmedabadRoute = PenthouseAhmedabadRouteImport.update({
-  id: '/penthouse-ahmedabad',
-  path: '/penthouse-ahmedabad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PashminaRoute = PashminaRouteImport.update({
-  id: '/pashmina',
-  path: '/pashmina',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NriPropertyInvestmentAhmedabadRoute =
-  NriPropertyInvestmentAhmedabadRouteImport.update({
-    id: '/nri-property-investment-ahmedabad',
-    path: '/nri-property-investment-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const NriInvestmentAhmedabadRoute = NriInvestmentAhmedabadRouteImport.update({
-  id: '/nri-investment-ahmedabad',
-  path: '/nri-investment-ahmedabad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NriBuyPropertyAhmedabadFromUsaRoute =
-  NriBuyPropertyAhmedabadFromUsaRouteImport.update({
-    id: '/nri-buy-property-ahmedabad-from-usa',
-    path: '/nri-buy-property-ahmedabad-from-usa',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const NriBuyPropertyAhmedabadFromDubaiRoute =
-  NriBuyPropertyAhmedabadFromDubaiRouteImport.update({
-    id: '/nri-buy-property-ahmedabad-from-dubai',
-    path: '/nri-buy-property-ahmedabad-from-dubai',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const NriBuyPropertyAhmedabadRoute = NriBuyPropertyAhmedabadRouteImport.update({
-  id: '/nri-buy-property-ahmedabad',
-  path: '/nri-buy-property-ahmedabad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NewLuxuryProjectAhmedabadRoute =
-  NewLuxuryProjectAhmedabadRouteImport.update({
-    id: '/new-luxury-project-ahmedabad',
-    path: '/new-luxury-project-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LuxuryRealEstateAhmedabadRoute =
-  LuxuryRealEstateAhmedabadRouteImport.update({
-    id: '/luxury-real-estate-ahmedabad',
-    path: '/luxury-real-estate-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LuxuryFlatsInAhmedabadRoute = LuxuryFlatsInAhmedabadRouteImport.update({
-  id: '/luxury-flats-in-ahmedabad',
-  path: '/luxury-flats-in-ahmedabad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LuxuryApartmentsShivranjaniAhmedabadRoute =
-  LuxuryApartmentsShivranjaniAhmedabadRouteImport.update({
-    id: '/luxury-apartments-shivranjani-ahmedabad',
-    path: '/luxury-apartments-shivranjani-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LuxuryApartmentsCgRoadAhmedabadRoute =
-  LuxuryApartmentsCgRoadAhmedabadRouteImport.update({
-    id: '/luxury-apartments-cg-road-ahmedabad',
-    path: '/luxury-apartments-cg-road-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LuxuryApartmentsCentralAhmedabadRoute =
-  LuxuryApartmentsCentralAhmedabadRouteImport.update({
-    id: '/luxury-apartments-central-ahmedabad',
-    path: '/luxury-apartments-central-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LuxuryApartmentsAshramRoadAhmedabadRoute =
-  LuxuryApartmentsAshramRoadAhmedabadRouteImport.update({
-    id: '/luxury-apartments-ashram-road-ahmedabad',
-    path: '/luxury-apartments-ashram-road-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Luxury5bhkNehrunagarRoute = Luxury5bhkNehrunagarRouteImport.update({
-  id: '/luxury-5bhk-nehrunagar',
-  path: '/luxury-5bhk-nehrunagar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Luxury5bhkAhmedabadRoute = Luxury5bhkAhmedabadRouteImport.update({
-  id: '/luxury-5bhk-ahmedabad',
-  path: '/luxury-5bhk-ahmedabad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Luxury4bhkNehrunagarRoute = Luxury4bhkNehrunagarRouteImport.update({
-  id: '/luxury-4bhk-nehrunagar',
-  path: '/luxury-4bhk-nehrunagar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Luxury4bhkAhmedabadRoute = Luxury4bhkAhmedabadRouteImport.update({
-  id: '/luxury-4bhk-ahmedabad',
-  path: '/luxury-4bhk-ahmedabad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
-  id: '/llms.txt',
-  path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LargeCarpetAreaFlatsAhmedabadRoute =
-  LargeCarpetAreaFlatsAhmedabadRouteImport.update({
-    id: '/large-carpet-area-flats-ahmedabad',
-    path: '/large-carpet-area-flats-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HafeezContractorProjectAhmedabadRoute =
-  HafeezContractorProjectAhmedabadRouteImport.update({
-    id: '/hafeez-contractor-project-ahmedabad',
-    path: '/hafeez-contractor-project-ahmedabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const GatedCommunityAhmedabadRoute = GatedCommunityAhmedabadRouteImport.update({
-  id: '/gated-community-ahmedabad',
-  path: '/gated-community-ahmedabad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FlatsNearIimAhmedabadRoute = FlatsNearIimAhmedabadRouteImport.update({
-  id: '/flats-near-iim-ahmedabad',
-  path: '/flats-near-iim-ahmedabad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FlatsForSaleInAhmedabadRoute = FlatsForSaleInAhmedabadRouteImport.update({
-  id: '/flats-for-sale-in-ahmedabad',
-  path: '/flats-for-sale-in-ahmedabad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EoiRoute = EoiRouteImport.update({
-  id: '/eoi',
-  path: '/eoi',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BestLuxuryProjectAhmedabadRoute =
-  BestLuxuryProjectAhmedabadRouteImport.update({
-    id: '/best-luxury-project-ahmedabad',
-    path: '/best-luxury-project-ahmedabad',
+const R4bhkNehrunagarAhmedabadRoute =
+  R4bhkNehrunagarAhmedabadRouteImport.update({
+    id: '/4bhk-nehrunagar-ahmedabad',
+    path: '/4bhk-nehrunagar-ahmedabad',
     getParentRoute: () => rootRouteImport,
   } as any)
 const R5bhkNehrunagarAhmedabadRoute =
@@ -296,20 +93,250 @@ const R5bhkNehrunagarAhmedabadRoute =
     path: '/5bhk-nehrunagar-ahmedabad',
     getParentRoute: () => rootRouteImport,
   } as any)
-const R4bhkNehrunagarAhmedabadRoute =
-  R4bhkNehrunagarAhmedabadRouteImport.update({
-    id: '/4bhk-nehrunagar-ahmedabad',
-    path: '/4bhk-nehrunagar-ahmedabad',
+const BestLuxuryProjectAhmedabadRoute =
+  BestLuxuryProjectAhmedabadRouteImport.update({
+    id: '/best-luxury-project-ahmedabad',
+    path: '/best-luxury-project-ahmedabad',
     getParentRoute: () => rootRouteImport,
   } as any)
-const R3BhkAhmedabadRoute = R3BhkAhmedabadRouteImport.update({
-  id: '/3-bhk-ahmedabad',
-  path: '/3-bhk-ahmedabad',
+const EoiRoute = EoiRouteImport.update({
+  id: '/eoi',
+  path: '/eoi',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const FlatsForSaleInAhmedabadRoute = FlatsForSaleInAhmedabadRouteImport.update({
+  id: '/flats-for-sale-in-ahmedabad',
+  path: '/flats-for-sale-in-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlatsNearIimAhmedabadRoute = FlatsNearIimAhmedabadRouteImport.update({
+  id: '/flats-near-iim-ahmedabad',
+  path: '/flats-near-iim-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GatedCommunityAhmedabadRoute = GatedCommunityAhmedabadRouteImport.update({
+  id: '/gated-community-ahmedabad',
+  path: '/gated-community-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HafeezContractorProjectAhmedabadRoute =
+  HafeezContractorProjectAhmedabadRouteImport.update({
+    id: '/hafeez-contractor-project-ahmedabad',
+    path: '/hafeez-contractor-project-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LargeCarpetAreaFlatsAhmedabadRoute =
+  LargeCarpetAreaFlatsAhmedabadRouteImport.update({
+    id: '/large-carpet-area-flats-ahmedabad',
+    path: '/large-carpet-area-flats-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Luxury4bhkAhmedabadRoute = Luxury4bhkAhmedabadRouteImport.update({
+  id: '/luxury-4bhk-ahmedabad',
+  path: '/luxury-4bhk-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Luxury4bhkNehrunagarRoute = Luxury4bhkNehrunagarRouteImport.update({
+  id: '/luxury-4bhk-nehrunagar',
+  path: '/luxury-4bhk-nehrunagar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Luxury5bhkAhmedabadRoute = Luxury5bhkAhmedabadRouteImport.update({
+  id: '/luxury-5bhk-ahmedabad',
+  path: '/luxury-5bhk-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Luxury5bhkNehrunagarRoute = Luxury5bhkNehrunagarRouteImport.update({
+  id: '/luxury-5bhk-nehrunagar',
+  path: '/luxury-5bhk-nehrunagar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LuxuryApartmentsAshramRoadAhmedabadRoute =
+  LuxuryApartmentsAshramRoadAhmedabadRouteImport.update({
+    id: '/luxury-apartments-ashram-road-ahmedabad',
+    path: '/luxury-apartments-ashram-road-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LuxuryApartmentsCentralAhmedabadRoute =
+  LuxuryApartmentsCentralAhmedabadRouteImport.update({
+    id: '/luxury-apartments-central-ahmedabad',
+    path: '/luxury-apartments-central-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LuxuryApartmentsCgRoadAhmedabadRoute =
+  LuxuryApartmentsCgRoadAhmedabadRouteImport.update({
+    id: '/luxury-apartments-cg-road-ahmedabad',
+    path: '/luxury-apartments-cg-road-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LuxuryApartmentsShivranjaniAhmedabadRoute =
+  LuxuryApartmentsShivranjaniAhmedabadRouteImport.update({
+    id: '/luxury-apartments-shivranjani-ahmedabad',
+    path: '/luxury-apartments-shivranjani-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LuxuryFlatsInAhmedabadRoute = LuxuryFlatsInAhmedabadRouteImport.update({
+  id: '/luxury-flats-in-ahmedabad',
+  path: '/luxury-flats-in-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LuxuryRealEstateAhmedabadRoute =
+  LuxuryRealEstateAhmedabadRouteImport.update({
+    id: '/luxury-real-estate-ahmedabad',
+    path: '/luxury-real-estate-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewLuxuryProjectAhmedabadRoute =
+  NewLuxuryProjectAhmedabadRouteImport.update({
+    id: '/new-luxury-project-ahmedabad',
+    path: '/new-luxury-project-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const NriBuyPropertyAhmedabadRoute = NriBuyPropertyAhmedabadRouteImport.update({
+  id: '/nri-buy-property-ahmedabad',
+  path: '/nri-buy-property-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NriBuyPropertyAhmedabadFromDubaiRoute =
+  NriBuyPropertyAhmedabadFromDubaiRouteImport.update({
+    id: '/nri-buy-property-ahmedabad-from-dubai',
+    path: '/nri-buy-property-ahmedabad-from-dubai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const NriBuyPropertyAhmedabadFromUsaRoute =
+  NriBuyPropertyAhmedabadFromUsaRouteImport.update({
+    id: '/nri-buy-property-ahmedabad-from-usa',
+    path: '/nri-buy-property-ahmedabad-from-usa',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const NriInvestmentAhmedabadRoute = NriInvestmentAhmedabadRouteImport.update({
+  id: '/nri-investment-ahmedabad',
+  path: '/nri-investment-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NriPropertyInvestmentAhmedabadRoute =
+  NriPropertyInvestmentAhmedabadRouteImport.update({
+    id: '/nri-property-investment-ahmedabad',
+    path: '/nri-property-investment-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PashminaRoute = PashminaRouteImport.update({
+  id: '/pashmina',
+  path: '/pashmina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PenthouseAhmedabadRoute = PenthouseAhmedabadRouteImport.update({
+  id: '/penthouse-ahmedabad',
+  path: '/penthouse-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertyInAhmedabad10To15CroreRoute =
+  PropertyInAhmedabad10To15CroreRouteImport.update({
+    id: '/property-in-ahmedabad-10-to-15-crore',
+    path: '/property-in-ahmedabad-10-to-15-crore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PropertyInAhmedabad5To7CroreRoute =
+  PropertyInAhmedabad5To7CroreRouteImport.update({
+    id: '/property-in-ahmedabad-5-to-7-crore',
+    path: '/property-in-ahmedabad-5-to-7-crore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PropertyInAhmedabad7To10CroreRoute =
+  PropertyInAhmedabad7To10CroreRouteImport.update({
+    id: '/property-in-ahmedabad-7-to-10-crore',
+    path: '/property-in-ahmedabad-7-to-10-crore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PropertyInNehrunagarAhmedabadRoute =
+  PropertyInNehrunagarAhmedabadRouteImport.update({
+    id: '/property-in-nehrunagar-ahmedabad',
+    path: '/property-in-nehrunagar-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ReraRegisteredProjectAhmedabadRoute =
+  ReraRegisteredProjectAhmedabadRouteImport.update({
+    id: '/rera-registered-project-ahmedabad',
+    path: '/rera-registered-project-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UltraLuxuryApartmentsAhmedabadRoute =
+  UltraLuxuryApartmentsAhmedabadRouteImport.update({
+    id: '/ultra-luxury-apartments-ahmedabad',
+    path: '/ultra-luxury-apartments-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const UnderConstructionProjectsAhmedabadRoute =
+  UnderConstructionProjectsAhmedabadRouteImport.update({
+    id: '/under-construction-projects-ahmedabad',
+    path: '/under-construction-projects-ahmedabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VenusProjectsAhmedabadRoute = VenusProjectsAhmedabadRouteImport.update({
+  id: '/venus-projects-ahmedabad',
+  path: '/venus-projects-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VenusUniverseAhmedabadRoute = VenusUniverseAhmedabadRouteImport.update({
+  id: '/venus-universe-ahmedabad',
+  path: '/venus-universe-ahmedabad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VenusUniverseNehrunagarRoute = VenusUniverseNehrunagarRouteImport.update({
+  id: '/venus-universe-nehrunagar',
+  path: '/venus-universe-nehrunagar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InsightsIndexRoute = InsightsIndexRouteImport.update({
+  id: '/insights/',
+  path: '/insights/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsSlugRoute = InsightsSlugRouteImport.update({
+  id: '/insights/$slug',
+  path: '/insights/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsLocationRoute = LocationsLocationRouteImport.update({
+  id: '/locations/$location',
+  path: '/locations/$location',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
@@ -317,27 +344,15 @@ const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InsightsIndexRoute = InsightsIndexRouteImport.update({
-  id: '/insights/',
-  path: '/insights/',
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsVenusPashminaBodakdevRoute =
-  ProjectsVenusPashminaBodakdevRouteImport.update({
-    id: '/projects/venus-pashmina-bodakdev',
-    path: '/projects/venus-pashmina-bodakdev',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ProjectsVenusDeshnaNaranpuraRoute =
-  ProjectsVenusDeshnaNaranpuraRouteImport.update({
-    id: '/projects/venus-deshna-naranpura',
-    path: '/projects/venus-deshna-naranpura',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ProjectsTheUniverseByVenusNehrunagarRoute =
-  ProjectsTheUniverseByVenusNehrunagarRouteImport.update({
-    id: '/projects/the-universe-by-venus-nehrunagar',
-    path: '/projects/the-universe-by-venus-nehrunagar',
+const ProjectsStratumVenusGroundsNehrunagarRoute =
+  ProjectsStratumVenusGroundsNehrunagarRouteImport.update({
+    id: '/projects/stratum-venus-grounds-nehrunagar',
+    path: '/projects/stratum-venus-grounds-nehrunagar',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProjectsThePlanetByVenusShelaRoute =
@@ -346,59 +361,44 @@ const ProjectsThePlanetByVenusShelaRoute =
     path: '/projects/the-planet-by-venus-shela',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsStratumVenusGroundsNehrunagarRoute =
-  ProjectsStratumVenusGroundsNehrunagarRouteImport.update({
-    id: '/projects/stratum-venus-grounds-nehrunagar',
-    path: '/projects/stratum-venus-grounds-nehrunagar',
+const ProjectsTheUniverseByVenusNehrunagarRoute =
+  ProjectsTheUniverseByVenusNehrunagarRouteImport.update({
+    id: '/projects/the-universe-by-venus-nehrunagar',
+    path: '/projects/the-universe-by-venus-nehrunagar',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
-  id: '/projects/$slug',
-  path: '/projects/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LocationsLocationRoute = LocationsLocationRouteImport.update({
-  id: '/locations/$location',
-  path: '/locations/$location',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InsightsSlugRoute = InsightsSlugRouteImport.update({
-  id: '/insights/$slug',
-  path: '/insights/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
+const ProjectsVenusDeshnaNaranpuraRoute =
+  ProjectsVenusDeshnaNaranpuraRouteImport.update({
+    id: '/projects/venus-deshna-naranpura',
+    path: '/projects/venus-deshna-naranpura',
     getParentRoute: () => rootRouteImport,
   } as any)
-const Char91DotmcpChar93ListToolsRoute =
-  Char91DotmcpChar93ListToolsRouteImport.update({
-    id: '/.mcp/list-tools',
-    path: '/.mcp/list-tools',
+const ProjectsVenusPashminaBodakdevRoute =
+  ProjectsVenusPashminaBodakdevRouteImport.update({
+    id: '/projects/venus-pashmina-bodakdev',
+    path: '/projects/venus-pashmina-bodakdev',
     getParentRoute: () => rootRouteImport,
   } as any)
-const InsightsCategoryCategoryRoute =
-  InsightsCategoryCategoryRouteImport.update({
-    id: '/insights/category/$category',
-    path: '/insights/category/$category',
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicOtpRoute = ApiPublicOtpRouteImport.update({
-  id: '/api/public/otp',
-  path: '/api/public/otp',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicNotifyLeadRoute = ApiPublicNotifyLeadRouteImport.update({
   id: '/api/public/notify-lead',
   path: '/api/public/notify-lead',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char91DotmcpChar93InvokeToolToolRoute =
-  Char91DotmcpChar93InvokeToolToolRouteImport.update({
-    id: '/.mcp/invoke-tool/$tool',
-    path: '/.mcp/invoke-tool/$tool',
+const ApiPublicOtpRoute = ApiPublicOtpRouteImport.update({
+  id: '/api/public/otp',
+  path: '/api/public/otp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsCategoryCategoryRoute =
+  InsightsCategoryCategoryRouteImport.update({
+    id: '/insights/category/$category',
+    path: '/insights/category/$category',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicHooksReconcileLeadsRoute =
@@ -856,298 +856,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/venus-universe-nehrunagar': {
-      id: '/venus-universe-nehrunagar'
-      path: '/venus-universe-nehrunagar'
-      fullPath: '/venus-universe-nehrunagar'
-      preLoaderRoute: typeof VenusUniverseNehrunagarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/venus-universe-ahmedabad': {
-      id: '/venus-universe-ahmedabad'
-      path: '/venus-universe-ahmedabad'
-      fullPath: '/venus-universe-ahmedabad'
-      preLoaderRoute: typeof VenusUniverseAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/venus-projects-ahmedabad': {
-      id: '/venus-projects-ahmedabad'
-      path: '/venus-projects-ahmedabad'
-      fullPath: '/venus-projects-ahmedabad'
-      preLoaderRoute: typeof VenusProjectsAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/under-construction-projects-ahmedabad': {
-      id: '/under-construction-projects-ahmedabad'
-      path: '/under-construction-projects-ahmedabad'
-      fullPath: '/under-construction-projects-ahmedabad'
-      preLoaderRoute: typeof UnderConstructionProjectsAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ultra-luxury-apartments-ahmedabad': {
-      id: '/ultra-luxury-apartments-ahmedabad'
-      path: '/ultra-luxury-apartments-ahmedabad'
-      fullPath: '/ultra-luxury-apartments-ahmedabad'
-      preLoaderRoute: typeof UltraLuxuryApartmentsAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/studio': {
-      id: '/studio'
-      path: '/studio'
-      fullPath: '/studio'
-      preLoaderRoute: typeof StudioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rera-registered-project-ahmedabad': {
-      id: '/rera-registered-project-ahmedabad'
-      path: '/rera-registered-project-ahmedabad'
-      fullPath: '/rera-registered-project-ahmedabad'
-      preLoaderRoute: typeof ReraRegisteredProjectAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/property-in-nehrunagar-ahmedabad': {
-      id: '/property-in-nehrunagar-ahmedabad'
-      path: '/property-in-nehrunagar-ahmedabad'
-      fullPath: '/property-in-nehrunagar-ahmedabad'
-      preLoaderRoute: typeof PropertyInNehrunagarAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/property-in-ahmedabad-7-to-10-crore': {
-      id: '/property-in-ahmedabad-7-to-10-crore'
-      path: '/property-in-ahmedabad-7-to-10-crore'
-      fullPath: '/property-in-ahmedabad-7-to-10-crore'
-      preLoaderRoute: typeof PropertyInAhmedabad7To10CroreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/property-in-ahmedabad-5-to-7-crore': {
-      id: '/property-in-ahmedabad-5-to-7-crore'
-      path: '/property-in-ahmedabad-5-to-7-crore'
-      fullPath: '/property-in-ahmedabad-5-to-7-crore'
-      preLoaderRoute: typeof PropertyInAhmedabad5To7CroreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/property-in-ahmedabad-10-to-15-crore': {
-      id: '/property-in-ahmedabad-10-to-15-crore'
-      path: '/property-in-ahmedabad-10-to-15-crore'
-      fullPath: '/property-in-ahmedabad-10-to-15-crore'
-      preLoaderRoute: typeof PropertyInAhmedabad10To15CroreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/penthouse-ahmedabad': {
-      id: '/penthouse-ahmedabad'
-      path: '/penthouse-ahmedabad'
-      fullPath: '/penthouse-ahmedabad'
-      preLoaderRoute: typeof PenthouseAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pashmina': {
-      id: '/pashmina'
-      path: '/pashmina'
-      fullPath: '/pashmina'
-      preLoaderRoute: typeof PashminaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nri-property-investment-ahmedabad': {
-      id: '/nri-property-investment-ahmedabad'
-      path: '/nri-property-investment-ahmedabad'
-      fullPath: '/nri-property-investment-ahmedabad'
-      preLoaderRoute: typeof NriPropertyInvestmentAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nri-investment-ahmedabad': {
-      id: '/nri-investment-ahmedabad'
-      path: '/nri-investment-ahmedabad'
-      fullPath: '/nri-investment-ahmedabad'
-      preLoaderRoute: typeof NriInvestmentAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nri-buy-property-ahmedabad-from-usa': {
-      id: '/nri-buy-property-ahmedabad-from-usa'
-      path: '/nri-buy-property-ahmedabad-from-usa'
-      fullPath: '/nri-buy-property-ahmedabad-from-usa'
-      preLoaderRoute: typeof NriBuyPropertyAhmedabadFromUsaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nri-buy-property-ahmedabad-from-dubai': {
-      id: '/nri-buy-property-ahmedabad-from-dubai'
-      path: '/nri-buy-property-ahmedabad-from-dubai'
-      fullPath: '/nri-buy-property-ahmedabad-from-dubai'
-      preLoaderRoute: typeof NriBuyPropertyAhmedabadFromDubaiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nri-buy-property-ahmedabad': {
-      id: '/nri-buy-property-ahmedabad'
-      path: '/nri-buy-property-ahmedabad'
-      fullPath: '/nri-buy-property-ahmedabad'
-      preLoaderRoute: typeof NriBuyPropertyAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/new-luxury-project-ahmedabad': {
-      id: '/new-luxury-project-ahmedabad'
-      path: '/new-luxury-project-ahmedabad'
-      fullPath: '/new-luxury-project-ahmedabad'
-      preLoaderRoute: typeof NewLuxuryProjectAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/luxury-real-estate-ahmedabad': {
-      id: '/luxury-real-estate-ahmedabad'
-      path: '/luxury-real-estate-ahmedabad'
-      fullPath: '/luxury-real-estate-ahmedabad'
-      preLoaderRoute: typeof LuxuryRealEstateAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/luxury-flats-in-ahmedabad': {
-      id: '/luxury-flats-in-ahmedabad'
-      path: '/luxury-flats-in-ahmedabad'
-      fullPath: '/luxury-flats-in-ahmedabad'
-      preLoaderRoute: typeof LuxuryFlatsInAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/luxury-apartments-shivranjani-ahmedabad': {
-      id: '/luxury-apartments-shivranjani-ahmedabad'
-      path: '/luxury-apartments-shivranjani-ahmedabad'
-      fullPath: '/luxury-apartments-shivranjani-ahmedabad'
-      preLoaderRoute: typeof LuxuryApartmentsShivranjaniAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/luxury-apartments-cg-road-ahmedabad': {
-      id: '/luxury-apartments-cg-road-ahmedabad'
-      path: '/luxury-apartments-cg-road-ahmedabad'
-      fullPath: '/luxury-apartments-cg-road-ahmedabad'
-      preLoaderRoute: typeof LuxuryApartmentsCgRoadAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/luxury-apartments-central-ahmedabad': {
-      id: '/luxury-apartments-central-ahmedabad'
-      path: '/luxury-apartments-central-ahmedabad'
-      fullPath: '/luxury-apartments-central-ahmedabad'
-      preLoaderRoute: typeof LuxuryApartmentsCentralAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/luxury-apartments-ashram-road-ahmedabad': {
-      id: '/luxury-apartments-ashram-road-ahmedabad'
-      path: '/luxury-apartments-ashram-road-ahmedabad'
-      fullPath: '/luxury-apartments-ashram-road-ahmedabad'
-      preLoaderRoute: typeof LuxuryApartmentsAshramRoadAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/luxury-5bhk-nehrunagar': {
-      id: '/luxury-5bhk-nehrunagar'
-      path: '/luxury-5bhk-nehrunagar'
-      fullPath: '/luxury-5bhk-nehrunagar'
-      preLoaderRoute: typeof Luxury5bhkNehrunagarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/luxury-5bhk-ahmedabad': {
-      id: '/luxury-5bhk-ahmedabad'
-      path: '/luxury-5bhk-ahmedabad'
-      fullPath: '/luxury-5bhk-ahmedabad'
-      preLoaderRoute: typeof Luxury5bhkAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/luxury-4bhk-nehrunagar': {
-      id: '/luxury-4bhk-nehrunagar'
-      path: '/luxury-4bhk-nehrunagar'
-      fullPath: '/luxury-4bhk-nehrunagar'
-      preLoaderRoute: typeof Luxury4bhkNehrunagarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/luxury-4bhk-ahmedabad': {
-      id: '/luxury-4bhk-ahmedabad'
-      path: '/luxury-4bhk-ahmedabad'
-      fullPath: '/luxury-4bhk-ahmedabad'
-      preLoaderRoute: typeof Luxury4bhkAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/llms.txt': {
-      id: '/llms.txt'
-      path: '/llms.txt'
-      fullPath: '/llms.txt'
-      preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/large-carpet-area-flats-ahmedabad': {
-      id: '/large-carpet-area-flats-ahmedabad'
-      path: '/large-carpet-area-flats-ahmedabad'
-      fullPath: '/large-carpet-area-flats-ahmedabad'
-      preLoaderRoute: typeof LargeCarpetAreaFlatsAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hafeez-contractor-project-ahmedabad': {
-      id: '/hafeez-contractor-project-ahmedabad'
-      path: '/hafeez-contractor-project-ahmedabad'
-      fullPath: '/hafeez-contractor-project-ahmedabad'
-      preLoaderRoute: typeof HafeezContractorProjectAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gated-community-ahmedabad': {
-      id: '/gated-community-ahmedabad'
-      path: '/gated-community-ahmedabad'
-      fullPath: '/gated-community-ahmedabad'
-      preLoaderRoute: typeof GatedCommunityAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/flats-near-iim-ahmedabad': {
-      id: '/flats-near-iim-ahmedabad'
-      path: '/flats-near-iim-ahmedabad'
-      fullPath: '/flats-near-iim-ahmedabad'
-      preLoaderRoute: typeof FlatsNearIimAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/flats-for-sale-in-ahmedabad': {
-      id: '/flats-for-sale-in-ahmedabad'
-      path: '/flats-for-sale-in-ahmedabad'
-      fullPath: '/flats-for-sale-in-ahmedabad'
-      preLoaderRoute: typeof FlatsForSaleInAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/eoi': {
-      id: '/eoi'
-      path: '/eoi'
-      fullPath: '/eoi'
-      preLoaderRoute: typeof EoiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/best-luxury-project-ahmedabad': {
-      id: '/best-luxury-project-ahmedabad'
-      path: '/best-luxury-project-ahmedabad'
-      fullPath: '/best-luxury-project-ahmedabad'
-      preLoaderRoute: typeof BestLuxuryProjectAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/5bhk-nehrunagar-ahmedabad': {
-      id: '/5bhk-nehrunagar-ahmedabad'
-      path: '/5bhk-nehrunagar-ahmedabad'
-      fullPath: '/5bhk-nehrunagar-ahmedabad'
-      preLoaderRoute: typeof R5bhkNehrunagarAhmedabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/4bhk-nehrunagar-ahmedabad': {
-      id: '/4bhk-nehrunagar-ahmedabad'
-      path: '/4bhk-nehrunagar-ahmedabad'
-      fullPath: '/4bhk-nehrunagar-ahmedabad'
-      preLoaderRoute: typeof R4bhkNehrunagarAhmedabadRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/3-bhk-ahmedabad': {
@@ -1157,88 +870,298 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R3BhkAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/4bhk-nehrunagar-ahmedabad': {
+      id: '/4bhk-nehrunagar-ahmedabad'
+      path: '/4bhk-nehrunagar-ahmedabad'
+      fullPath: '/4bhk-nehrunagar-ahmedabad'
+      preLoaderRoute: typeof R4bhkNehrunagarAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/': {
-      id: '/projects/'
-      path: '/projects'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof ProjectsIndexRouteImport
+    '/5bhk-nehrunagar-ahmedabad': {
+      id: '/5bhk-nehrunagar-ahmedabad'
+      path: '/5bhk-nehrunagar-ahmedabad'
+      fullPath: '/5bhk-nehrunagar-ahmedabad'
+      preLoaderRoute: typeof R5bhkNehrunagarAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/insights/': {
-      id: '/insights/'
-      path: '/insights'
-      fullPath: '/insights/'
-      preLoaderRoute: typeof InsightsIndexRouteImport
+    '/best-luxury-project-ahmedabad': {
+      id: '/best-luxury-project-ahmedabad'
+      path: '/best-luxury-project-ahmedabad'
+      fullPath: '/best-luxury-project-ahmedabad'
+      preLoaderRoute: typeof BestLuxuryProjectAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/venus-pashmina-bodakdev': {
-      id: '/projects/venus-pashmina-bodakdev'
-      path: '/projects/venus-pashmina-bodakdev'
-      fullPath: '/projects/venus-pashmina-bodakdev'
-      preLoaderRoute: typeof ProjectsVenusPashminaBodakdevRouteImport
+    '/eoi': {
+      id: '/eoi'
+      path: '/eoi'
+      fullPath: '/eoi'
+      preLoaderRoute: typeof EoiRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/venus-deshna-naranpura': {
-      id: '/projects/venus-deshna-naranpura'
-      path: '/projects/venus-deshna-naranpura'
-      fullPath: '/projects/venus-deshna-naranpura'
-      preLoaderRoute: typeof ProjectsVenusDeshnaNaranpuraRouteImport
+    '/flats-for-sale-in-ahmedabad': {
+      id: '/flats-for-sale-in-ahmedabad'
+      path: '/flats-for-sale-in-ahmedabad'
+      fullPath: '/flats-for-sale-in-ahmedabad'
+      preLoaderRoute: typeof FlatsForSaleInAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/the-universe-by-venus-nehrunagar': {
-      id: '/projects/the-universe-by-venus-nehrunagar'
-      path: '/projects/the-universe-by-venus-nehrunagar'
-      fullPath: '/projects/the-universe-by-venus-nehrunagar'
-      preLoaderRoute: typeof ProjectsTheUniverseByVenusNehrunagarRouteImport
+    '/flats-near-iim-ahmedabad': {
+      id: '/flats-near-iim-ahmedabad'
+      path: '/flats-near-iim-ahmedabad'
+      fullPath: '/flats-near-iim-ahmedabad'
+      preLoaderRoute: typeof FlatsNearIimAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/the-planet-by-venus-shela': {
-      id: '/projects/the-planet-by-venus-shela'
-      path: '/projects/the-planet-by-venus-shela'
-      fullPath: '/projects/the-planet-by-venus-shela'
-      preLoaderRoute: typeof ProjectsThePlanetByVenusShelaRouteImport
+    '/gated-community-ahmedabad': {
+      id: '/gated-community-ahmedabad'
+      path: '/gated-community-ahmedabad'
+      fullPath: '/gated-community-ahmedabad'
+      preLoaderRoute: typeof GatedCommunityAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/stratum-venus-grounds-nehrunagar': {
-      id: '/projects/stratum-venus-grounds-nehrunagar'
-      path: '/projects/stratum-venus-grounds-nehrunagar'
-      fullPath: '/projects/stratum-venus-grounds-nehrunagar'
-      preLoaderRoute: typeof ProjectsStratumVenusGroundsNehrunagarRouteImport
+    '/hafeez-contractor-project-ahmedabad': {
+      id: '/hafeez-contractor-project-ahmedabad'
+      path: '/hafeez-contractor-project-ahmedabad'
+      fullPath: '/hafeez-contractor-project-ahmedabad'
+      preLoaderRoute: typeof HafeezContractorProjectAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$slug': {
-      id: '/projects/$slug'
-      path: '/projects/$slug'
-      fullPath: '/projects/$slug'
-      preLoaderRoute: typeof ProjectsSlugRouteImport
+    '/large-carpet-area-flats-ahmedabad': {
+      id: '/large-carpet-area-flats-ahmedabad'
+      path: '/large-carpet-area-flats-ahmedabad'
+      fullPath: '/large-carpet-area-flats-ahmedabad'
+      preLoaderRoute: typeof LargeCarpetAreaFlatsAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/locations/$location': {
-      id: '/locations/$location'
-      path: '/locations/$location'
-      fullPath: '/locations/$location'
-      preLoaderRoute: typeof LocationsLocationRouteImport
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/insights/$slug': {
-      id: '/insights/$slug'
-      path: '/insights/$slug'
-      fullPath: '/insights/$slug'
-      preLoaderRoute: typeof InsightsSlugRouteImport
+    '/luxury-4bhk-ahmedabad': {
+      id: '/luxury-4bhk-ahmedabad'
+      path: '/luxury-4bhk-ahmedabad'
+      fullPath: '/luxury-4bhk-ahmedabad'
+      preLoaderRoute: typeof Luxury4bhkAhmedabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+    '/luxury-4bhk-nehrunagar': {
+      id: '/luxury-4bhk-nehrunagar'
+      path: '/luxury-4bhk-nehrunagar'
+      fullPath: '/luxury-4bhk-nehrunagar'
+      preLoaderRoute: typeof Luxury4bhkNehrunagarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luxury-5bhk-ahmedabad': {
+      id: '/luxury-5bhk-ahmedabad'
+      path: '/luxury-5bhk-ahmedabad'
+      fullPath: '/luxury-5bhk-ahmedabad'
+      preLoaderRoute: typeof Luxury5bhkAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luxury-5bhk-nehrunagar': {
+      id: '/luxury-5bhk-nehrunagar'
+      path: '/luxury-5bhk-nehrunagar'
+      fullPath: '/luxury-5bhk-nehrunagar'
+      preLoaderRoute: typeof Luxury5bhkNehrunagarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luxury-apartments-ashram-road-ahmedabad': {
+      id: '/luxury-apartments-ashram-road-ahmedabad'
+      path: '/luxury-apartments-ashram-road-ahmedabad'
+      fullPath: '/luxury-apartments-ashram-road-ahmedabad'
+      preLoaderRoute: typeof LuxuryApartmentsAshramRoadAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luxury-apartments-central-ahmedabad': {
+      id: '/luxury-apartments-central-ahmedabad'
+      path: '/luxury-apartments-central-ahmedabad'
+      fullPath: '/luxury-apartments-central-ahmedabad'
+      preLoaderRoute: typeof LuxuryApartmentsCentralAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luxury-apartments-cg-road-ahmedabad': {
+      id: '/luxury-apartments-cg-road-ahmedabad'
+      path: '/luxury-apartments-cg-road-ahmedabad'
+      fullPath: '/luxury-apartments-cg-road-ahmedabad'
+      preLoaderRoute: typeof LuxuryApartmentsCgRoadAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luxury-apartments-shivranjani-ahmedabad': {
+      id: '/luxury-apartments-shivranjani-ahmedabad'
+      path: '/luxury-apartments-shivranjani-ahmedabad'
+      fullPath: '/luxury-apartments-shivranjani-ahmedabad'
+      preLoaderRoute: typeof LuxuryApartmentsShivranjaniAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luxury-flats-in-ahmedabad': {
+      id: '/luxury-flats-in-ahmedabad'
+      path: '/luxury-flats-in-ahmedabad'
+      fullPath: '/luxury-flats-in-ahmedabad'
+      preLoaderRoute: typeof LuxuryFlatsInAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luxury-real-estate-ahmedabad': {
+      id: '/luxury-real-estate-ahmedabad'
+      path: '/luxury-real-estate-ahmedabad'
+      fullPath: '/luxury-real-estate-ahmedabad'
+      preLoaderRoute: typeof LuxuryRealEstateAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-luxury-project-ahmedabad': {
+      id: '/new-luxury-project-ahmedabad'
+      path: '/new-luxury-project-ahmedabad'
+      fullPath: '/new-luxury-project-ahmedabad'
+      preLoaderRoute: typeof NewLuxuryProjectAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nri-buy-property-ahmedabad': {
+      id: '/nri-buy-property-ahmedabad'
+      path: '/nri-buy-property-ahmedabad'
+      fullPath: '/nri-buy-property-ahmedabad'
+      preLoaderRoute: typeof NriBuyPropertyAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nri-buy-property-ahmedabad-from-dubai': {
+      id: '/nri-buy-property-ahmedabad-from-dubai'
+      path: '/nri-buy-property-ahmedabad-from-dubai'
+      fullPath: '/nri-buy-property-ahmedabad-from-dubai'
+      preLoaderRoute: typeof NriBuyPropertyAhmedabadFromDubaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nri-buy-property-ahmedabad-from-usa': {
+      id: '/nri-buy-property-ahmedabad-from-usa'
+      path: '/nri-buy-property-ahmedabad-from-usa'
+      fullPath: '/nri-buy-property-ahmedabad-from-usa'
+      preLoaderRoute: typeof NriBuyPropertyAhmedabadFromUsaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nri-investment-ahmedabad': {
+      id: '/nri-investment-ahmedabad'
+      path: '/nri-investment-ahmedabad'
+      fullPath: '/nri-investment-ahmedabad'
+      preLoaderRoute: typeof NriInvestmentAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nri-property-investment-ahmedabad': {
+      id: '/nri-property-investment-ahmedabad'
+      path: '/nri-property-investment-ahmedabad'
+      fullPath: '/nri-property-investment-ahmedabad'
+      preLoaderRoute: typeof NriPropertyInvestmentAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pashmina': {
+      id: '/pashmina'
+      path: '/pashmina'
+      fullPath: '/pashmina'
+      preLoaderRoute: typeof PashminaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/penthouse-ahmedabad': {
+      id: '/penthouse-ahmedabad'
+      path: '/penthouse-ahmedabad'
+      fullPath: '/penthouse-ahmedabad'
+      preLoaderRoute: typeof PenthouseAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/property-in-ahmedabad-10-to-15-crore': {
+      id: '/property-in-ahmedabad-10-to-15-crore'
+      path: '/property-in-ahmedabad-10-to-15-crore'
+      fullPath: '/property-in-ahmedabad-10-to-15-crore'
+      preLoaderRoute: typeof PropertyInAhmedabad10To15CroreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/property-in-ahmedabad-5-to-7-crore': {
+      id: '/property-in-ahmedabad-5-to-7-crore'
+      path: '/property-in-ahmedabad-5-to-7-crore'
+      fullPath: '/property-in-ahmedabad-5-to-7-crore'
+      preLoaderRoute: typeof PropertyInAhmedabad5To7CroreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/property-in-ahmedabad-7-to-10-crore': {
+      id: '/property-in-ahmedabad-7-to-10-crore'
+      path: '/property-in-ahmedabad-7-to-10-crore'
+      fullPath: '/property-in-ahmedabad-7-to-10-crore'
+      preLoaderRoute: typeof PropertyInAhmedabad7To10CroreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/property-in-nehrunagar-ahmedabad': {
+      id: '/property-in-nehrunagar-ahmedabad'
+      path: '/property-in-nehrunagar-ahmedabad'
+      fullPath: '/property-in-nehrunagar-ahmedabad'
+      preLoaderRoute: typeof PropertyInNehrunagarAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rera-registered-project-ahmedabad': {
+      id: '/rera-registered-project-ahmedabad'
+      path: '/rera-registered-project-ahmedabad'
+      fullPath: '/rera-registered-project-ahmedabad'
+      preLoaderRoute: typeof ReraRegisteredProjectAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ultra-luxury-apartments-ahmedabad': {
+      id: '/ultra-luxury-apartments-ahmedabad'
+      path: '/ultra-luxury-apartments-ahmedabad'
+      fullPath: '/ultra-luxury-apartments-ahmedabad'
+      preLoaderRoute: typeof UltraLuxuryApartmentsAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/under-construction-projects-ahmedabad': {
+      id: '/under-construction-projects-ahmedabad'
+      path: '/under-construction-projects-ahmedabad'
+      fullPath: '/under-construction-projects-ahmedabad'
+      preLoaderRoute: typeof UnderConstructionProjectsAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/venus-projects-ahmedabad': {
+      id: '/venus-projects-ahmedabad'
+      path: '/venus-projects-ahmedabad'
+      fullPath: '/venus-projects-ahmedabad'
+      preLoaderRoute: typeof VenusProjectsAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/venus-universe-ahmedabad': {
+      id: '/venus-universe-ahmedabad'
+      path: '/venus-universe-ahmedabad'
+      fullPath: '/venus-universe-ahmedabad'
+      preLoaderRoute: typeof VenusUniverseAhmedabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/venus-universe-nehrunagar': {
+      id: '/venus-universe-nehrunagar'
+      path: '/venus-universe-nehrunagar'
+      fullPath: '/venus-universe-nehrunagar'
+      preLoaderRoute: typeof VenusUniverseNehrunagarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -1248,18 +1171,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/insights/category/$category': {
-      id: '/insights/category/$category'
-      path: '/insights/category/$category'
-      fullPath: '/insights/category/$category'
-      preLoaderRoute: typeof InsightsCategoryCategoryRouteImport
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/otp': {
-      id: '/api/public/otp'
-      path: '/api/public/otp'
-      fullPath: '/api/public/otp'
-      preLoaderRoute: typeof ApiPublicOtpRouteImport
+    '/insights/': {
+      id: '/insights/'
+      path: '/insights'
+      fullPath: '/insights/'
+      preLoaderRoute: typeof InsightsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/$slug': {
+      id: '/insights/$slug'
+      path: '/insights/$slug'
+      fullPath: '/insights/$slug'
+      preLoaderRoute: typeof InsightsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/$location': {
+      id: '/locations/$location'
+      path: '/locations/$location'
+      fullPath: '/locations/$location'
+      preLoaderRoute: typeof LocationsLocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/stratum-venus-grounds-nehrunagar': {
+      id: '/projects/stratum-venus-grounds-nehrunagar'
+      path: '/projects/stratum-venus-grounds-nehrunagar'
+      fullPath: '/projects/stratum-venus-grounds-nehrunagar'
+      preLoaderRoute: typeof ProjectsStratumVenusGroundsNehrunagarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/the-planet-by-venus-shela': {
+      id: '/projects/the-planet-by-venus-shela'
+      path: '/projects/the-planet-by-venus-shela'
+      fullPath: '/projects/the-planet-by-venus-shela'
+      preLoaderRoute: typeof ProjectsThePlanetByVenusShelaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/the-universe-by-venus-nehrunagar': {
+      id: '/projects/the-universe-by-venus-nehrunagar'
+      path: '/projects/the-universe-by-venus-nehrunagar'
+      fullPath: '/projects/the-universe-by-venus-nehrunagar'
+      preLoaderRoute: typeof ProjectsTheUniverseByVenusNehrunagarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/venus-deshna-naranpura': {
+      id: '/projects/venus-deshna-naranpura'
+      path: '/projects/venus-deshna-naranpura'
+      fullPath: '/projects/venus-deshna-naranpura'
+      preLoaderRoute: typeof ProjectsVenusDeshnaNaranpuraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/venus-pashmina-bodakdev': {
+      id: '/projects/venus-pashmina-bodakdev'
+      path: '/projects/venus-pashmina-bodakdev'
+      fullPath: '/projects/venus-pashmina-bodakdev'
+      preLoaderRoute: typeof ProjectsVenusPashminaBodakdevRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/notify-lead': {
@@ -1269,11 +1262,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicNotifyLeadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.mcp/invoke-tool/$tool': {
-      id: '/.mcp/invoke-tool/$tool'
-      path: '/.mcp/invoke-tool/$tool'
-      fullPath: '/.mcp/invoke-tool/$tool'
-      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+    '/api/public/otp': {
+      id: '/api/public/otp'
+      path: '/api/public/otp'
+      fullPath: '/api/public/otp'
+      preLoaderRoute: typeof ApiPublicOtpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/category/$category': {
+      id: '/insights/category/$category'
+      path: '/insights/category/$category'
+      fullPath: '/insights/category/$category'
+      preLoaderRoute: typeof InsightsCategoryCategoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/hooks/reconcile-leads': {
