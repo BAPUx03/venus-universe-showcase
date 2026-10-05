@@ -38,7 +38,13 @@ const eoiSchema = z.object({
   first_name: z.string().trim().min(1, "First name is required").max(100),
   last_name: z.string().trim().min(1, "Last name is required").max(100),
   email: z.string().trim().min(1, "Email is required").email("Enter a valid email").max(255),
-  phone: z.string().trim().regex(/^\+?[0-9]{10,15}$/, "Enter a valid phone number"),
+  phone: z
+    .string()
+    .trim()
+    .refine(
+      (value) => /^\+?[0-9\s()-]+$/.test(value) && /^\d{10,15}$/.test(value.replace(/\D/g, "")),
+      "Enter a valid phone number",
+    ),
   requirement: z.string().trim().min(1, "Configuration is required").max(200),
   budget: z.string().trim().min(1, "Budget is required").max(200),
 });
