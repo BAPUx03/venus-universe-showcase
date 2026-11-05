@@ -7,8 +7,6 @@ import { OtpModal } from "./OtpModal";
 import { trackEvent } from "@/lib/analytics";
 
 const STORAGE_KEY = "venus_lead_submitted_v1";
-const SEEN_KEY = "venus_lead_gate_seen_v1";
-const START_KEY = "venus_lead_gate_started_at_v1";
 const POPUP_DELAY_MS = 7_000;
 
 function readGateValue(key: string): string | null {
@@ -155,27 +153,12 @@ export function LeadGate({
       return;
     }
     setSubmitted(false);
-    if (hasGateState(SEEN_KEY) && !isComingSoon) return;
     if (isComingSoon) {
-      saveGateState(SEEN_KEY);
       setOpen(true);
       return;
     }
     setOpen(false);
-    const now = Date.now();
-    const savedStart = Number(readGateValue(START_KEY));
-    const start = Number.isFinite(savedStart) && savedStart > 0 ? savedStart : now;
-    if (start === now) saveGateValue(START_KEY, String(now));
-    const remaining = Math.max(0, Math.min(POPUP_DELAY_MS, POPUP_DELAY_MS - (now - start)));
-    const showGate = () => {
-      saveGateState(SEEN_KEY);
-      setOpen(true);
-    };
-    if (remaining === 0) {
-      showGate();
-      return;
-    }
-    const timer = setTimeout(showGate, remaining);
+    const timer = setTimeout(() => setOpen(true), POPUP_DELAY_MS);
     return () => clearTimeout(timer);
   }, [isComingSoon]);
 
