@@ -243,7 +243,6 @@ export function Contact({
       <OtpModal
         open={otpOpen}
         phone={pendingLead?.phone ?? ""}
-        onClose={() => setOtpOpen(false)}
         onVerified={onVerified}
       />
     </Section>

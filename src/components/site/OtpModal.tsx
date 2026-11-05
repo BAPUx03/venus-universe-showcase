@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { Loader2, ShieldCheck, X, Phone, RotateCw } from "lucide-react";
+import { Loader2, ShieldCheck, Phone, RotateCw } from "lucide-react";
 import { apiUrl } from "@/lib/apiBase";
 
 type Props = {
   open: boolean;
   phone: string; // full international e.g. +919876543210
-  onClose?: () => void;
   onVerified: () => void;
 };
 
 const OTP_LENGTH = 4;
 
-export function OtpModal({ open, phone, onClose, onVerified }: Props) {
+export function OtpModal({ open, phone, onVerified }: Props) {
   const [stage, setStage] = useState<"sending" | "enter" | "verifying" | "done" | "error">("sending");
   const [sessionId, setSessionId] = useState("");
   const [otp, setOtp] = useState("");
@@ -134,18 +133,8 @@ export function OtpModal({ open, phone, onClose, onVerified }: Props) {
 
   return (
     <div ref={dialogRef} tabIndex={-1} onKeyDown={trapFocus} role="dialog" aria-modal="true" className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-4">
-      <div className="absolute inset-0 bg-black/85 backdrop-blur-md" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/85 backdrop-blur-md" />
       <div className="relative w-full max-w-[440px] bg-background rounded-2xl shadow-2xl overflow-hidden border border-gold/35">
-        {onClose && (
-          <button
-            onClick={onClose}
-            className="absolute top-3 right-3 w-8 h-8 inline-flex items-center justify-center rounded-full hover:bg-white/5 text-foreground/60"
-            aria-label="Close"
-          >
-            <X size={16} />
-          </button>
-        )}
-
         <div className="px-7 pt-8 pb-7 text-center">
           <div
             className="mx-auto w-14 h-14 rounded-full inline-flex items-center justify-center mb-4"

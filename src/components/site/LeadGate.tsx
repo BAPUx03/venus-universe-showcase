@@ -464,7 +464,6 @@ export function LeadGate({
       <OtpModal
         open={otpOpen}
         phone={pendingLead?.phone ?? ""}
-        onClose={() => setOtpOpen(false)}
         onVerified={onVerified}
       />
     </>

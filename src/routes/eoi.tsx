@@ -304,7 +304,6 @@ function EoiPage() {
       <OtpModal
         open={otpOpen}
         phone={normalizedPhone(form.phone)}
-        onClose={() => setOtpOpen(false)}
         onVerified={onVerified}
       />
     </div>
