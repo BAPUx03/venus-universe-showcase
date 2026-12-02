@@ -187,7 +187,7 @@ Auto-provisioned by  Cloud, no manual setup needed:
 ```env
 SUPABASE_URL=…
 SUPABASE_PUBLISHABLE_KEY=…
-LOVABLE_API_KEY=…           # AI gateway + connectors
+AI_PROVIDER_API_KEY=…   # Optional AI gateway and connector access
 SEMRUSH_API_KEY=…           # via Semrush connector
 BREVO_API_KEY=…             # transactional email
 TWOFACTOR_API_KEY=…         # OTP verification
