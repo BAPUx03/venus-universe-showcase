@@ -23,7 +23,7 @@ A landmark 7-acre luxury residential development in the heart of Nehrunagar, Ahm
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Supabase](https://img.shields.io/badge/Backend-Lovable_Cloud-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
+![Supabase](https://img.shields.io/badge/Backend-_Cloud-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Edge-Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 
 <br />
@@ -60,7 +60,7 @@ A landmark 7-acre luxury residential development in the heart of Nehrunagar, Ahm
 | :--- | :--- |
 | 🌍 **Production** | [**venusuniverse.in**](https://venusuniverse.in) |
 | 🌍 **WWW** | [www.venusuniverse.in](https://www.venusuniverse.in) |
-| 🧪 **Staging** | [venus-universe-showcase.lovable.app](https://venus-universe-showcase.lovable.app) |
+| 🧪 **Staging** | [venus-universe-showcase..app](https://venus-universe-showcase..app) |
 | 📝 **EOI Form** | [venusuniverse.in/eoi](https://venusuniverse.in/eoi) |
 | 🛠️ **Studio (Admin)** | [venusuniverse.in/studio](https://venusuniverse.in/studio) |
 
@@ -101,8 +101,8 @@ Custom domain is verified, SSL-secured, and served through Cloudflare's edge net
     <td width="50%" valign="top">
 
 ### 🔌 Integrations
-- Lovable Cloud (Supabase-powered)
-- Semrush via Lovable connector gateway
+-  Cloud (Supabase-powered)
+- Semrush via  connector gateway
 - Google Search Console
 - Brevo transactional email
 - 2Factor SMS OTP
@@ -154,8 +154,8 @@ Custom domain is verified, SSL-secured, and served through Cloudflare's edge net
 | **Bundler** | Vite 7 |
 | **Styling** | Tailwind CSS v4 + custom luxe design tokens |
 | **Runtime** | Cloudflare Workers (edge) |
-| **Backend** | Lovable Cloud (Supabase Postgres + Auth + Storage) |
-| **AI Gateway** | Lovable AI (Gemini 2.5 Flash) |
+| **Backend** |  Cloud (Supabase Postgres + Auth + Storage) |
+| **AI Gateway** |  AI (Gemini 2.5 Flash) |
 | **SEO Data** | Semrush connector (positions, competitors, trends) |
 | **Analytics** | Facebook Pixel + Bing verification |
 | **Package Manager** | Bun |
@@ -182,7 +182,7 @@ bun run build
 
 ### 🔐 Required Environment Variables
 
-Auto-provisioned by Lovable Cloud, no manual setup needed:
+Auto-provisioned by  Cloud, no manual setup needed:
 
 ```env
 SUPABASE_URL=…
@@ -257,7 +257,6 @@ Nehrunagar, Ahmedabad, Gujarat, India
 
 © Venus Universe · Venus Group. All rights reserved.
 Architectural imagery © respective design firms.
-Built with ❤️ on [Lovable](https://lovable.dev).
 
 <div align="center">
 
