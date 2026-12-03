@@ -1,34 +1,8 @@
 <div align="center">
 
-<a href="https://venusuniverse.in">
-  <img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&size=44&pause=1200&color=D4AF37&center=true&vCenter=true&width=900&height=80&lines=Venus+Universe+Nehrunagar;Ultra+Luxury+4+%26+5+BHK+Apartments;Ahmedabad+%C2%B7+Pre-Booking+Open" alt="Venus Universe" />
-</a>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=190&text=Venus%20Universe%20Showcase&fontSize=34&fontColor=ffffff&fontAlignY=38&desc=Crafted%20with%20motion%20%26%20purpose&descAlignY=62&color=0:0F172A,50:312E81,100:7C3AED" width="100%" alt="Venus Universe Showcase" />
 
-<br />
-
-**Where everything aligns perfectly.**
-
-A landmark 7-acre luxury residential development in the heart of Nehrunagar, Ahmedabad — designed by Hafeez Contractor, landscaped by SWA California, interiors by HBA Singapore.
-
-<br />
-
-[![Live Site](https://img.shields.io/badge/Live-venusuniverse.in-D4AF37?style=for-the-badge&logo=googlechrome&logoColor=white)](https://venusuniverse.in)
-[![Status](https://img.shields.io/badge/Pre--Booking-Open-16A34A?style=for-the-badge)](https://venusuniverse.in/eoi)
-[![RERA](https://img.shields.io/badge/RERA-Registered-1E3A8A?style=for-the-badge)](https://venusuniverse.in)
-
-<br />
-
-![TanStack Start](https://img.shields.io/badge/TanStack_Start-v1-EF4444?style=flat-square&logo=react&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Supabase](https://img.shields.io/badge/Backend-_Cloud-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
-![Cloudflare](https://img.shields.io/badge/Edge-Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
-
-<br />
-
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=20&pause=900&color=7C3AED&center=true&vCenter=true&width=760&height=45&lines=Modern+digital+experience;Responsive+design+%E2%80%A2+purposeful+motion;Built+by+Pruthvirajsinh+Makwana" alt="Animated project introduction" />
 
 </div>
 
@@ -269,3 +243,11 @@ Architectural imagery © respective design firms.
 ![Profile Views](https://komarev.com/ghpvc/?username=venus-universe&color=D4AF37&style=flat-square&label=Visitors)
 
 </div>
+
+---
+
+## 🎞️ Motion & design direction
+
+This project combines responsive product design with purposeful motion, clear visual hierarchy, and interaction details that make the experience feel alive without compromising usability.
+
+**Created by [Pruthvirajsinh Makwana](https://pruthvirajsinh.in)** · [Portfolio](https://pruthvirajsinh.in) · [GitHub](https://github.com/PruthvirajsinhMakwana)
