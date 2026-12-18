@@ -26,6 +26,7 @@ export type Database = {
           requirement: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           budget: string
           created_at?: string
@@ -55,19 +56,20 @@ export type Database = {
           id: string
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           id?: string
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
