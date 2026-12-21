@@ -140,6 +140,7 @@ export function Contact({
             label="Phone"
             value={contact.phone}
             href={`tel:${contact.phone.replace(/\s/g, "")}`}
+            onClick={() => trackEvent("phone_click", { cta: "contact_phone" })}
           />
           <ContactRow icon={<MapPin size={16} />} label="Enquiry office" value={contact.address} />
           {projectName ? (
@@ -254,11 +255,13 @@ function ContactRow({
   label,
   value,
   href,
+  onClick,
 }: {
   icon: React.ReactNode;
   label: string;
   value: string;
   href?: string;
+  onClick?: () => void;
 }) {
   const content = (
     <div className="flex items-start gap-4 p-5 luxe-border bg-card/60 hover:bg-card transition">
@@ -274,7 +277,7 @@ function ContactRow({
     </div>
   );
   return href ? (
-    <a href={href} className="block">
+    <a href={href} onClick={onClick} className="block">
       {content}
     </a>
   ) : (

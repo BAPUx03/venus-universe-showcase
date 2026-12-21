@@ -1,6 +1,7 @@
 import { Instagram, Linkedin, Youtube } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { SiteContent } from "@/content/defaultContent";
+import { trackEvent } from "@/lib/analytics";
 
 const SOCIALS = [
   { label: "Instagram", icon: Instagram, url: "https://instagram.com/venusinfraofficial" },
@@ -73,6 +74,7 @@ export function Footer({
             <p className="mt-5 text-sm text-ivory/80">{contact.address}</p>
             <a
               href={`tel:${contact.phone.replace(/\s/g, "")}`}
+              onClick={() => trackEvent("phone_click", { cta: "footer_phone" })}
               className="mt-2 inline-block text-sm text-gold hover:text-ivory"
             >
               {contact.phone}
