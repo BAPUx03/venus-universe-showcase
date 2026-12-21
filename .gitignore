@@ -41,3 +41,9 @@ scripts/extract_pikorua.py
 pikorua_extracted_ahmedabad.json
 scripts/dump_linktree.py
 scripts/parse_linktree.py
+
+# SEO agent hand-off files (written by the weekly workflow, never committed)
+.seo-run/
+
+# Search Console and GA4 snapshots: private traffic data, never committed
+data/seo/

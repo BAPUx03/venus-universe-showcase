@@ -1,0 +1,137 @@
+name: SEO agent (weekly)
+
+# Every Monday: pull Search Console + GA4 data, let Claude analyse the site and
+# make up to 5 (exceptionally 6) SEO/AEO improvements following
+# docs/SEO_AGENT.md, re-check everything, and open a pull request for review.
+# Nothing is merged or deployed automatically.
+#
+# This repository is public. The traffic data exists only on the runner during
+# the run: it is never committed, uploaded as an artifact or printed to the log.
+#
+# Required repository secrets:
+#   CLAUDE_CODE_OAUTH_TOKEN  from `claude setup-token` (uses your Claude subscription)
+#   GOOGLE_SA_KEY            Google service-account JSON key (optional until connected)
+#   GSC_SITE_URL             e.g. https://venusuniverse.in/ (URL-prefix property, keep the slash)
+#   GA4_PROPERTY_ID          numeric GA4 property id
+#
+# Required repository setting:
+#   Settings > Actions > General > Workflow permissions:
+#   "Read and write permissions" + "Allow GitHub Actions to create and approve pull requests"
+
+on:
+  schedule:
+    - cron: "30 3 * * 1" # Mondays 03:30 UTC = 09:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: seo-agent
+  cancel-in-progress: false
+
+jobs:
+  seo-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm install --no-audit --no-fund
+
+      - name: Pull Search Console and GA4 data
+        run: node scripts/seo-data-pull.mjs
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+
+      - name: Run Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You are the weekly SEO and AEO agent for venusuniverse.in.
+            Read docs/SEO_AGENT.md and follow it exactly, step by step.
+            This week's data is in data/seo/latest.json.
+            Make at most 5 changes (a 6th only for something broken).
+            Do not commit, push or open a pull request: write the hand-off
+            files in .seo-run/ as the rulebook describes.
+          claude_args: >-
+            --max-turns 120
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,TodoWrite,Bash(npm run build),Bash(npm run validate:seo),Bash(npm run audit:seo:source),Bash(node scripts/check-private-numbers.mjs),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(mkdir -p .seo-run)"
+
+      # Runs before anything the agent wrote is printed or pushed.
+      - name: Block private traffic numbers
+        run: |
+          git diff --quiet HEAD -- scripts/ || { echo "::error::Agent changed scripts/"; exit 1; }
+          node scripts/check-private-numbers.mjs
+
+      - name: Decide whether there is anything to propose
+        id: changes
+        run: |
+          if [ -f .seo-run/no-changes.md ]; then
+            echo "Agent proposed no changes:"; cat .seo-run/no-changes.md
+            echo "open_pr=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ -z "$(git status --porcelain -- . ':!data/seo')" ]; then
+            echo "No file changes were made."
+            echo "open_pr=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ ! -s .seo-run/pr-title.txt ] || [ ! -s .seo-run/pr-body.md ]; then
+            echo "::error::Agent changed files but did not write the PR hand-off files."; exit 1
+          fi
+          echo "open_pr=true" >> "$GITHUB_OUTPUT"
+
+      - name: Block changes outside the agent's permitted area
+        if: steps.changes.outputs.open_pr == 'true'
+        run: |
+          forbidden='^(\.github/|netlify\.toml|wrangler\.jsonc|vite\.config\.ts|package(-lock)?\.json|bun\.lock|supabase/|scripts/|src/routes/api/|src/routes/studio\.tsx|src/routes/eoi\.tsx|src/routes/mcp\.ts|src/routes/\[\.mcp\]/|src/routes/\[\.well-known\]/|src/lib/notifyLead\.ts|src/integrations/|src/lib/seo/(auto-seo-agent|competitor-detail|seo-dashboard)\.functions\.ts|\.env)'
+          changed=$( (git diff --name-only; git ls-files --others --exclude-standard) | sort -u)
+          echo "Changed files:"; echo "$changed"
+          blocked=$(echo "$changed" | grep -E "$forbidden" || true)
+          if [ -n "$blocked" ]; then
+            echo "::error::Agent touched files it is not allowed to change:"; echo "$blocked"; exit 1
+          fi
+
+      - name: Re-run all checks independently
+        if: steps.changes.outputs.open_pr == 'true'
+        run: |
+          npm run build
+          npm run validate:seo
+          npm run audit:seo:source
+
+      - name: Open pull request
+        if: steps.changes.outputs.open_pr == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="seo/weekly-$(date -u +%Y-%m-%d)-${{ github.run_number }}"
+          git config user.name "seo-agent[bot]"
+          git config user.email "seo-agent@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A -- .
+          if git diff --cached --name-only | grep -E '^(data/seo|\.seo-run)/'; then
+            echo "::error::Private or hand-off files were staged."; exit 1
+          fi
+          git commit -m "$(cat .seo-run/pr-title.txt)" -m "Automated weekly SEO/AEO run. See docs/seo-log.md." -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+          git push -u origin "$branch"
+          {
+            cat .seo-run/pr-body.md
+            echo
+            echo "---"
+            echo "Build, validate:seo and audit:seo:source passed in [the agent run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo
+            echo "🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+          } > /tmp/pr-body.md
+          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$branch" \
+            --title "$(cat .seo-run/pr-title.txt)" --body-file /tmp/pr-body.md

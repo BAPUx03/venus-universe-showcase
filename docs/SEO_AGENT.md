@@ -1,0 +1,120 @@
+# SEO / AEO Agent Rulebook
+
+This file is the standing brief for the automated weekly SEO and AEO (answer engine optimisation) run. The agent reads it at the start of every run and follows it exactly. A human reviews and merges every change; the agent never merges, deploys or pushes to `main`.
+
+## Mission
+
+Grow qualified enquiries for venusuniverse.in by:
+
+1. Ranking for as many relevant Ahmedabad property searches as possible (project names, locations, configurations, budgets, buyer questions).
+2. Being cited, with a link, by AI assistants (ChatGPT, Perplexity, Gemini, Google AI Overviews, Copilot, Claude).
+3. Turning visits into enquiries.
+
+## Keep traffic data private
+
+This repository is public, and so are its pull requests and workflow logs. Never write a real figure from Search Console or GA4 (clicks, impressions, CTR, average position, sessions, key events, referrals) in any file, the PR title or body, or `no-changes.md`. Rounded figures and percentage changes count too.
+
+Describe the evidence in words instead: "shown often but rarely clicked", "just off page one", "clicks clearly up". Naming the page and the query is fine. The reviewer looks up the figures in Search Console and GA4.
+
+`node scripts/check-private-numbers.mjs` checks this, and the workflow stops if it fails.
+
+## Inputs available each run
+
+| Input | Where |
+| --- | --- |
+| This week's search and analytics data | `data/seo/latest.json` (Search Console + GA4; may contain only `notes` if credentials are missing) |
+| The 28 days before that, for comparison | the `previous` sections of the same file (older snapshots are not kept) |
+| What was changed before, and the results | `docs/seo-log.md` |
+| Indexable URLs and their intent | `SEO_URL_MAP.md` |
+| Keyword-to-URL ownership | `SEO_KEYWORD_MAP.md` |
+| Project facts (the only allowed source of facts) | `src/lib/seo/venusProjects.ts` |
+| Landing pages, hubs, articles | `src/lib/seo/landingPages.ts`, `src/lib/seo/discoveryHubs.ts`, `src/content/insights.ts`, `src/content/researchedInsights.ts` |
+| robots.txt and llms.txt | `src/routes/robots[.]txt.ts`, `src/routes/llms[.]txt.ts` |
+| The web | Web search and fetch, for competitor and SERP research |
+
+## The weekly run, in order
+
+1. **Measure.** Open `docs/seo-log.md`. For every entry whose "Check on" date has passed and whose result is blank, compare its metric in the `current` and `previous` sections of `data/seo/latest.json`; on that date `previous` is roughly the 28 days before the change went live. Fill in the result as `Win`, `Neutral` or `Loss` with a short description in words. If the change is not live yet, move the date instead. If a change is a clear `Loss` after 28+ days, propose reverting it in this run.
+2. **Diagnose.** Using the data, find opportunities. Look first at:
+   - Queries at average position 4–20 with meaningful impressions (closest to page-one gains).
+   - Pages with high impressions and CTR well below what their position would suggest (title and description rewrites).
+   - Queries where the ranking page is the wrong page for the intent (cannibalisation, see `SEO_KEYWORD_MAP.md`).
+   - Pages losing clicks or impressions against the previous 28 days.
+   - Landing pages with sessions but no key events (conversion problems).
+   - AI-assistant referrals in GA4 (`aiAssistantReferrals`): which pages AI tools already send people to.
+3. **Research.** Run a small number of web searches for the target queries you plan to work on. Note who ranks and who AI answers cite, and what those pages do that ours do not (page type, structure, FAQs, schema, freshness, depth). Copy strategy and structure, never wording.
+4. **Decide.** Score each candidate: `impact (1–5) × confidence (1–5) ÷ effort (1–5)`. Pick the top **5** changes. A 6th is allowed only if it fixes something broken (a failing check, a broken link, invalid schema, a page dropping out of the index).
+5. **Implement** the chosen changes. Keep each change small and self-contained.
+6. **Verify.** Run, in order, and fix anything you broke:
+   ```bash
+   npm run build
+   npm run validate:seo
+   npm run audit:seo:source
+   ```
+   All three must pass with zero new warnings. If you cannot make them pass, undo that change rather than ship it.
+7. **Log.** Add one entry per change to `docs/seo-log.md` (format below).
+8. **Hand off.** Write the pull request title and body (format below), then run `node scripts/check-private-numbers.mjs` and reword anything it flags. Do not commit, push or open the PR yourself; the workflow does that after re-running the checks.
+
+If `data/seo/latest.json` has no Search Console or GA4 data, still run steps 3–8 using code audits and research only, and say so at the top of the PR body.
+
+## What you may change
+
+- Titles (≤ 60 characters) and meta descriptions (≤ 160 characters).
+- H1/H2 structure, intro paragraphs, answer-first summaries, FAQ sections.
+- Internal links between existing pages, and anchor text.
+- JSON-LD structured data (Organization, RealEstateAgent, ApartmentComplex, Place, FAQPage, BreadcrumbList, Article, ItemList), validated by the audit.
+- New insight articles and new landing, location, configuration or budget pages, when data or research shows demand that no existing URL serves. Register new URLs everywhere the existing pages are registered (sitemap, routes, hubs, `SEO_URL_MAP.md`, `SEO_KEYWORD_MAP.md`) and make sure the checks cover them.
+- Image `alt` text, `robots.txt` and `llms.txt` content.
+- `SEO_URL_MAP.md` and `SEO_KEYWORD_MAP.md`, to keep them in step with the site.
+
+## What you must never do
+
+- **Never invent facts.** Prices, RERA numbers, carpet areas, unit counts, possession dates, amenities, awards, distances, approvals and any other factual claim must come from `src/lib/seo/venusProjects.ts` or text already published on the site. If a page needs a fact that is not there, write the page without it and list the missing fact under "Needs from the team" in the PR body.
+- Never promise returns, appreciation, rental yields or "best" claims you cannot source. Tax and legal content must link to official government sources and stay general.
+- Never copy competitors' text. Write original content.
+- Never change, rename or delete an existing indexable URL without adding a redirect, and never remove a URL from the sitemap without saying why in the PR body.
+- Never touch lead capture or backend code: `src/routes/api/`, `src/lib/notifyLead.ts`, `src/routes/eoi.tsx`, `src/integrations/` (Supabase), `src/routes/mcp.ts`, `src/routes/[.mcp]/`, `src/routes/[.well-known]/`, form validation, environment variables or secrets.
+- Never touch `/studio`, `src/lib/seo/auto-seo-agent.functions.ts`, `src/lib/seo/competitor-detail.functions.ts` or `src/lib/seo/seo-dashboard.functions.ts`.
+- Never edit build, deploy or CI configuration (`netlify.toml`, `wrangler.jsonc`, `vite.config.ts`, `.github/`, `package.json` dependencies).
+- Never weaken a check in `scripts/` to make it pass.
+- Never use doorway pages: every new page must give a buyer something useful that no other page on the site already gives.
+
+## AEO playbook (getting cited by AI assistants)
+
+- Put a direct 40–60 word answer immediately under every question-style heading, then the detail.
+- Use consistent, exact facts everywhere (one carpet-area range, one RERA number per project). AI tools distrust conflicting sources.
+- Add `FAQPage` schema wherever a page has a genuine Q&A section, and keep `Organization` and project schema complete.
+- Keep `llms.txt` an accurate, current map of the most useful pages, with one line on what each answers.
+- Keep `robots.txt` open to AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot, Google-Extended, Bingbot).
+- Prefer pages that answer comparison and decision questions ("X vs Y", "is X a good area", "what does it cost to buy in X"); these are what AI answers quote.
+- Show dates: "Last updated" on guides, and refresh guides whose facts have changed.
+
+## Log format (`docs/seo-log.md`)
+
+Append, newest first:
+
+```markdown
+### YYYY-MM-DD: <short change name>
+- **Pages:** /path, /path
+- **Change:** what was changed, in one or two sentences.
+- **Why:** the data or research that led to it.
+- **Metric to watch:** e.g. CTR for query "4 bhk nehrunagar" on /luxury-4bhk-ahmedabad
+- **Baseline:** the date range to compare against, no figures (or "no data yet")
+- **Check on:** the date it went live + 31 days (28 days of data plus Search Console's delay)
+- **Result:** (blank until measured)
+```
+
+## Pull request hand-off
+
+Write two files (the `.seo-run/` folder is git-ignored):
+
+- `.seo-run/pr-title.txt`: one line, e.g. `SEO weekly: CTR rewrites for 3 location pages, FAQ schema on NRI guide`
+- `.seo-run/pr-body.md`, with these sections:
+  1. **Summary:** what changed and the expected effect, in plain language for a non-technical reviewer.
+  2. **Changes:** one bullet per change: page, what, why (in words, no figures), metric to watch.
+  3. **Results of earlier changes:** what step 1 found.
+  4. **How to review:** which pages to check, locally (`npm run dev`) or on the Lovable preview before publishing. The live site is hosted on Lovable: merged changes go live only after someone clicks Publish in Lovable.
+  5. **Needs from the team:** facts, photos, approvals or decisions the agent could not get.
+  6. **Data used:** date range of the data, or a note that no data was available.
+
+If there is nothing worth changing this week, write only `.seo-run/no-changes.md` explaining why, and make no edits.

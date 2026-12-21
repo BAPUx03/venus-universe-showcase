@@ -117,9 +117,9 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
     status: "New launch",
     projectType: "Mixed use",
     ogImage: "/projects/universe-hero.webp",
-    title: "Luxury Flats in Ahmedabad — The Universe by Venus, Nehrunagar",
+    title: "Luxury 4 BHK Flats in Nehrunagar | The Universe by Venus",
     description:
-      "Ultra-luxury 4 BHK flats in Ahmedabad at The Universe by Venus, Nehru Nagar — a newly launched under-construction project with RERA carpet areas from 1,546 sq ft and high-street retail.",
+      "Ultra-luxury 4 BHK flats at The Universe by Venus, Nehru Nagar, Ahmedabad: a new under-construction launch with RERA carpet areas from 1,546 sq ft.",
     h1: "The Universe by Venus, Nehru Nagar — Ultra-Luxury Residences & High-Street Retail",
     eyebrow: "Newly Launched · Nehru Nagar",
     location: "Nehru Nagar, Ahmedabad",
@@ -336,9 +336,9 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
     status: "Under construction",
     projectType: "Residential",
     ogImage: "/projects/deshna-hero.webp",
-    title: "Venus Deshna, Naranpura — Under Construction 3 BHK Flats in Ahmedabad",
+    title: "Venus Deshna, Naranpura | 3 BHK Flats in Ahmedabad",
     description:
-      "Venus Deshna is an under-construction project in Naranpura, west Ahmedabad, with 3 BHK premium flats near schools, clubs and metro access. Plans, carpet areas and prices on request.",
+      "Venus Deshna is an under-construction 3 BHK project in Naranpura, west Ahmedabad, near schools, clubs and metro. Plans, carpet areas and prices on request.",
     h1: "Venus Deshna, Naranpura — 3 BHK Premium Residences Under Construction",
     eyebrow: "Under Construction · Naranpura",
     location: "Naranpura, Ahmedabad",
@@ -442,9 +442,9 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
     status: "Ready to move",
     projectType: "Residential",
     ogImage: "/projects/pashmina-hero.webp",
-    title: "Venus Pashmina, Bodakdev — Ready Luxury 4 & 5 BHK Flats in Ahmedabad",
+    title: "Venus Pashmina, Bodakdev | Ready 4 & 5 BHK Flats",
     description:
-      "Ready-to-move luxury flats in Ahmedabad: Venus Pashmina behind Rajpath Club, Bodakdev offers ultra-luxury 4 and 5 BHK residences with immediate possession. Site visits on request.",
+      "Ready-to-move ultra-luxury 4 and 5 BHK flats at Venus Pashmina, behind Rajpath Club, Bodakdev, Ahmedabad, with immediate possession. Site visits on request.",
     h1: "Venus Pashmina, Bodakdev — Ready-to-Move Ultra-Luxury 4 & 5 BHK Residences",
     eyebrow: "Ready to Move · Bodakdev",
     location: "Bodakdev, behind Rajpath Club, Ahmedabad",
@@ -544,9 +544,9 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
     status: "Ready to move",
     projectType: "Commercial",
     ogImage: "/projects/stratum-hero.webp",
-    title: "Stratum @ Venus Grounds — Ready Office & Retail Space in Ahmedabad",
+    title: "Stratum @ Venus Grounds | Office & Retail, Ahmedabad",
     description:
-      "Stratum @ Venus Grounds, Nehru Nagar — ready-to-move office floors and retail units in central Ahmedabad, part of the Venus projects portfolio. Sizes and pricing on request.",
+      "Stratum @ Venus Grounds, Nehru Nagar: ready-to-move office floors and retail units in central Ahmedabad by Venus. Sizes and pricing on request.",
     h1: "Stratum @ Venus Grounds, Nehru Nagar — Ready Commercial Offices & Retail",
     eyebrow: "Ready to Move · Nehru Nagar",
     location: "Nehru Nagar, Ahmedabad",
@@ -719,7 +719,7 @@ export function buildProjectHubHead() {
   const url = projectHubUrl();
   const title = "Venus Projects in Ahmedabad | Homes & Commercial Spaces";
   const description =
-    "Venus projects in Ahmedabad: luxury flats and under-construction launches across Nehru Nagar, Shela, Naranpura and Bodakdev — The Universe, The Planet, Deshna, Pashmina and Stratum.";
+    "Venus projects in Ahmedabad: luxury flats and new launches in Nehru Nagar, Shela, Naranpura and Bodakdev. The Universe, The Planet, Deshna, Pashmina, Stratum.";
   const keywords =
     "Venus projects Ahmedabad, Venus Group projects, new Venus launches Ahmedabad, Venus real estate Ahmedabad";
 

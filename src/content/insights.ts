@@ -239,10 +239,10 @@ export const INSIGHTS: Record<string, InsightPost> = {
   },
   "venus-projects-ahmedabad-comparison": {
     slug: "venus-projects-ahmedabad-comparison",
-    title: "Luxury Flats in Ahmedabad: Compare 5 Venus Projects (2026 Guide)",
+    title: "Luxury Flats in Ahmedabad: 5 Venus Projects Compared",
     h1: "Luxury Flats & Under Construction Projects in Ahmedabad — Venus Projects Compared",
     description:
-      "Compare luxury flats and under construction projects in Ahmedabad by Venus: The Universe Nehru Nagar, The Planet Shela, Venus Deshna, Venus Pashmina & Stratum. Prices, locations, possession — which fits you?",
+      "Compare 5 Venus projects in Ahmedabad: The Universe, The Planet, Deshna, Pashmina and Stratum. Locations, home types, status and possession side by side.",
     keywords:
       "luxury flats in ahmedabad, under construction projects in ahmedabad, Venus projects Ahmedabad, luxury apartments ahmedabad, ready to move flats ahmedabad, The Universe by Venus, Venus Pashmina Bodakdev, Venus Deshna Naranpura, The Planet Venus Shela, Stratum Venus Grounds",
     category: "Buyer Guide",
@@ -283,6 +283,15 @@ export function insightUrl(slug: string): string {
   return `${BASE}/insights/${slug}`;
 }
 
+const TITLE_SUFFIX = " | Venus Universe";
+const MAX_TITLE_LENGTH = 60;
+
+// Google truncates titles past ~60 characters, so the brand suffix is only
+// appended when the full title still fits.
+function insightTitle(title: string): string {
+  return title.length + TITLE_SUFFIX.length <= MAX_TITLE_LENGTH ? `${title}${TITLE_SUFFIX}` : title;
+}
+
 export function buildInsightHead(slug: string) {
   const p = INSIGHTS[slug];
   if (!p) {
@@ -299,7 +308,7 @@ export function buildInsightHead(slug: string) {
 
   const articleImage = new URL(p.heroImage ?? OG_IMAGE, BASE).href;
   const meta: Array<Record<string, string>> = [
-    { title: `${p.title} | Venus Universe Insights` },
+    { title: insightTitle(p.title) },
     { name: "description", content: p.description },
     { name: "keywords", content: p.keywords },
     { name: "author", content: "Venus Universe" },
