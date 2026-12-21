@@ -198,6 +198,28 @@ if (routeTree.includes("/4-bhk-ahmedabad"))
 if (JSON.stringify(projects.VENUS_PROJECTS).includes("qa-test-project"))
   failures.push("temporary QA project was not removed");
 
+// A page takes its title and text from one file. An entry its route does not use
+// looks editable but changes nothing on the site, so it must not exist.
+for (const slug of Object.keys(landings.LANDING_PAGES))
+  requireRouteUses(slug, "buildLandingHead", `"${slug}"`, "landingPages.ts LANDING_PAGES");
+for (const slug of Object.keys(landings.LANDING_BODIES))
+  if (!landings.LANDING_PAGES[slug])
+    failures.push(`landingPages.ts LANDING_BODIES: "${slug}" has no LANDING_PAGES entry`);
+for (const slug of discoverySlugs)
+  requireRouteUses(slug, "buildDiscoveryHead", `"/${slug}"`, "discoveryHubs.ts");
+
+function requireRouteUses(slug, builder, reference, source) {
+  const route = `src/routes/${slug}.tsx`;
+  const file = path.resolve(ROOT, route);
+  if (!fs.existsSync(file)) {
+    failures.push(`${source}: "${slug}" is unused, ${route} does not exist`);
+    return;
+  }
+  const code = fs.readFileSync(file, "utf8");
+  if (!code.includes(`${builder}(`) || !code.includes(reference))
+    failures.push(`${source}: "${slug}" is unused, ${route} takes its content from elsewhere`);
+}
+
 const redirectTargets = new Set([
   "/pashmina",
   "/venus-projects-ahmedabad",

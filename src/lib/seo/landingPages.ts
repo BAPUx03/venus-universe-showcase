@@ -49,33 +49,6 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
       },
     ],
   },
-  "luxury-4bhk-ahmedabad": {
-    slug: "luxury-4bhk-ahmedabad",
-    title: "Luxury 4 BHK Flats Ahmedabad | The Universe by Venus",
-    description:
-      "Premium 4 BHK flats at The Universe by Venus, Nehrunagar. Brochure-listed RERA carpet areas from 1,546 to 2,459 sq ft across Blocks A–J.",
-    h1: "Luxury 4 BHK Flats in Ahmedabad — The Universe by Venus",
-    eyebrow: "4 BHK · Ahmedabad",
-    intro:
-      "Discover premium 4 BHK flats at The Universe by Venus in Nehrunagar. The approved brochure documents block-specific RERA carpet areas from approximately 1,546 to 2,459 sq ft across Blocks A–J, with interiors by Hirsch Bedner Associates.",
-    keywords:
-      "luxury 4 BHK Ahmedabad, 4 BHK flats Ahmedabad, 4 BHK apartments Nehrunagar Ahmedabad, premium 4 BHK Ahmedabad, Venus Universe 4 BHK",
-    breadcrumbLabel: "Luxury 4 BHK Ahmedabad",
-    faq: [
-      {
-        q: "What is the size of a 4 BHK at The Universe by Venus?",
-        a: "Brochure-listed 4 BHK RERA carpet areas range from approximately 1,546 to 2,459 sq ft, depending on block and unit plan.",
-      },
-      {
-        q: "Where in Ahmedabad are these 4 BHK flats?",
-        a: "The 4 BHK apartments are in Nehrunagar, central Ahmedabad, minutes from CG Road, Ashram Road and IIM-A.",
-      },
-      {
-        q: "Are these 4 BHK Ahmedabad flats ready to move?",
-        a: "The project is live and under construction. Ask the sales team for the latest construction status, pricing and availability.",
-      },
-    ],
-  },
   "penthouse-ahmedabad": {
     slug: "penthouse-ahmedabad",
     title: "Jodi, Duplex & Penthouse Ahmedabad | Availability",
@@ -643,33 +616,6 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
       },
     ],
   },
-  "luxury-real-estate-ahmedabad": {
-    slug: "luxury-real-estate-ahmedabad",
-    title: "Luxury Real Estate Ahmedabad | Venus Universe Nehrunagar",
-    description:
-      "The Universe by Venus is a flagship luxury real estate development in Nehrunagar, central Ahmedabad. 7-acre landmark with 4 BHK residences.",
-    h1: "Luxury Real Estate in Ahmedabad — The Universe by Venus",
-    eyebrow: "Luxury Real Estate · Ahmedabad",
-    intro:
-      "The Universe by Venus sets a benchmark for luxury real estate in Ahmedabad. Spanning a 7-acre site in central Nehrunagar, it features 10 residential blocks designed by Hafeez Contractor, SWA landscape, HBA interiors, and LET Dubai lighting.",
-    keywords:
-      "luxury real estate Ahmedabad, luxury real estate developers Ahmedabad, premium real estate Ahmedabad, luxury homes Ahmedabad",
-    breadcrumbLabel: "Luxury Real Estate Ahmedabad",
-    faq: [
-      {
-        q: "What makes Venus Universe a benchmark for luxury real estate in Ahmedabad?",
-        a: "A rare 7-acre central plot in Nehrunagar with 70% open green space, a global design team (Hafeez Contractor, SWA, HBA), and RERA registration.",
-      },
-      {
-        q: "Where is the project located?",
-        a: "In Nehrunagar, central Ahmedabad, within minutes of CG Road, Ashram Road, Paldi, and IIM Ahmedabad.",
-      },
-      {
-        q: "How to request official brochure and price sheet?",
-        a: "Submit an enquiry or book a visit at the sales gallery on-site in Nehrunagar.",
-      },
-    ],
-  },
   "luxury-4bhk-nehrunagar": {
     slug: "luxury-4bhk-nehrunagar",
     title: "Luxury 4 BHK in Nehrunagar | Venus Universe",
@@ -702,41 +648,6 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
       {
         q: "How do I enquire about a 4 BHK in Nehrunagar?",
         a: "Request the approved plan, current availability and price sheet for your preferred block through the website.",
-      },
-    ],
-  },
-  "luxury-5bhk-nehrunagar": {
-    slug: "luxury-5bhk-nehrunagar",
-    title: "Luxury 5 BHK in Nehrunagar | Venus Universe",
-    description:
-      "Luxury 5 BHK options in Nehrunagar, Ahmedabad at The Universe by Venus — jodi, duplex and combined-unit layouts from about 3,100 sq ft, subject to availability.",
-    h1: "Luxury 5 BHK Residences in Nehrunagar, Ahmedabad",
-    eyebrow: "5 BHK · Nehrunagar",
-    intro:
-      "Buyers looking for a luxury 5 BHK in Nehrunagar usually need a combined-unit, jodi or duplex configuration — five-bedroom stock simply does not exist in central Ahmedabad. At The Universe by Venus, such layouts are built on the approved 4 BHK plans across Blocks A–J and are subject to current official availability.",
-    keywords:
-      "luxury 5 BHK Nehrunagar, 5 BHK in Nehrunagar Ahmedabad, jodi flat Nehrunagar, duplex Nehrunagar Ahmedabad, 5 BHK Nehru Nagar luxury apartments",
-    breadcrumbLabel: "Luxury 5 BHK Nehrunagar",
-    faq: [
-      {
-        q: "Is a luxury 5 BHK available in Nehrunagar?",
-        a: "Five-bedroom homes in Nehrunagar are rare. At Venus Universe they are offered as jodi, duplex or combined-unit configurations on brochure-listed 4 BHK plans, subject to current official inventory.",
-      },
-      {
-        q: "What carpet area does a 5 BHK in Nehrunagar offer?",
-        a: "Combined-unit 5 BHK layouts start from roughly 3,100 sq ft of aggregate RERA carpet area, depending on the block and plan pairing chosen.",
-      },
-      {
-        q: "What is the price of a 5 BHK in Nehrunagar Ahmedabad?",
-        a: "Combined-unit 5 BHK pricing typically falls in the ₹7 Crore to ₹15 Crore band at Venus Universe, subject to block, floor and view. Confirm current pricing with the sales team.",
-      },
-      {
-        q: "Can the two units be merged before possession?",
-        a: "Merging is planned at the design stage where officially permitted, so the approved plan, structural clearance and agreement must reflect the combined unit before booking.",
-      },
-      {
-        q: "Can NRIs buy a 5 BHK in Nehrunagar remotely?",
-        a: "Yes — video walkthroughs, digital documentation, Power of Attorney support and international callbacks are available, subject to current configuration availability.",
       },
     ],
   },
@@ -936,10 +847,7 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
   },
 };
 
-export const RETIRED_LANDING_SLUGS = new Set(["luxury-5bhk-nehrunagar"]);
-export const LANDING_SLUGS = Object.keys(LANDING_PAGES).filter(
-  (slug) => !RETIRED_LANDING_SLUGS.has(slug),
-);
+export const LANDING_SLUGS = Object.keys(LANDING_PAGES);
 
 /** Unique long-form body copy per landing page — reduces duplicate content and
  *  gives each programmatic page its own indexable, intent-specific prose. */
@@ -947,10 +855,6 @@ export const LANDING_BODIES: Record<string, string[]> = {
   "venus-universe-ahmedabad": [
     "The Universe by Venus brings a globally benchmarked design team to central Ahmedabad. Planned as a 10-block community in Nehrunagar, it combines architecture by Hafeez Contractor, principal landscape design by SWA Group and interiors by HBA.",
     "Homes are arranged around a green amenity podium, with grade-level retail and a resort-scale club at the heart of the scheme. For buyers upgrading within the city or returning from abroad, it is a rare opportunity to own brand-new construction of this calibre in an address that is otherwise entirely built out.",
-  ],
-  "luxury-4bhk-ahmedabad": [
-    "A luxury 4 BHK in Ahmedabad should offer more than four bedrooms. At The Universe by Venus, the brochure lists block-specific RERA carpet areas from approximately 1,546 to 2,459 sq ft, with utility, balcony and wash areas documented separately.",
-    "Set in central Nehrunagar and delivered by a world-class design team, these homes are minutes from CG Road, Ashram Road and IIM-A. For families seeking a genuinely large, well-planned 4 BHK in the heart of the city, the mix of location, layout and pedigree is hard to match.",
   ],
   "penthouse-ahmedabad": [
     "Penthouse and duplex formats can provide additional privacy, zoning or outdoor space, but their availability at The Universe by Venus must be confirmed against current approved inventory.",
@@ -1036,19 +940,10 @@ export const LANDING_BODIES: Record<string, string[]> = {
     "For ultra-high-net-worth individuals (UHNIs), business leaders, and top executives, properties in the ₹10 to ₹15 Crore bracket at Venus Universe offer upper-level sky residences, custom floor options, and private elevator lobbies.",
     "Subject to official availability, jodi, duplex, and penthouse options allow for bespoke living spaces framed by international design partners.",
   ],
-  "luxury-real-estate-ahmedabad": [
-    "Luxury real estate in Ahmedabad is defined by land scale, architect pedigree, and micro-market permanence. The Universe by Venus stands out as a 7-acre landmark in central Nehrunagar.",
-    "Combining architecture by Hafeez Contractor, principal landscape design by SWA California, and interior design by HBA Singapore, it provides a benchmark for luxury living in central Gujarat.",
-  ],
   "luxury-4bhk-nehrunagar": [
     "Nehrunagar is effectively a finished neighbourhood, which is why a brand-new luxury 4 BHK here behaves differently from one on the outer corridors. Instead of waiting for social infrastructure to arrive, buyers move into a catchment that already has the hospitals, schools, offices and retail they use every week.",
     "At The Universe by Venus, the brochure documents block-specific 4 BHK RERA carpet areas from about 1,546 to 2,459 sq ft, with utility, wash and balcony areas stated separately, so families can compare plans honestly rather than on super-built-up numbers. Homes sit inside a ten-block gated community with a 2.2-acre landscaped podium, resort-scale club and multi-level security.",
     "For upgraders already living in west Ahmedabad and for NRIs buying a base in the city, the combination is unusual: a central Nehrunagar address, a globally credited design team led by Hafeez Contractor with SWA landscape and HBA interiors, and RERA-registered documentation. Current inventory and pricing are shared on request.",
-  ],
-  "luxury-5bhk-nehrunagar": [
-    "There is no standing five-bedroom new-build supply in Nehrunagar, so a luxury 5 BHK here is created rather than bought off a list. At The Universe by Venus that means pairing two adjacent 4 BHK homes into a jodi, or taking a duplex arrangement, always on approved plans and always subject to current official inventory.",
-    "Combined layouts start from roughly 3,100 sq ft of aggregate RERA carpet area and allow genuinely separate zones — a private parents' wing, a formal living and dining spine, a family lounge and staff or utility spaces that do not intrude on the main house. Because merging is planned at design stage, the approved plan, structural clearance and agreement must all reflect the combined unit before booking.",
-    "The payoff is scale without leaving the centre of Ahmedabad: CG Road, Ashram Road, Paldi, IIM Ahmedabad, CEPT and leading hospitals stay minutes away, inside a seven-acre gated development with 70% open landscape. Ask the sales team for the pairing options, price sheet and carpet-area statement for your preferred blocks.",
   ],
   "luxury-flats-in-ahmedabad": [
     "Searching for luxury flats in Ahmedabad usually ends in a trade-off: either a genuinely central address in an ageing building, or a new tower on a corridor where the schools, hospitals and offices are still years away. The Universe by Venus removes that trade-off by placing new RERA-registered residences inside Nehrunagar, a neighbourhood that is already complete.",

@@ -29,6 +29,7 @@ Describe the evidence in words instead: "shown often but rarely clicked", "just 
 | Keyword-to-URL ownership | `SEO_KEYWORD_MAP.md` |
 | Project facts (the only allowed source of facts) | `src/lib/seo/venusProjects.ts` |
 | Landing pages, hubs, articles | `src/lib/seo/landingPages.ts`, `src/lib/seo/discoveryHubs.ts`, `src/content/insights.ts`, `src/content/researchedInsights.ts` |
+| Which of those files a page uses | the page's route, `src/routes/<slug>.tsx`: `buildLandingHead` means `landingPages.ts`, `buildDiscoveryHead` means `discoveryHubs.ts`. Check before editing a title or description |
 | robots.txt and llms.txt | `src/routes/robots[.]txt.ts`, `src/routes/llms[.]txt.ts` |
 | The web | Web search and fetch, for competitor and SERP research |
 
