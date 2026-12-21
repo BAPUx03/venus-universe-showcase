@@ -213,7 +213,7 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
   },
   "luxury-apartments-ashram-road-ahmedabad": {
     slug: "luxury-apartments-ashram-road-ahmedabad",
-    title: "Luxury Apartments near Ashram Road Ahmedabad | Venus Universe",
+    title: "Luxury Apartments near Ashram Road, Ahmedabad | Venus",
     description:
       "Premium 4 BHK residences near Ashram Road, Ahmedabad at The Universe by Venus. Central location and brochure-listed multi-level amenities.",
     h1: "Luxury Apartments near Ashram Road, Ahmedabad — Venus Universe",
@@ -810,7 +810,7 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
     slug: "under-construction-projects-ahmedabad",
     title: "Under Construction Projects in Ahmedabad | Venus Universe",
     description:
-      "Under-construction luxury projects in central Ahmedabad — Venus Universe in Nehrunagar, RERA registered, with construction-linked payments and current pricing shared on request.",
+      "Under-construction luxury project in central Ahmedabad: The Universe by Venus, Nehrunagar. RERA registered, construction-linked payments, prices on request.",
     h1: "Under Construction Projects in Ahmedabad — What to Check Before You Book",
     eyebrow: "Under Construction · Ahmedabad",
     intro:
@@ -839,7 +839,7 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
   },
   "nri-property-investment-ahmedabad": {
     slug: "nri-property-investment-ahmedabad",
-    title: "NRI Property Investment in Ahmedabad — Rules, Payments & Tax | Venus Universe",
+    title: "NRI Property Investment in Ahmedabad: Rules, Payments, Tax",
     description:
       "NRI property investment in Ahmedabad — FEMA rules, NRE/NRO payments, TDS, Power of Attorney and why central Nehrunagar holds value. Venus Universe guide.",
     h1: "NRI Property Investment in Ahmedabad — Rules, Payments and What to Buy",

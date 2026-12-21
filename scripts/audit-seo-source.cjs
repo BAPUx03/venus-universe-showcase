@@ -139,9 +139,9 @@ for (const record of records) {
     failures.push(
       `${record.path}: canonical ${record.canonical || "missing"}, expected ${expected}`,
     );
-  if (record.title.length > 68)
+  if (record.title.length > 60)
     warnings.push(`${record.path}: title is ${record.title.length} characters`);
-  if (record.description.length > 170)
+  if (record.description.length > 160)
     warnings.push(`${record.path}: description is ${record.description.length} characters`);
   for (const script of record.scripts ?? []) {
     if (script.type !== "application/ld+json") continue;
