@@ -5,6 +5,7 @@ import { z } from "zod";
 import { ArrowLeft, ShieldCheck, Lock, CheckCircle2, Loader2, PlayCircle, X } from "lucide-react";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { notifyLead } from "@/lib/notifyLead";
+import { trackEvent } from "@/lib/analytics";
 import { OtpModal } from "@/components/site/OtpModal";
 
 export const Route = createFileRoute("/eoi")({
@@ -76,6 +77,7 @@ function EoiPage() {
       setErr(parsed.error.issues[0]?.message ?? "Please fill all required fields.");
       return;
     }
+    trackEvent("otp_start", { cta: "eoi_form", page_type: "eoi" });
     setOtpOpen(true);
   };
 
@@ -93,6 +95,8 @@ function EoiPage() {
         source: "eoi_form",
       };
       await notifyLead(payload);
+      trackEvent("otp_success", { cta: "eoi_form", page_type: "eoi" });
+      trackEvent("generate_lead", { cta: "eoi_form", page_type: "eoi" });
       if (typeof window !== "undefined" && (window as { fbq?: (...a: unknown[]) => void }).fbq) {
         (window as { fbq?: (...a: unknown[]) => void }).fbq!("track", "Lead");
       }
