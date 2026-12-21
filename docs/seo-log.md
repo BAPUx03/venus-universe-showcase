@@ -8,7 +8,7 @@ Every SEO change is recorded here with the period to compare against and a date 
 - **Why:** Shown very often near the bottom of page one with no clicks.
 - **Metric to watch:** CTR for Nehrunagar property queries on /property-in-nehrunagar-ahmedabad
 - **Baseline:** 2026-11-21 to 2026-12-18 in Search Console
-- **Check on:** 31 days after it is published in Lovable
+- **Check on:** 2027-01-21 (live since 2026-12-21)
 - **Result:**
 
 ### 2026-12-21: RERA page title promises the number and checks
@@ -17,7 +17,7 @@ Every SEO change is recorded here with the period to compare against and a date 
 - **Why:** Shown regularly just off page one but rarely clicked.
 - **Metric to watch:** CTR for RERA project Ahmedabad queries on /rera-registered-project-ahmedabad
 - **Baseline:** 2026-11-21 to 2026-12-18 in Search Console
-- **Check on:** 31 days after it is published in Lovable
+- **Check on:** 2027-01-21 (live since 2026-12-21)
 - **Result:**
 
 ### 2026-12-18: Fit titles and descriptions within Google's display limits
@@ -26,5 +26,5 @@ Every SEO change is recorded here with the period to compare against and a date 
 - **Why:** truncated snippets hide the keyword and call to action and usually lower click-through rate.
 - **Metric to watch:** CTR and clicks for these pages in Search Console.
 - **Baseline:** the 28 days before this change is published, in Search Console.
-- **Check on:** 31 days after it is published in Lovable
+- **Check on:** 2027-01-21 (live since 2026-12-21)
 - **Result:**
