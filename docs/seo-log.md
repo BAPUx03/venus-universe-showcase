@@ -2,6 +2,51 @@
 
 Every SEO change is recorded here with the period to compare against and a date to check its effect. This file is public, so it never contains traffic figures. The weekly agent reads this file first, fills in results that are due, and adds new entries. Format: see `docs/SEO_AGENT.md`. Newest entries first.
 
+### 2026-12-21: llms.txt rewritten as an accurate map of all five projects
+- **Pages:** /llms.txt
+- **Change:** Replaced the old file, which covered only The Universe, with one built from published facts for all five Venus projects and a one-line guide to each of the most useful pages. Removed claims that conflicted with the site: 5 BHK and sky villas at The Universe, a price range, travel times that differed from the published ones, and fixed tax rates. Tax and RERA checks now point to official government portals.
+- **Why:** ChatGPT already sends visitors to the site, and the rulebook asks for one consistent set of facts. The old file contradicted the homepage, the RERA page and the tax guide.
+- **Metric to watch:** AI-assistant referrals (chatgpt.com and others) in GA4, and which landing pages they reach
+- **Baseline:** 2026-11-21 to 2026-12-18 in GA4
+- **Check on:** 2027-01-22 (assumes publishing on 2026-12-22; move the date if it goes live later)
+- **Result:**
+
+### 2026-12-21: The Planet by Venus project page expanded for brand searches
+- **Pages:** /projects/the-planet-by-venus-shela
+- **Change:** Added an answer-first "at a glance" section with the RERA number and design team, a "what is confirmed and what to ask for" section, a Planet vs Venus Deshna comparison and four new buyer FAQs (design team, amenities, price and carpet area, Planet or Deshna). Title and description now name Shela.
+- **Why:** Searches for "the planet by venus" and "venus shela" grew sharply, but Google does not know this page yet, so the insight guide ranks in its place. Portal listings that rank publish conflicting areas, prices and possession dates; this page gives the confirmed facts and the RERA record.
+- **Metric to watch:** Index status of /projects/the-planet-by-venus-shela; impressions and clicks for "the planet by venus" queries on the project page
+- **Baseline:** 2026-11-21 to 2026-12-18 in Search Console (the page has no data yet)
+- **Check on:** 2027-01-22 (assumes publishing on 2026-12-22; move the date if it goes live later)
+- **Result:**
+
+### 2026-12-21: Side-by-side 4 BHK comparison table on the 4 BHK hub
+- **Pages:** /luxury-4bhk-ahmedabad
+- **Change:** Added a comparison table of The Universe and Venus Pashmina (location, status, home types, RERA carpet area, scale, amenities, design team, inspection, RERA number, price) and three answer-first FAQs on carpet area, new launch vs ready, and cost.
+- **Why:** The page sits just off page one for its topic and far down for "4 bhk luxury flats in ahmedabad" style queries. All three rival pages compared (Sobha, Home Bazaar, Adani Realty) lead with comparison tables of size, status and price; ours had none.
+- **Metric to watch:** Average position and impressions for 4 BHK Ahmedabad queries on /luxury-4bhk-ahmedabad
+- **Baseline:** 2026-11-21 to 2026-12-18 in Search Console
+- **Check on:** 2027-01-22 (assumes publishing on 2026-12-22; move the date if it goes live later)
+- **Result:**
+
+### 2026-12-21: Location guides answer area-specific buyer questions
+- **Pages:** /locations/nehrunagar, /locations/bodakdev, /locations/naranpura, /locations/shela
+- **Change:** Each guide gets an answer-first key-facts section for its Venus project (published travel times for Nehru Nagar; floors, amenity floor and RERA for Pashmina, Deshna and The Planet) and four local buyer FAQs. These replace two template FAQs that described the page rather than answering buyers.
+- **Why:** The Shela guide is gaining impressions but sits on page two, and the Bodakdev guide is shown for "venus apartment bodakdev" searches. All four guides were the same template with no local facts, while the Square Yards locality page that ranks for Nehru Nagar covers what is nearby and commute times.
+- **Metric to watch:** Average position and impressions for /locations/shela and /locations/nehrunagar; clicks to Venus Pashmina from /locations/bodakdev
+- **Baseline:** 2026-11-21 to 2026-12-18 in Search Console
+- **Check on:** 2027-01-22 (assumes publishing on 2026-12-22; move the date if it goes live later)
+- **Result:**
+
+### 2026-12-21: Homepage links all five Venus projects
+- **Pages:** /
+- **Change:** The "Explore Venus projects across Ahmedabad" section showed only the first four projects and left out Stratum @ Venus Grounds. It now shows all five.
+- **Why:** The homepage is shown for "venus grounds" and "venus ground ahmedabad" searches but had no link in its main content to the Stratum page. Stratum is shown often in search but rarely clicked.
+- **Metric to watch:** Impressions and position for "venus grounds" and "stratum" queries on /projects/stratum-venus-grounds-nehrunagar
+- **Baseline:** 2026-11-21 to 2026-12-18 in Search Console
+- **Check on:** 2027-01-22 (assumes publishing on 2026-12-22; move the date if it goes live later)
+- **Result:**
+
 ### 2026-12-21: Sharper title and description for Nehrunagar property
 - **Pages:** /property-in-nehrunagar-ahmedabad
 - **Change:** Title and description rewritten around buying intent with the carpet-area range and nearby landmarks already published on the page.
