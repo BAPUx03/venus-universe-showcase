@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/venus-logo.png";
+import logo from "@/assets/venus-logo.webp";
 
 const NAV = [
   { label: "Home", href: "/" },
@@ -37,6 +37,8 @@ export function Header({ brand }: { brand: string }) {
           <img
             src={logo}
             alt={brand}
+            width={256}
+            height={60}
             className={`${scrolled ? "h-5 md:h-6" : "h-6 md:h-7"} w-auto object-contain transition-all duration-300`}
           />
         </Link>

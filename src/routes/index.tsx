@@ -30,15 +30,32 @@ import { PREMIUM_IMAGES } from "@/lib/premiumImages";
 import { SOCIAL_IMAGES, PRIMARY_SOCIAL_IMAGE } from "@/lib/seo/socialImages";
 import { PortfolioDiscovery } from "@/components/site/PortfolioDiscovery";
 
+// A new database connection can take about a second, and this page used to wait
+// for it on every visit. Ask at most once a minute and wait only briefly; without
+// an answer the page uses defaultContent, so keep that in step with /studio.
+// "Coming soon" mode still applies then: useSiteContent() reads it in the browser.
+const SETTINGS_WAIT_MS = 250;
+const SETTINGS_TTL_MS = 60_000;
+let settings: { map: Record<string, unknown>; loadedAt: number } | undefined;
+
+async function loadSettings() {
+  if (settings && Date.now() - settings.loadedAt < SETTINGS_TTL_MS) return settings.map;
+  const { data } = await supabase
+    .from("site_content")
+    .select("key, value")
+    .in("key", ["seo", "brand", "siteMode"])
+    .abortSignal(AbortSignal.timeout(SETTINGS_WAIT_MS));
+  const map: Record<string, unknown> = data
+    ? Object.fromEntries(data.map((row) => [row.key, row.value]))
+    : (settings?.map ?? {});
+  settings = { map, loadedAt: Date.now() };
+  return map;
+}
+
 export const Route = createFileRoute("/")({
   loader: async () => {
     try {
-      const { data } = await supabase
-        .from("site_content")
-        .select("key, value")
-        .in("key", ["seo", "brand", "siteMode"]);
-      const map: Record<string, unknown> = {};
-      for (const r of data ?? []) map[r.key] = r.value;
+      const map = await loadSettings();
       const savedSeo = { ...defaultContent.seo, ...((map.seo as object) ?? {}) };
       const seo = {
         ...savedSeo,

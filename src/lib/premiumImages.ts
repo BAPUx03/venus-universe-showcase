@@ -1,5 +1,6 @@
 import aerial960 from "@/assets/premium/aerial-960.webp";
 import aerial1672 from "@/assets/premium/aerial-1672.webp";
+import arrival800 from "@/assets/premium/arrival-800.webp";
 import arrival960 from "@/assets/premium/arrival-960.webp";
 import arrival1672 from "@/assets/premium/arrival-1672.webp";
 import balcony960 from "@/assets/premium/balcony-landscape-960.webp";
@@ -18,9 +19,15 @@ export type ResponsiveProjectImage = {
   position?: string;
 };
 
-const image = (small: string, large: string, alt: string, position = "center"): ResponsiveProjectImage => ({
+const image = (
+  small: string,
+  large: string,
+  alt: string,
+  position = "center",
+  phone?: string,
+): ResponsiveProjectImage => ({
   src: large,
-  srcSet: `${small} 960w, ${large} 1672w`,
+  srcSet: `${phone ? `${phone} 800w, ` : ""}${small} 960w, ${large} 1672w`,
   alt,
   position,
 });
@@ -31,6 +38,7 @@ export const PREMIUM_IMAGES = {
     arrival1672,
     "Landscaped main entrance and arrival court at The Universe by Venus",
     "center 58%",
+    arrival800,
   ),
   aerial: image(
     aerial960,

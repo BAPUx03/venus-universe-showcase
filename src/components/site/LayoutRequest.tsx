@@ -45,6 +45,8 @@ export function LayoutRequest({ whatsapp = WHATSAPP, bare = false }: { whatsapp?
               <motion.img
                 key={active}
                 src={plan.src}
+                loading="lazy"
+                decoding="async"
                 alt={`${plan.label} — The Universe by Venus Nehrunagar (watermarked preview)`}
                 initial={{ opacity: 0, scale: 1.05 }}
                 animate={{ opacity: 1, scale: 1 }}

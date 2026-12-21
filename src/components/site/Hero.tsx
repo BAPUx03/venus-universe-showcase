@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { HERO_VIDEO_MP4_FALLBACK_URL, HERO_VIDEO_URL } from "@/lib/media";
 import { PREMIUM_IMAGES } from "@/lib/premiumImages";
 import type { SiteContent } from "@/content/defaultContent";
@@ -85,12 +84,8 @@ export function Hero({
 
       {/* Content */}
       <div className="relative container-luxe pb-16 pt-24 sm:pt-28 md:pb-24 md:pt-36 z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
-          className="max-w-3xl will-change-transform"
-        >
+        {/* No entrance animation: it kept the headline invisible until scripts loaded. */}
+        <div className="max-w-3xl">
           <div className="flex items-center gap-3 mb-5">
             <span className="gold-rule" />
             <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-white/90">
@@ -123,7 +118,7 @@ export function Hero({
               Book Your Unit · ₹5L Token Price
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Scroll cue */}
