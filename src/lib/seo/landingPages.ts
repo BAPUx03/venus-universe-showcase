@@ -51,9 +51,9 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
   },
   "luxury-4bhk-ahmedabad": {
     slug: "luxury-4bhk-ahmedabad",
-    title: "Luxury 4 BHK Flats Ahmedabad | The Universe by Venus",
+    title: "Luxury 4 BHK Flats in Ahmedabad: Sizes & Location",
     description:
-      "Premium 4 BHK flats at The Universe by Venus, Nehrunagar. Brochure-listed RERA carpet areas from 1,546 to 2,459 sq ft across Blocks A–J.",
+      "How big is a luxury 4 BHK in Ahmedabad? The Universe by Venus, Nehrunagar lists RERA carpet areas of 1,546–2,459 sq ft across Blocks A–J.",
     h1: "Luxury 4 BHK Flats in Ahmedabad — The Universe by Venus",
     eyebrow: "4 BHK · Ahmedabad",
     intro:
@@ -105,9 +105,9 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
   },
   "property-in-nehrunagar-ahmedabad": {
     slug: "property-in-nehrunagar-ahmedabad",
-    title: "Property in Nehrunagar Ahmedabad | Venus Universe",
+    title: "New Property in Nehrunagar, Ahmedabad | 4 BHK",
     description:
-      "New property in Nehrunagar Ahmedabad — The Universe by Venus offers premium 4 BHK residences across a 10-block development near CG Road and IIM-A.",
+      "Buying in Nehrunagar? See The Universe by Venus: 4 BHK homes with RERA carpet areas of 1,546–2,459 sq ft, 10 blocks, near CG Road and IIM-A.",
     h1: "New Property in Nehrunagar, Ahmedabad — Venus Universe",
     eyebrow: "Nehrunagar · Ahmedabad",
     intro:
@@ -537,9 +537,9 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
   },
   "rera-registered-project-ahmedabad": {
     slug: "rera-registered-project-ahmedabad",
-    title: "RERA Registered 4 BHK Project Ahmedabad | Venus",
+    title: "RERA Registered Project Ahmedabad: Number & Checks",
     description:
-      "Review brochure-listed RERA details and carpet areas for The Universe by Venus, a premium 4 BHK project in Nehrunagar, Ahmedabad.",
+      "Brochure-listed RERA number and 4 BHK carpet areas for The Universe by Venus, Nehrunagar, plus what to verify on the Gujarat RERA portal.",
     h1: "RERA Information for The Universe by Venus, Ahmedabad",
     eyebrow: "Buyer Diligence · Project Documents",
     intro:
