@@ -7,7 +7,7 @@ import { OtpModal } from "./OtpModal";
 import { trackEvent } from "@/lib/analytics";
 
 const STORAGE_KEY = "venus_lead_submitted_v1";
-const POPUP_DELAY_MS = 7_000;
+const POPUP_DELAY_MS = 15_000;
 
 function readGateValue(key: string): string | null {
   try {
