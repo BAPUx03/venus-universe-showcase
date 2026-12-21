@@ -71,6 +71,19 @@ jobs:
             --max-turns 120
             --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,TodoWrite,Bash(npm run build),Bash(npm run validate:seo),Bash(npm run audit:seo:source),Bash(node scripts/check-private-numbers.mjs),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(mkdir -p .seo-run)"
 
+      # The action hides Claude's output. Show the reason only when the request was
+      # rejected before any work was done (bad token, plan limit), so the message
+      # cannot contain traffic data.
+      - name: Explain a rejected Claude request
+        if: failure()
+        run: |
+          file="$RUNNER_TEMP/claude-execution-output.json"
+          [ -f "$file" ] || exit 0
+          jq -r '[.. | objects | select(.type? == "result")] | last
+            | if . and .is_error and (.total_cost_usd == 0) and (.num_turns <= 1)
+              then "::error::Claude rejected the request: \(.result // .subtype)"
+              else "Claude had started work; details stay hidden." end' "$file"
+
       # Runs before anything the agent wrote is printed or pushed.
       - name: Block private traffic numbers
         run: |
