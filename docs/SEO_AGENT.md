@@ -10,6 +10,8 @@ Grow qualified enquiries for venusuniverse.in by:
 2. Being cited, with a link, by AI assistants (ChatGPT, Perplexity, Gemini, Google AI Overviews, Copilot, Claude).
 3. Turning visits into enquiries.
 
+Aim for work a senior SEO specialist would be proud of. Use the time and turns available: read the whole of the data, research every target query, and prefer one change that makes a page clearly more useful than the results above it over several small rewordings.
+
 ## Keep traffic data private
 
 This repository is public, and so are its pull requests and workflow logs. Never write a real figure from Search Console or GA4 (clicks, impressions, CTR, average position, sessions, key events, referrals) in any file, the PR title or body, or `no-changes.md`. Rounded figures and percentage changes count too.
@@ -22,7 +24,9 @@ Describe the evidence in words instead: "shown often but rarely clicked", "just 
 
 | Input | Where |
 | --- | --- |
-| This week's search and analytics data | `data/seo/latest.json` (Search Console + GA4; may contain only `notes` if credentials are missing) |
+| This week's search and analytics data | `data/seo/latest.json` (Search Console, GA4 with enquiries per landing page, and `indexStatus` for every sitemap page; may contain only `notes` if credentials are missing) |
+| How our pages compare with rivals | `data/seo/competitors.json` (length, headings, tables, prices and schema for our pages and the pages competing with them) |
+| Our mobile speed | `data/seo/speed.json` (Lighthouse scores and failed audits) |
 | The 28 days before that, for comparison | the `previous` sections of the same file (older snapshots are not kept) |
 | What was changed before, and the results | `docs/seo-log.md` |
 | Indexable URLs and their intent | `SEO_URL_MAP.md` |
@@ -37,15 +41,18 @@ Describe the evidence in words instead: "shown often but rarely clicked", "just 
 
 1. **Measure.** Open `docs/seo-log.md`. For every entry whose "Check on" date has passed and whose result is blank, compare its metric in the `current` and `previous` sections of `data/seo/latest.json`; on that date `previous` is roughly the 28 days before the change went live. Fill in the result as `Win`, `Neutral` or `Loss` with a short description in words. If the change is not live yet, move the date instead. If a change is a clear `Loss` after 28+ days, propose reverting it in this run.
 2. **Diagnose.** Using the data, find opportunities. Look first at:
+   - Pages in `indexStatus` that Google has not indexed, or where it chose a different canonical. A page that is not indexed cannot rank, so this comes before any rewording.
+   - Pages that bring enquiries (`enquiriesByLandingPage`): what brings buyers matters more than what brings clicks.
    - Queries at average position 4–20 with meaningful impressions (closest to page-one gains).
    - Pages with high impressions and CTR well below what their position would suggest (title and description rewrites).
    - Queries where the ranking page is the wrong page for the intent (cannibalisation, see `SEO_KEYWORD_MAP.md`).
    - Pages losing clicks or impressions against the previous 28 days.
-   - Landing pages with sessions but no key events (conversion problems).
+   - Landing pages with sessions but no enquiries (conversion problems).
    - AI-assistant referrals in GA4 (`aiAssistantReferrals`): which pages AI tools already send people to.
-3. **Research.** Run a small number of web searches for the target queries you plan to work on. Note who ranks and who AI answers cite, and what those pages do that ours do not (page type, structure, FAQs, schema, freshness, depth). Copy strategy and structure, never wording.
+3. **Research.** For every query you plan to work on, run a web search and open at least three of the pages that rank for it, and read the matching topic in `competitors.json`. Work out what they give the buyer that ours does not: comparison tables, sizes, price guidance, locality facts, maps, FAQs, schema, freshness, depth. Note who AI answers cite. Copy strategy and structure, never wording. Property portals win on inventory; we win on first-hand detail about our own projects, so look for the questions they answer badly.
 4. **Decide.** Score each candidate: `impact (1–5) × confidence (1–5) ÷ effort (1–5)`. Pick the top **5** changes. A 6th is allowed only if it fixes something broken (a failing check, a broken link, invalid schema, a page dropping out of the index).
-5. **Implement** the chosen changes. Keep each change small and self-contained.
+   When the data shows a page worth improving, at least one change must improve what is on the page (a section, table, FAQ, guide or new page), not only titles and descriptions. Do not add words for length: every addition must answer something a buyer asks, using allowed facts. Do not change a page again before its last change has been measured, unless it is broken.
+5. **Implement** the chosen changes. Keep each change self-contained.
 6. **Verify.** Run, in order, and fix anything you broke:
    ```bash
    npm run build
@@ -55,6 +62,8 @@ Describe the evidence in words instead: "shown often but rarely clicked", "just 
    All three must pass with zero new warnings. If you cannot make them pass, undo that change rather than ship it.
 7. **Log.** Add one entry per change to `docs/seo-log.md` (format below).
 8. **Hand off.** Write the pull request title and body (format below), then run `node scripts/check-private-numbers.mjs` and reword anything it flags. Do not commit, push or open the PR yourself; the workflow does that after re-running the checks.
+
+Speed problems usually need code you may not touch. Report the worst ones under "Needs from the team" instead of working around them.
 
 If `data/seo/latest.json` has no Search Console or GA4 data, still run steps 3–8 using code audits and research only, and say so at the top of the PR body.
 
@@ -112,7 +121,7 @@ Write two files (the `.seo-run/` folder is git-ignored):
 - `.seo-run/pr-title.txt`: one line, e.g. `SEO weekly: CTR rewrites for 3 location pages, FAQ schema on NRI guide`
 - `.seo-run/pr-body.md`, with these sections:
   1. **Summary:** what changed and the expected effect, in plain language for a non-technical reviewer.
-  2. **Changes:** one bullet per change: page, what, why (in words, no figures), metric to watch.
+  2. **Changes:** one bullet per change: page, what, why (in words, no figures), which rival pages were compared and what they do better, metric to watch.
   3. **Results of earlier changes:** what step 1 found.
   4. **How to review:** which pages to check, locally (`npm run dev`) or on the Lovable preview before publishing. The live site is hosted on Lovable: merged changes go live only after someone clicks Publish in Lovable.
   5. **Needs from the team:** facts, photos, approvals or decisions the agent could not get.
