@@ -51,9 +51,9 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
   },
   "luxury-4bhk-ahmedabad": {
     slug: "luxury-4bhk-ahmedabad",
-    title: "Luxury 4 BHK Flats in Ahmedabad: Sizes & Location",
+    title: "Luxury 4 BHK Flats Ahmedabad | The Universe by Venus",
     description:
-      "How big is a luxury 4 BHK in Ahmedabad? The Universe by Venus, Nehrunagar lists RERA carpet areas of 1,546–2,459 sq ft across Blocks A–J.",
+      "Premium 4 BHK flats at The Universe by Venus, Nehrunagar. Brochure-listed RERA carpet areas from 1,546 to 2,459 sq ft across Blocks A–J.",
     h1: "Luxury 4 BHK Flats in Ahmedabad — The Universe by Venus",
     eyebrow: "4 BHK · Ahmedabad",
     intro:
