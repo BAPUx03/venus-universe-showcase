@@ -45,7 +45,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - run: npm install --no-audit --no-fund
+      # Lovable does not keep package-lock.json in sync, so npm install rewrites it.
+      # Restore it, or the check below would blame the agent for the change.
+      - name: Install dependencies
+        run: |
+          npm install --no-audit --no-fund
+          git checkout -- package-lock.json
+          git diff --exit-code --stat
 
       - name: Pull Search Console and GA4 data
         run: node scripts/seo-data-pull.mjs
