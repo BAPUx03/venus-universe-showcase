@@ -230,9 +230,9 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
     status: "Under construction",
     projectType: "Mixed use",
     ogImage: "/projects/planet-hero.webp",
-    title: "The Planet by Venus | 3 BHK on Club O7 Road, Ahmedabad",
+    title: "The Planet by Venus, Shela | 3 BHK on Club O7 Road",
     description:
-      "The Planet by Venus is an ongoing project off S.P. Ring Road on Club O7 Road, with 3 Bed residences and shops. Explore features and request current plans.",
+      "The Planet by Venus on Club O7 Road, Shela: under-construction 3 BHK homes and shops off S.P. Ring Road. RERA number, amenities, design team and what to verify.",
     h1: "The Planet by Venus — 3 Bed Homes and Shops on Club O7 Road",
     eyebrow: "Ongoing · Club O7 Road",
     location: "Club O7 Road, off S.P. Ring Road, Ahmedabad",
@@ -247,13 +247,36 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
       "Retail shops included in the development",
       "Club O7 Road, Shela — quick SP Ring Road connectivity",
       "Central landscaped garden and clubhouse amenities",
+      "Architecture by Mansi Shah Architects; landscape by SWA Group",
+      "RERA registered — No. MAA14626/311224/311230",
     ],
     content: [
+      {
+        heading: "The Planet by Venus at a glance",
+        paras: [
+          "The Planet by Venus is an under-construction project on Club O7 Road, off S.P. Ring Road in Shela, south-west Ahmedabad. It combines 3 BHK homes with retail shops around a central landscaped garden. Architecture is by Mansi Shah Architects, landscape design by SWA Group, and the project is registered with Gujarat RERA.",
+          "The full RERA registration is PR/GJ/AHMEDABAD/DASKROI/Ahmedabad Municipal Corporation/MAA14626/311224/311230. Search for it on the official Gujarat RERA portal to see the promoter, approved plans and declared timeline before you pay a booking amount.",
+        ],
+      },
       {
         heading: "Shela and Club O7 Road as an address",
         paras: [
           "Shela has become one of Ahmedabad's most active residential corridors, driven by SP Ring Road connectivity, the Club O7 lifestyle anchor and a steady pipeline of schools, clinics and retail. Compare current unit prices and total charges directly; the approved plan and your daily route will tell you more than a broad neighbourhood comparison.",
           "The Planet combines 3 Bed homes and shops within one ongoing development. Ask for the approved layout to understand access and separation between residential and retail areas.",
+        ],
+      },
+      {
+        heading: "What is confirmed, and what to ask for",
+        paras: [
+          "This page publishes only what the developer has confirmed: the 3 BHK and retail mix, the Club O7 Road location, the ongoing status, the design team, the amenity list and the RERA number. The gallery includes a developer construction photograph from May 2026; ask for the latest progress update rather than relying on it.",
+          "Plan-wise RERA carpet area, tower and unit counts, the proposed possession date and prices are not published here. If you see these figures on property portals, check them against the RERA record and the developer's written cost sheet for the exact unit before relying on them.",
+        ],
+      },
+      {
+        heading: "The Planet or Venus Deshna?",
+        paras: [
+          "Both are the current Venus 3 BHK options and both are under construction, but they suit different buyers. The Planet sits in the growing Club O7 Road and S.P. Ring Road corridor and mixes homes with shops, a banquet and multipurpose hall, a library and a central garden.",
+          "Venus Deshna is a purely residential project of two 13-storey towers in established Naranpura, near Mirambica School Road. Choose The Planet if the Shela corridor fits your daily routes; choose Deshna if you want a new home inside a mature neighbourhood you already know.",
         ],
       },
       {
@@ -274,16 +297,32 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
         a: "It offers 3 Bed residences and shops. The project is currently listed as ongoing.",
       },
       {
-        q: "How does it compare with The Universe by Venus?",
-        a: "The Planet is a 3 BHK project in Shela, while The Universe by Venus is an ultra-luxury 4 BHK development in central Nehru Nagar.",
-      },
-      {
         q: "Is The Planet ready to move?",
         a: "No. The Planet is listed as ongoing. Ask for the current construction update and proposed possession schedule.",
       },
       {
         q: "What is The Planet's RERA registration?",
-        a: "The developer lists PR/GJ/AHMEDABAD/DASKROI/Ahmedabad Municipal Corporation/MAA14626/311224/311230. Verify the live record before booking.",
+        a: "The developer lists PR/GJ/AHMEDABAD/DASKROI/Ahmedabad Municipal Corporation/MAA14626/311224/311230. Verify the live record on the official Gujarat RERA portal before booking.",
+      },
+      {
+        q: "Who designed The Planet by Venus?",
+        a: "The developer names Mansi Shah Architects for the architecture and SWA Group for the landscape design.",
+      },
+      {
+        q: "What amenities are planned at The Planet?",
+        a: "The amenity list includes a central landscaped garden, clubhouse, banquet and multipurpose hall, library, children's play spaces, gym and yoga spaces and sports areas. Ask for the signed amenity schedule and delivery timeline.",
+      },
+      {
+        q: "What is the price and carpet area of a 3 BHK at The Planet?",
+        a: "Prices and plan-wise RERA carpet areas are shared on request for the specific unit. Ask for the approved plan, carpet-area statement and complete cost sheet, and check any portal figure against them.",
+      },
+      {
+        q: "Should I choose The Planet or Venus Deshna for a 3 BHK?",
+        a: "The Planet suits buyers who want the Club O7 Road and S.P. Ring Road corridor and a mixed homes-and-shops project. Venus Deshna suits buyers who prefer a purely residential project in established Naranpura.",
+      },
+      {
+        q: "How does it compare with The Universe by Venus?",
+        a: "The Planet is a 3 BHK project in Shela, while The Universe by Venus is an ultra-luxury 4 BHK development in central Nehru Nagar.",
       },
     ],
   },

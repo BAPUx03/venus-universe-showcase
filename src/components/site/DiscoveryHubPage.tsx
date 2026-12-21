@@ -134,6 +134,71 @@ export function DiscoveryHubPage({ config }: { config: DiscoveryHubConfig }) {
           </div>
         </section>
 
+        {config.comparison ? (
+          <section
+            className="border-t border-white/5 py-16 md:py-20"
+            aria-labelledby="comparison-heading"
+          >
+            <div className="container-luxe">
+              <div className="max-w-3xl">
+                <p className="eyebrow">Side by side</p>
+                <h2
+                  id="comparison-heading"
+                  className="mt-3 font-display text-3xl text-ivory md:text-4xl"
+                >
+                  {config.comparison.heading}
+                </h2>
+                <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+                  {config.comparison.intro}
+                </p>
+              </div>
+              <div className="mt-8 overflow-x-auto border border-white/10">
+                <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+                  <thead className="bg-charcoal">
+                    <tr>
+                      <th scope="col" className="p-4 font-semibold text-ivory/70">
+                        <span className="sr-only">Detail</span>
+                      </th>
+                      {config.comparison.columns.map((column) => (
+                        <th
+                          key={column}
+                          scope="col"
+                          className="p-4 font-display text-lg font-normal text-ivory"
+                        >
+                          {column}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {config.comparison.rows.map((row) => (
+                      <tr key={row.label} className="border-t border-white/10">
+                        <th
+                          scope="row"
+                          className="p-4 align-top text-xs font-semibold uppercase tracking-wider text-gold"
+                        >
+                          {row.label}
+                        </th>
+                        {row.values.map((value, index) => (
+                          <td
+                            key={index}
+                            className="p-4 align-top leading-relaxed text-muted-foreground"
+                          >
+                            {value}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+                {config.comparison.note}
+              </p>
+            </div>
+          </section>
+        ) : null}
+
         <section className="border-y border-white/5 bg-charcoal py-16 md:py-20">
           <div className="container-luxe grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.7fr)]">
             <div className="space-y-10">

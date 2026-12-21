@@ -44,8 +44,8 @@ export function PortfolioDiscovery() {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {PUBLISHED_PROJECTS.slice(0, 4).map((project) => (
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {PUBLISHED_PROJECTS.map((project) => (
             <Link
               key={project.slug}
               to={("/projects/" + project.slug) as never}

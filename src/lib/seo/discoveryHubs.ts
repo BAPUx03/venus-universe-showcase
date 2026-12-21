@@ -16,6 +16,14 @@ export interface DiscoveryHubConfig {
   sections: Array<{ heading: string; paragraphs: string[] }>;
   browseLinks: Array<{ href: string; label: string; description: string }>;
   checklist: string[];
+  /** Optional side-by-side table of the matching projects. */
+  comparison?: {
+    heading: string;
+    intro: string;
+    columns: string[];
+    rows: Array<{ label: string; values: string[] }>;
+    note: string;
+  };
   faq: Array<{ q: string; a: string }>;
   lastModified: string;
   published: boolean;
@@ -155,21 +163,88 @@ export const DISCOVERY_HUBS: Record<string, DiscoveryHubConfig> = {
       "Confirm parking and recurring charges",
       "Visit the actual approach and apartment where possible",
     ],
+    comparison: {
+      heading: "The Universe vs Venus Pashmina: 4 BHK side by side",
+      intro:
+        "The Universe by Venus is a new-launch 4 BHK community in central Nehru Nagar with brochure RERA carpet areas of approximately 1,546 to 2,459 sq ft. Venus Pashmina in Bodakdev is ready to move, with 4 and 5 BHK homes you can inspect before buying. The table sets out what each project has published.",
+      columns: ["The Universe by Venus", "Venus Pashmina"],
+      rows: [
+        {
+          label: "Location",
+          values: [
+            "Nehru Nagar, central Ahmedabad",
+            "Bodakdev, behind Rajpath Club, west Ahmedabad",
+          ],
+        },
+        { label: "Status", values: ["New launch, under construction", "Ready to move"] },
+        { label: "Home types", values: ["Premium 4 BHK (Blocks A–J)", "4 BHK and 5 BHK"] },
+        {
+          label: "RERA carpet area",
+          values: [
+            "Approx. 1,546 to 2,459 sq ft, varying by block",
+            "Shared for the exact apartment on request",
+          ],
+        },
+        {
+          label: "Scale",
+          values: [
+            "10 residential blocks on 7 acres, 2.2-acre podium",
+            "22-storey tower with five parking levels",
+          ],
+        },
+        {
+          label: "Amenities",
+          values: [
+            "Grand clubhouse, swimming pool, gym, pickleball and basketball courts",
+            "Club Pashmina, approx. 50,000 sq ft amenity floor, podium garden",
+          ],
+        },
+        {
+          label: "Design team",
+          values: ["Hafeez Contractor, SWA Group, HBA, LET Design", "Not published on this site"],
+        },
+        {
+          label: "Before you buy",
+          values: [
+            "Decide from the approved plan and RERA carpet statement",
+            "Inspect the actual apartment and completed common areas",
+          ],
+        },
+        {
+          label: "RERA registration",
+          values: ["MAA17082/080726/311232", "RAA08400/030521"],
+        },
+        { label: "Price", values: ["On request", "On request"] },
+      ],
+      note: "Figures are taken from each project's published brochure or developer listing. Confirm current availability, the area statement and the full cost sheet for the exact unit.",
+    },
     faq: [
       {
         q: "Which Venus projects offer 4 BHK homes in Ahmedabad?",
         a: "The published portfolio currently includes The Universe by Venus in Nehru Nagar and Venus Pashmina in Bodakdev.",
       },
       {
+        q: "What is the carpet area of a Venus 4 BHK in Ahmedabad?",
+        a: "At The Universe by Venus the brochure lists 4 BHK RERA carpet areas from approximately 1,546 to 2,459 sq ft: about 1,546 to 1,547 sq ft in Blocks A & B, 1,755 to 2,082 in C & D, 2,234 to 2,459 in E & F and 1,773 to 2,083 in G to J. Venus Pashmina shares the area statement for the exact apartment.",
+      },
+      {
         q: "Is there a ready-to-move Venus 4 BHK option?",
         a: "Venus Pashmina is listed as ready to move. Confirm current availability and handover documents for the apartment offered.",
+      },
+      {
+        q: "Should I buy a new-launch or a ready 4 BHK?",
+        a: "A ready home such as Venus Pashmina lets you inspect the actual apartment, light and finished amenities before you pay. A new launch such as The Universe by Venus offers a brand-new central address with construction-linked payments, but you decide from approved plans and wait for possession.",
+      },
+      {
+        q: "What does a Venus 4 BHK cost?",
+        a: "Prices are not published. The sales team shares current block-wise or unit-wise pricing on request; ask for a written cost sheet with taxes, parking and other charges for the exact home.",
       },
       {
         q: "Are all 4 BHK plans the same size?",
         a: "No. Plans and stated areas vary by project, block and unit. Compare the approved documents for the exact homes on your shortlist.",
       },
     ],
-    lastModified: "2026-09-26",
+    lastModified: "2026-12-21",
     published: true,
     indexable: true,
   },
@@ -322,6 +397,12 @@ function locationHub(
   decisionContext: string,
   nearbyHref: string,
   nearbyLabel: string,
+  local: {
+    /** Answer-first summary of the published Venus facts for this area. */
+    keyFacts: { heading: string; paragraphs: string[] };
+    /** Buyer questions specific to this area, answered from published facts. */
+    faq: Array<{ q: string; a: string }>;
+  },
 ): DiscoveryHubConfig {
   const projectNames = projectSlugs.map((slug) => VENUS_PROJECTS[slug].name).join(" and ");
   return {
@@ -335,6 +416,7 @@ function locationHub(
     keywords: `property in ${area} Ahmedabad, luxury property ${area}, premium projects ${area}`,
     projectSlugs,
     sections: [
+      local.keyFacts,
       {
         heading: `How to assess a home or space in ${area}`,
         paragraphs: [
@@ -368,19 +450,16 @@ function locationHub(
     ],
     faq: [
       {
-        q: `Which Venus project is published for ${area}?`,
-        a: `${projectNames} ${projectSlugs.length > 1 ? "are" : "is"} currently linked to this location guide.`,
+        q: `Which Venus project${projectSlugs.length > 1 ? "s are" : " is"} in ${area}?`,
+        a: `${projectNames} ${projectSlugs.length > 1 ? "are" : "is"} the published Venus ${projectSlugs.length > 1 ? "projects" : "project"} in ${area}, Ahmedabad.`,
       },
+      ...local.faq,
       {
-        q: "Does this page include nearby projects as if they are in the area?",
-        a: "No. Only project records whose structured area relationship matches this location are listed.",
-      },
-      {
-        q: "How current are price and availability details?",
-        a: "They are not published without current verification. Request a written unit-specific update from the sales team.",
+        q: `Are prices published for Venus projects in ${area}?`,
+        a: "No. Prices and availability change, so the sales team shares a written, unit-specific cost sheet on request.",
       },
     ],
-    lastModified: "2026-09-26",
+    lastModified: "2026-12-21",
     published: true,
     indexable: true,
   };
@@ -396,6 +475,34 @@ Object.assign(DISCOVERY_HUBS, {
     "Inspect the exact approach to The Universe or Stratum and distinguish shared neighbourhood context from project-specific access. Confirm the current circulation plan, parking allocation and surrounding uses during a visit.",
     "/locations/naranpura",
     "Naranpura property guide",
+    {
+      keyFacts: {
+        heading: "What is near Nehru Nagar?",
+        paragraphs: [
+          "Nehru Nagar is an established central Ahmedabad neighbourhood. From The Universe by Venus site, published indicative drive times are about 2 minutes to Nehrunagar BRTS, 5 minutes to IIM Ahmedabad, and 10 minutes to Shalby and Sterling hospitals, CEPT University, Ahmedabad University, NID, CG Road Market and S.G. Highway.",
+          "The railway station and CIMS Hospital are about 20 minutes away and the airport about 25 minutes. Travel times are indicative; check them for your own route and time of day.",
+          "Venus has two projects here. The Universe by Venus is a new-launch community of premium 4 BHK homes with RERA carpet areas of approximately 1,546 to 2,459 sq ft, 10 residential blocks on 7 acres and grade-level high-street retail. Stratum @ Venus Grounds is a ready-to-move commercial building with offices from 1,000 sq ft and retail units.",
+        ],
+      },
+      faq: [
+        {
+          q: "Can I buy both a home and an office in Nehru Nagar from Venus?",
+          a: "Yes. The Universe by Venus offers premium 4 BHK homes, under construction, and Stratum @ Venus Grounds offers ready-to-move offices from 1,000 sq ft and retail units. They need different checks: privacy and family routes for a home; access, parking, signage and permitted use for an office or shop.",
+        },
+        {
+          q: "What carpet areas do 4 BHK homes at The Universe have?",
+          a: "The brochure lists RERA carpet areas from approximately 1,546 to 2,459 sq ft across Blocks A to J, depending on block and plan. Ask for the area statement of the exact unit.",
+        },
+        {
+          q: "How far is IIM Ahmedabad from Nehrunagar?",
+          a: "The published indicative drive time from The Universe by Venus to IIM Ahmedabad is about 5 minutes. Check the route at the time you would travel.",
+        },
+        {
+          q: "Is there a ready-to-move Venus home in Nehru Nagar?",
+          a: "No. The Universe by Venus is under construction. Stratum @ Venus Grounds is ready, but it is commercial. The ready-to-move Venus home is Venus Pashmina in Bodakdev.",
+        },
+      ],
+    },
   ),
   "/locations/bodakdev": locationHub(
     "Bodakdev",
@@ -406,6 +513,33 @@ Object.assign(DISCOVERY_HUBS, {
     "Visit the specific apartment, review parking and maintenance terms, and confirm the handover or occupancy records that apply to it. Do not treat a general Bodakdev label as proof of a particular view, access route or travel time.",
     "/locations/nehrunagar",
     "Nehru Nagar property guide",
+    {
+      keyFacts: {
+        heading: "Venus Pashmina in Bodakdev: key facts",
+        paragraphs: [
+          "Venus Pashmina is a ready-to-move project of 4 and 5 BHK homes behind Rajpath Club in Bodakdev, west Ahmedabad, close to SG Highway. The developer lists a 22-storey building, five parking levels and an amenity floor of approximately 50,000 sq ft, and its RERA registration is PR/GJ/AHMEDABAD/AHMEDABAD CITY/AUDA/RAA08400/030521.",
+          "Listed amenities include Club Pashmina, a podium garden, community hall, gathering lawn, gym, indoor games, children's play area and a senior citizen sit-out. Because the building is complete, you can inspect the actual apartment, light, lift lobbies and parking route before you commit.",
+        ],
+      },
+      faq: [
+        {
+          q: "Is there a ready-to-move Venus home in Bodakdev?",
+          a: "Yes. Venus Pashmina, behind Rajpath Club, is listed as ready to move. Confirm the handover documents and current availability for the apartment offered.",
+        },
+        {
+          q: "Where exactly is Venus Pashmina?",
+          a: "It is behind Rajpath Club in Bodakdev, in prime west Ahmedabad close to SG Highway.",
+        },
+        {
+          q: "What home sizes does Venus Pashmina offer?",
+          a: "Venus Pashmina lists ultra-luxury 4 BHK and 5 BHK homes. Ask for the approved plan and area statement of the exact apartment.",
+        },
+        {
+          q: "What should I check when visiting a ready apartment in Bodakdev?",
+          a: "See the specific apartment and its parking allocation, check which amenities are operational, and ask for the occupancy or handover documents, maintenance and club charges in writing.",
+        },
+      ],
+    },
   ),
   "/locations/naranpura": locationHub(
     "Naranpura",
@@ -416,6 +550,33 @@ Object.assign(DISCOVERY_HUBS, {
     "Review current site progress, proposed possession, access, parking and the services your household uses. Any claim about metro, schools or clubs should be checked against the exact route from the project rather than assumed from the locality name.",
     "/locations/nehrunagar",
     "Nehru Nagar property guide",
+    {
+      keyFacts: {
+        heading: "Venus Deshna in Naranpura: key facts",
+        paragraphs: [
+          "Venus Deshna is an under-construction project of 3 BHK homes in Naranpura, west Ahmedabad. The developer describes two towers in a 13-storey, purely residential development near Mirambica School Road, AEC Char Rasta, Jain Derasar and Upashray. Its RERA registration is PR/GJ/AHMEDABAD/AHMEDABAD CITY/Ahmedabad Municipal Corporation/RAA13916/310724/311228.",
+          "Listed amenities include an air-conditioned clubhouse, gym, children's and open-to-sky play areas, indoor games, a gathering lawn, gated entry with CCTV and piped gas. Naranpura demand comes mostly from end-users, and new premium supply there is limited.",
+        ],
+      },
+      faq: [
+        {
+          q: "Is Naranpura a good area to buy in Ahmedabad?",
+          a: "Naranpura is a mature, end-user driven west Ahmedabad neighbourhood with metro access, schools and daily retail, and limited new premium supply.",
+        },
+        {
+          q: "How many towers does Venus Deshna have?",
+          a: "The developer describes two towers in a 13-storey, purely residential development.",
+        },
+        {
+          q: "Where in Naranpura is Venus Deshna?",
+          a: "The developer places it near Mirambica School Road and AEC Char Rasta. Visit the actual gate and parking entry, especially during school hours.",
+        },
+        {
+          q: "Is Venus Deshna ready to move?",
+          a: "No. It is under construction. Ask for the current construction update, proposed possession schedule and payment milestones.",
+        },
+      ],
+    },
   ),
   "/locations/shela": locationHub(
     "Shela",
@@ -426,6 +587,33 @@ Object.assign(DISCOVERY_HUBS, {
     "Drive the route you expect to use, inspect current construction progress and ask how future retail operation may affect parking and circulation. Confirm the possession schedule and unit-specific area statement in writing.",
     "/locations/bodakdev",
     "Bodakdev property guide",
+    {
+      keyFacts: {
+        heading: "The Planet by Venus in Shela: key facts",
+        paragraphs: [
+          "The Planet by Venus is an under-construction project of 3 BHK homes and shops on Club O7 Road, off S.P. Ring Road in Shela, south-west Ahmedabad. Architecture is by Mansi Shah Architects and landscape by SWA Group, and its RERA registration is PR/GJ/AHMEDABAD/DASKROI/Ahmedabad Municipal Corporation/MAA14626/311224/311230.",
+          "Shela has become one of Ahmedabad's most active residential corridors, driven by S.P. Ring Road connectivity, the Club O7 lifestyle anchor and a steady pipeline of schools, clinics and retail. The Planet's amenity list includes a central landscaped garden, clubhouse, banquet and multipurpose hall, library, gym and sports areas.",
+        ],
+      },
+      faq: [
+        {
+          q: "What can I buy at The Planet by Venus in Shela?",
+          a: "The Planet offers 3 BHK homes and retail shops in one ongoing development. Ask for the approved layout to see how residential and retail access are separated.",
+        },
+        {
+          q: "Is The Planet by Venus ready to move?",
+          a: "No. It is under construction. Ask for the latest construction update and the proposed possession schedule.",
+        },
+        {
+          q: "How is Shela connected?",
+          a: "The Planet sits on Club O7 Road with quick access to S.P. Ring Road. Drive the route you would use daily before deciding.",
+        },
+        {
+          q: "Is there a 3 BHK Venus alternative to Shela?",
+          a: "Yes. Venus Deshna offers 3 BHK homes in established Naranpura, in a purely residential two-tower project. It is also under construction.",
+        },
+      ],
+    },
   ),
 });
 
