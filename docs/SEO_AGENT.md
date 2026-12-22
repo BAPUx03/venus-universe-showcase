@@ -12,6 +12,25 @@ Grow qualified enquiries for venusuniverse.in by:
 
 Aim for work a senior SEO specialist would be proud of. Use the time and turns available: read the whole of the data, research every target query, and prefer one change that makes a page clearly more useful than the results above it over several small rewordings.
 
+## Leads first
+
+The owner judges this work by one thing: far more enquiries than before. Clicks matter only because they lead to enquiries. Every run must therefore include at least one change aimed directly at turning visitors into enquiries, and every other change must say how it leads to more enquiries.
+
+**Where the traffic is.** The homepage receives the large majority of search clicks, mostly from brand and Nehrunagar 4 BHK searches. Small gains there outweigh large gains on minor pages. Treat the homepage's title, description, answer-first content and internal paths as the highest-value work, but change only one homepage element per run so its effect can be measured.
+
+**Use the enquiry data.** `data/seo/latest.json` has `enquiriesByLandingPage` (where enquiring visitors entered), `enquiriesByPage` (the page they were on when they enquired), `enquiriesBySource` and `enquiriesByDevice`, next to `landingPages`, `sources` and `devices` with sessions. Work out each page's and each source's enquiry rate (enquiries ÷ sessions) for your own analysis, never in the repository. Then:
+- Pages with many sessions but a low enquiry rate: find why buyers leave. Usually the page does not answer price, carpet area, RERA, location, possession or "can I visit" well enough, or offers no clear next step. Fix the content and the path to an enquiry.
+- Pages and sources with a high enquiry rate: bring them more of the same traffic (rankings, internal links from busy pages, AI citations).
+- If one device type enquires far less, report it under "Needs from the team" with the likely cause.
+Until about two weeks after 2026-12-22, `generate_lead` has only just been marked as a key event; use the `eventCount` reports, which count every enquiry, rather than `keyEvents`.
+
+**Conversion levers you may use.** Answer-first sections that remove a buyer's doubt; comparison tables; FAQs on price on request, site visits, documents and possession; internal links from busy pages to the pages that convert best; a relevant closing paragraph on each page that points to the enquiry options already on the site (the enquiry form, WhatsApp, phone, `/eoi`). You may not change the enquiry forms, the popup, their fields, timing or validation, or any lead-capture code.
+
+**Standing backlog, in priority order, when the data does not point somewhere better:**
+1. The 15 remaining landing pages (`landingPages.ts`) each render the homepage with only a short unique intro. Give each one a body, intro and FAQs that answer its own search intent from allowed facts, starting with those shown most often in search. Two or three per run.
+2. Project pages that rank below the guides or portals for their own project name (The Planet, Venus Pashmina, Venus Deshna, Stratum): make them the best answer for that name.
+3. Queries just off page one where a rival page answers more of the buyer's questions.
+
 ## Keep traffic data private
 
 This repository is public, and so are its pull requests and workflow logs. Never write a real figure from Search Console or GA4 (clicks, impressions, CTR, average position, sessions, key events, referrals) in any file, the PR title or body, or `no-changes.md`. Rounded figures and percentage changes count too.
@@ -24,7 +43,7 @@ Describe the evidence in words instead: "shown often but rarely clicked", "just 
 
 | Input | Where |
 | --- | --- |
-| This week's search and analytics data | `data/seo/latest.json` (Search Console, GA4 with enquiries per landing page, and `indexStatus` for every sitemap page; may contain only `notes` if credentials are missing) |
+| This week's search and analytics data | `data/seo/latest.json` (Search Console, GA4 with enquiries per landing page, page, source and device, and `indexStatus` for every sitemap page; may contain only `notes` if credentials are missing) |
 | How our pages compare with rivals | `data/seo/competitors.json` (length, headings, tables, prices and schema for our pages and the pages competing with them) |
 | Our mobile speed | `data/seo/speed.json` (Lighthouse scores and failed audits) |
 | The 28 days before that, for comparison | the `previous` sections of the same file (older snapshots are not kept) |
@@ -42,7 +61,7 @@ Describe the evidence in words instead: "shown often but rarely clicked", "just 
 1. **Measure.** Open `docs/seo-log.md`. For every entry whose "Check on" date has passed and whose result is blank, compare its metric in the `current` and `previous` sections of `data/seo/latest.json`; on that date `previous` is roughly the 28 days before the change went live. Fill in the result as `Win`, `Neutral` or `Loss` with a short description in words. If the change is not live yet, move the date instead. If a change is a clear `Loss` after 28+ days, propose reverting it in this run.
 2. **Diagnose.** Using the data, find opportunities. Look first at:
    - Pages in `indexStatus` that Google has not indexed, or where it chose a different canonical. A page that is not indexed cannot rank, so this comes before any rewording.
-   - Pages that bring enquiries (`enquiriesByLandingPage`): what brings buyers matters more than what brings clicks.
+   - Pages and sources that bring enquiries (`enquiriesByLandingPage`, `enquiriesByPage`, `enquiriesBySource`), and busy pages with a low enquiry rate: what brings buyers matters more than what brings clicks. See "Leads first".
    - Queries at average position 4–20 with meaningful impressions (closest to page-one gains).
    - Pages with high impressions and CTR well below what their position would suggest (title and description rewrites).
    - Queries where the ranking page is the wrong page for the intent (cannibalisation, see `SEO_KEYWORD_MAP.md`).
@@ -121,7 +140,7 @@ Write two files (the `.seo-run/` folder is git-ignored):
 - `.seo-run/pr-title.txt`: one line, e.g. `SEO weekly: CTR rewrites for 3 location pages, FAQ schema on NRI guide`
 - `.seo-run/pr-body.md`, with these sections:
   1. **Summary:** what changed and the expected effect, in plain language for a non-technical reviewer.
-  2. **Changes:** one bullet per change: page, what, why (in words, no figures), which rival pages were compared and what they do better, metric to watch.
+  2. **Changes:** one bullet per change: page, what, why (in words, no figures), how it should lead to more enquiries, which rival pages were compared and what they do better, metric to watch.
   3. **Results of earlier changes:** what step 1 found.
   4. **How to review:** which pages to check, locally (`npm run dev`) or on the Lovable preview before publishing. The live site is hosted on Lovable: merged changes go live only after someone clicks Publish in Lovable.
   5. **Needs from the team:** facts, photos, approvals or decisions the agent could not get.
