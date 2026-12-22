@@ -593,18 +593,18 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
     slug: "property-in-ahmedabad-10-to-15-crore",
     title: "Property in Ahmedabad 10 to 15 Crore | Venus Universe",
     description:
-      "Ultra-luxury 4 BHK residences and sky villas in central Ahmedabad priced ₹10 to ₹15 Crore at The Universe by Venus Nehrunagar.",
+      "Ultra-luxury 4 BHK residences in central Ahmedabad for the ₹10 to ₹15 Crore budget at The Universe by Venus, Nehrunagar. Prices on request.",
     h1: "Ultra Luxury Property in Ahmedabad — ₹10 Crore to ₹15 Crore",
     eyebrow: "₹10Cr – ₹15Cr Budget Band · Nehrunagar",
     intro:
-      "For UHNI buyers seeking ultra-luxury residences in central Ahmedabad in the ₹10 to ₹15 Crore range, The Universe by Venus offers top-floor 4 BHK layouts, sky villas, and jodi/duplex options subject to official availability.",
+      "For UHNI buyers seeking ultra-luxury residences in central Ahmedabad in the ₹10 to ₹15 Crore range, The Universe by Venus offers premium 4 BHK layouts, with larger jodi or duplex formats subject to official availability and approved plans.",
     keywords:
       "property in Ahmedabad 10 to 15 crore, 10 crore luxury flat Ahmedabad, ultra luxury property Ahmedabad 15 crore, UHNI homes Ahmedabad",
     breadcrumbLabel: "Property 10 to 15 Crore",
     faq: [
       {
         q: "What ultra-luxury residences are offered in the ₹10 to ₹15 Crore range?",
-        a: "This band features top-tier sky residences, large carpet 4 BHKs, and custom jodi/duplex options subject to official inventory confirmation.",
+        a: "This band is served by the larger 4 BHK plans at The Universe, with RERA carpet areas up to approximately 2,459 sq ft. Jodi or duplex formats are subject to official inventory confirmation and approved plans.",
       },
       {
         q: "What amenities cater to UHNI buyers?",

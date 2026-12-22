@@ -2,6 +2,15 @@
 
 Every SEO change is recorded here with the period to compare against and a date to check its effect. This file is public, so it never contains traffic figures. The weekly agent reads this file first, fills in results that are due, and adds new entries. Format: see `docs/SEO_AGENT.md`. Newest entries first.
 
+### 2026-12-22: Sky villa wording removed from the 10 to 15 Crore page
+- **Pages:** /property-in-ahmedabad-10-to-15-crore
+- **Change:** Removed "sky villas" and "sky residences" from the description, intro and first FAQ. They now describe the larger 4 BHK plans (up to approximately 2,459 sq ft RERA carpet) and say jodi or duplex formats depend on official availability. The description now says prices are on request.
+- **Why:** The rest of the site lists only premium 4 BHK homes at The Universe and treats other formats as subject to availability, so buyers asking for a sky villa would be disappointed.
+- **Metric to watch:** Impressions, clicks and enquiries from /property-in-ahmedabad-10-to-15-crore
+- **Baseline:** 2026-11-21 to 2026-12-18 in Search Console and GA4
+- **Check on:** 2027-01-22 (assumes publishing on 2026-12-23; move the date if it goes live later)
+- **Result:**
+
 ### 2026-12-21: llms.txt rewritten as an accurate map of all five projects
 - **Pages:** /llms.txt
 - **Change:** Replaced the old file, which covered only The Universe, with one built from published facts for all five Venus projects and a one-line guide to each of the most useful pages. Removed claims that conflicted with the site: 5 BHK and sky villas at The Universe, a price range, travel times that differed from the published ones, and fixed tax rates. Tax and RERA checks now point to official government portals.
