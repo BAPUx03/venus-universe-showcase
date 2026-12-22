@@ -6,7 +6,8 @@
 //     and the 28 days before that, so changes can be measured.
 //   - Google URL inspection: whether each page in the live sitemap is indexed.
 //   - Google Analytics 4: landing pages (sessions, engagement, key events),
-//     enquiries per landing page, all events, and traffic sources, including AI
+//     enquiries per landing page, page, source and device, all events, and
+//     traffic sources, including AI
 //     assistants (ChatGPT, Perplexity, Gemini...).
 //
 // Environment:
@@ -169,11 +170,27 @@ async function analytics(serviceAccount, propertyId, range) {
       aiAssistantReferrals: sources.filter((row) => AI_SOURCES.test(row.sessionSource)),
       events: await report(["eventName", "isKeyEvent"], ["eventCount"], range.current),
       enquiriesByLandingPage: await report(["landingPage"], ["eventCount"], range.current, leadsOnly),
+      // Where buyers came from, and the page they were on when they enquired.
+      enquiriesBySource: await report(
+        ["sessionSource", "sessionMedium"],
+        ["eventCount"],
+        range.current,
+        leadsOnly,
+      ),
+      enquiriesByPage: await report(["pagePath"], ["eventCount"], range.current, leadsOnly),
+      enquiriesByDevice: await report(["deviceCategory"], ["eventCount"], range.current, leadsOnly),
+      devices: await report(["deviceCategory"], landingMetrics, range.current),
     },
     previous: {
       landingPages: await report(["landingPage"], landingMetrics, range.previous),
       sources: await report(["sessionSource", "sessionMedium"], landingMetrics, range.previous),
       enquiriesByLandingPage: await report(["landingPage"], ["eventCount"], range.previous, leadsOnly),
+      enquiriesBySource: await report(
+        ["sessionSource", "sessionMedium"],
+        ["eventCount"],
+        range.previous,
+        leadsOnly,
+      ),
     },
   };
 }
