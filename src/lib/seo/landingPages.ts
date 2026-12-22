@@ -184,60 +184,6 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
       },
     ],
   },
-  "luxury-apartments-ashram-road-ahmedabad": {
-    slug: "luxury-apartments-ashram-road-ahmedabad",
-    title: "Luxury Apartments near Ashram Road, Ahmedabad | Venus",
-    description:
-      "Premium 4 BHK residences near Ashram Road, Ahmedabad at The Universe by Venus. Central location and brochure-listed multi-level amenities.",
-    h1: "Luxury Apartments near Ashram Road, Ahmedabad — Venus Universe",
-    eyebrow: "Ashram Road · Ahmedabad",
-    intro:
-      "The Universe by Venus offers premium 4 BHK residences in Nehrunagar, with access to Ashram Road, Ellisbridge and the Sabarmati Riverfront. It is a 7-acre, 10-block landmark in central Ahmedabad.",
-    keywords:
-      "luxury apartments Ashram Road Ahmedabad, flats near Ashram Road, 4 BHK Ashram Road, premium homes Ellisbridge, Venus Universe Ashram Road",
-    breadcrumbLabel: "Apartments near Ashram Road",
-    faq: [
-      {
-        q: "How far is Ashram Road from Venus Universe?",
-        a: "Ashram Road is minutes away — Venus Universe Nehrunagar sits in the same central corridor.",
-      },
-      {
-        q: "Are there luxury flats for sale near Ashram Road?",
-        a: "The Universe by Venus offers premium 4 BHK residences near Ashram Road, subject to current availability.",
-      },
-      {
-        q: "Is Ellisbridge / Ashram Road good to invest?",
-        a: "It is one of Ahmedabad's most established premium corridors with strong appreciation and rare new-build supply.",
-      },
-    ],
-  },
-  "flats-near-iim-ahmedabad": {
-    slug: "flats-near-iim-ahmedabad",
-    title: "Luxury Flats near IIM Ahmedabad | Venus Universe Nehrunagar",
-    description:
-      "Premium 4 BHK flats near IIM Ahmedabad at The Universe by Venus, with a central Nehrunagar address and Hafeez Contractor architecture.",
-    h1: "Luxury Flats near IIM Ahmedabad — Venus Universe Nehrunagar",
-    eyebrow: "Near IIM-A · Ahmedabad",
-    intro:
-      "The Universe by Venus offers premium 4 BHK residences near IIM Ahmedabad, CEPT University, Ahmedabad University and leading hospitals, across a 7-acre development in Nehrunagar.",
-    keywords:
-      "flats near IIM Ahmedabad, apartments near IIM-A, luxury homes near CEPT Ahmedabad, homes near Ahmedabad University, 4 BHK near IIM Ahmedabad",
-    breadcrumbLabel: "Flats near IIM Ahmedabad",
-    faq: [
-      {
-        q: "Are there luxury flats for sale near IIM Ahmedabad?",
-        a: "The Universe by Venus offers premium 4 BHK residences in Nehrunagar, within convenient reach of IIM-A.",
-      },
-      {
-        q: "What educational institutions are near Venus Universe?",
-        a: "IIM Ahmedabad, CEPT University and Ahmedabad University are all in the neighbourhood.",
-      },
-      {
-        q: "Are hospitals close by?",
-        a: "Shalby, Sterling and other leading hospitals are within a short drive of Venus Universe Nehrunagar.",
-      },
-    ],
-  },
   "hafeez-contractor-project-ahmedabad": {
     slug: "hafeez-contractor-project-ahmedabad",
     title: "Hafeez Contractor Project in Ahmedabad | Venus Universe",
@@ -265,60 +211,6 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
       },
     ],
   },
-  "gated-community-ahmedabad": {
-    slug: "gated-community-ahmedabad",
-    title: "Luxury Gated Community in Ahmedabad | Venus Universe",
-    description:
-      "The Universe by Venus is a 7-acre, 10-block gated community in central Ahmedabad with premium 4 BHK residences and multi-level amenities.",
-    h1: "Luxury Gated Community in Ahmedabad — Venus Universe Nehrunagar",
-    eyebrow: "Gated Community · Ahmedabad",
-    intro:
-      "The Universe by Venus is a premium gated community in central Ahmedabad with 10 residential blocks, premium 4 BHK residences and brochure-listed podium, covered and outdoor amenities.",
-    keywords:
-      "gated community Ahmedabad, luxury gated society Ahmedabad, apartments with clubhouse Ahmedabad, family gated community Nehrunagar, homes with amenities Ahmedabad",
-    breadcrumbLabel: "Gated Community Ahmedabad",
-    faq: [
-      {
-        q: "Is Venus Universe a gated community?",
-        a: "Yes. Venus Universe Nehrunagar is a fully gated 7-acre community with 24×7 security, controlled access and dedicated amenity zones.",
-      },
-      {
-        q: "What amenities are included?",
-        a: "Clubhouse, swimming pool, gym, sky lounge, landscaped gardens, kids play area, multi-level parking and concierge services.",
-      },
-      {
-        q: "Is it a good gated community for families?",
-        a: "Yes — 70% open landscape, kids and senior zones and premium safety make it ideal for families.",
-      },
-    ],
-  },
-  "ultra-luxury-apartments-ahmedabad": {
-    slug: "ultra-luxury-apartments-ahmedabad",
-    title: "Ultra Luxury Apartments in Ahmedabad | Venus Universe",
-    description:
-      "Premium 4 BHK residences at The Universe by Venus in Nehrunagar, with Hafeez Contractor architecture and brochure-backed block plans.",
-    h1: "Ultra Luxury Apartments in Ahmedabad — Venus Universe Nehrunagar",
-    eyebrow: "Ultra Luxury · Ahmedabad",
-    intro:
-      "The Universe by Venus offers premium 4 BHK residences on a 7-acre plot in Nehrunagar, designed by Hafeez Contractor with internationally credited interiors, landscape and lighting teams. Larger formats are subject to official availability.",
-    keywords:
-      "ultra luxury apartments Ahmedabad, elite homes Ahmedabad, high class apartments Ahmedabad, HNI homes Ahmedabad, exclusive residences Ahmedabad, limited units luxury Ahmedabad",
-    breadcrumbLabel: "Ultra Luxury Apartments Ahmedabad",
-    faq: [
-      {
-        q: "What defines an ultra-luxury apartment in Ahmedabad?",
-        a: "Large carpet areas, low density, top-tier global design consultants, private amenities and a premium central address — all offered at Venus Universe Nehrunagar.",
-      },
-      {
-        q: "Are limited units available?",
-        a: "Inventory changes regularly; request the latest block, floor and view availability from the sales team.",
-      },
-      {
-        q: "Who is Venus Universe suited for?",
-        a: "HNI families, NRIs, business owners, doctors and CXOs seeking an ultra-luxury central Ahmedabad home.",
-      },
-    ],
-  },
   "best-luxury-project-ahmedabad": {
     slug: "best-luxury-project-ahmedabad",
     title: "Best Luxury Project in Ahmedabad | Venus Universe Nehrunagar",
@@ -343,141 +235,6 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
       {
         q: "How does Venus Universe compare to other projects?",
         a: "Very few Ahmedabad projects offer this combination of location, plot scale, architect pedigree and open space.",
-      },
-    ],
-  },
-  "4bhk-nehrunagar-ahmedabad": {
-    slug: "4bhk-nehrunagar-ahmedabad",
-    title: "4 BHK in Nehrunagar Ahmedabad | Venus Universe",
-    description:
-      "Buy a premium 4 BHK in Nehrunagar at The Universe by Venus. Brochure-listed RERA carpet areas range from approximately 1,546 to 2,459 sq ft.",
-    h1: "Luxury 4 BHK in Nehrunagar, Ahmedabad — Venus Universe",
-    eyebrow: "4 BHK · Nehrunagar",
-    intro:
-      "Explore premium 4 BHK residences at The Universe by Venus in Nehrunagar. The approved brochure documents block-specific RERA carpet areas from approximately 1,546 to 2,459 sq ft across Blocks A–J.",
-    keywords:
-      "4 BHK Nehrunagar Ahmedabad, 4 BHK Nehru Nagar Ahmedabad, 4 BHK in Nehrunagar, buy 4 BHK Nehru Nagar, luxury 4 BHK Nehrunagar",
-    breadcrumbLabel: "4 BHK Nehrunagar",
-    faq: [
-      {
-        q: "What is the price of 4 BHK in Nehrunagar Ahmedabad?",
-        a: "Venus Universe is at pre-launch pricing — talk to sales for the current 4 BHK price band.",
-      },
-      {
-        q: "How big are the 4 BHK apartments?",
-        a: "Brochure-listed RERA carpet areas range from approximately 1,546 to 2,459 sq ft depending on block and plan.",
-      },
-      {
-        q: "Is Nehrunagar central Ahmedabad?",
-        a: "Yes — Nehrunagar is one of the most central premium addresses in Ahmedabad, minutes from CG Road, Ashram Road and IIM-A.",
-      },
-    ],
-  },
-  "luxury-apartments-central-ahmedabad": {
-    slug: "luxury-apartments-central-ahmedabad",
-    title: "Luxury Apartments in Central Ahmedabad | Venus",
-    description:
-      "Explore premium 4 BHK apartments in central Ahmedabad at The Universe by Venus, a 7-acre, 10-block community in Nehrunagar.",
-    h1: "Luxury Apartments in Central Ahmedabad",
-    eyebrow: "Central Ahmedabad · Premium 4 BHK",
-    intro:
-      "The Universe by Venus brings premium 4 BHK living to Nehrunagar in central Ahmedabad. The 7-acre community comprises 10 residential blocks, with brochure-listed RERA carpet areas from approximately 1,546 to 2,459 sq ft and access to established city corridors.",
-    keywords:
-      "luxury apartments central Ahmedabad, premium flats central Ahmedabad, luxury flats Nehrunagar, 4 BHK central Ahmedabad, apartments near CG Road Ahmedabad",
-    breadcrumbLabel: "Luxury Apartments Central Ahmedabad",
-    faq: [
-      {
-        q: "Where are these luxury apartments in central Ahmedabad?",
-        a: "The Universe by Venus is located in Nehrunagar, with access to CG Road, Ashram Road, Paldi and IIM Ahmedabad.",
-      },
-      {
-        q: "Which homes are confirmed at the project?",
-        a: "The approved brochure presents premium 4 BHK residences across Blocks A–J. Current inventory and larger-format availability should be confirmed with the sales team.",
-      },
-      {
-        q: "What are the brochure-listed carpet areas?",
-        a: "The brochure lists block-specific RERA carpet areas from approximately 1,546 to 2,459 sq ft.",
-      },
-    ],
-  },
-  "large-carpet-area-flats-ahmedabad": {
-    slug: "large-carpet-area-flats-ahmedabad",
-    title: "Large Carpet Area 4 BHK Flats Ahmedabad | Venus",
-    description:
-      "Compare large-carpet-area 4 BHK flats at The Universe by Venus, with brochure-listed RERA carpet areas from about 1,546 to 2,459 sq ft.",
-    h1: "Large Carpet Area 4 BHK Flats in Ahmedabad",
-    eyebrow: "Verified Space · RERA Carpet Area",
-    intro:
-      "Buyers comparing large 4 BHK flats can use the approved brochure to assess actual RERA carpet area by block. At The Universe by Venus, the documented range is approximately 1,546 to 2,459 sq ft, with balcony, wash and other areas shown separately in the relevant plans.",
-    keywords:
-      "large carpet area flats Ahmedabad, spacious 4 BHK Ahmedabad, big 4 BHK flats Ahmedabad, 2000 sq ft carpet apartment Ahmedabad, premium large apartments Ahmedabad",
-    breadcrumbLabel: "Large Carpet Area Flats Ahmedabad",
-    faq: [
-      {
-        q: "What does RERA carpet area mean when comparing flats?",
-        a: "RERA carpet area is the net usable floor area defined under applicable real-estate regulation. Buyers should compare the area stated in the registered plan and agreement rather than relying only on a saleable-area headline.",
-      },
-      {
-        q: "How large are the 4 BHK homes at The Universe by Venus?",
-        a: "The brochure lists RERA carpet areas from approximately 1,546 to 2,459 sq ft, depending on the block and plan.",
-      },
-      {
-        q: "Are balcony and wash areas included in the stated carpet range?",
-        a: "The brochure presents relevant balcony, wash and other plan areas separately. Request the plan for the specific unit under consideration.",
-      },
-    ],
-  },
-  "new-luxury-project-ahmedabad": {
-    slug: "new-luxury-project-ahmedabad",
-    title: "New Luxury Project in Ahmedabad | Universe by Venus",
-    description:
-      "Discover The Universe by Venus, a new 7-acre premium 4 BHK residential project across 10 blocks in Nehrunagar, Ahmedabad.",
-    h1: "A New Luxury Residential Project in Ahmedabad",
-    eyebrow: "New Project · Nehrunagar",
-    intro:
-      "The Universe by Venus is a new premium residential development in Nehrunagar, Ahmedabad. Ten blocks are planned around landscaped amenity areas, with brochure-confirmed 4 BHK residences and a consultant team led by Hafeez Contractor, SWA Group and Hirsch Bedner Associates.",
-    keywords:
-      "new luxury project Ahmedabad, new residential project Ahmedabad, upcoming luxury apartments Ahmedabad, new 4 BHK project Ahmedabad, luxury launch Nehrunagar",
-    breadcrumbLabel: "New Luxury Project Ahmedabad",
-    faq: [
-      {
-        q: "What is the new luxury project in Nehrunagar?",
-        a: "The Universe by Venus is a 7-acre, 10-block premium residential project in Nehrunagar with brochure-confirmed 4 BHK plans.",
-      },
-      {
-        q: "Who are the principal designers?",
-        a: "The brochure credits Hafeez Contractor for architecture, SWA Group for principal landscape design and Hirsch Bedner Associates for interiors.",
-      },
-      {
-        q: "How can buyers review current availability?",
-        a: "Request the latest official inventory, approved unit plan, price sheet and RERA documentation from the project sales team.",
-      },
-    ],
-  },
-  "nri-buy-property-ahmedabad": {
-    slug: "nri-buy-property-ahmedabad",
-    title: "Buy Property in Ahmedabad as an NRI | Venus Guide",
-    description:
-      "Explore The Universe by Venus remotely with video walkthroughs and international callbacks. NRI buyers should independently verify FEMA, tax and legal advice.",
-    h1: "Buying Premium Property in Ahmedabad as an NRI",
-    eyebrow: "NRI & OCI Buyers · Remote Assistance",
-    intro:
-      "NRI and OCI buyers can explore The Universe by Venus from abroad through a remote walkthrough, an international callback and coordinated access to project documents. Legal, tax, FEMA, funding, Power of Attorney and repatriation decisions should be reviewed with independent qualified advisers.",
-    keywords:
-      "NRI buy property Ahmedabad, buy Ahmedabad flat from abroad, NRI 4 BHK Ahmedabad, OCI property Ahmedabad, remote property buying Ahmedabad",
-    breadcrumbLabel: "NRI Buying Property Ahmedabad",
-    faq: [
-      {
-        q: "Can an NRI explore The Universe by Venus without travelling first?",
-        a: "Yes. Prospective buyers can request a video walkthrough, an international callback and digital access to available project information before planning a visit.",
-      },
-      {
-        q: "Does the project provide legal or FEMA advice?",
-        a: "Project representatives can coordinate documents, but buyers should obtain independent legal, tax, FEMA and banking advice for their circumstances.",
-      },
-      {
-        q: "What should an overseas buyer request before deciding?",
-        a: "Request the applicable RERA details, approved unit plan, carpet-area statement, current inventory, price sheet, payment schedule and agreement documents for independent review.",
       },
     ],
   },
@@ -616,107 +373,6 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
       },
     ],
   },
-  "luxury-4bhk-nehrunagar": {
-    slug: "luxury-4bhk-nehrunagar",
-    title: "Luxury 4 BHK in Nehrunagar | Venus Universe",
-    description:
-      "Luxury 4 BHK flats in Nehrunagar, Ahmedabad at The Universe by Venus — brochure-listed RERA carpet areas from 1,546 to 2,459 sq ft across Blocks A–J.",
-    h1: "Luxury 4 BHK Flats in Nehrunagar, Ahmedabad",
-    eyebrow: "4 BHK · Nehrunagar",
-    intro:
-      "A luxury 4 BHK in Nehrunagar is one of the rarest buys in Ahmedabad — the neighbourhood is fully built out and new towers almost never come free. At The Universe by Venus, brochure-documented 4 BHK plans span approximately 1,546 to 2,459 sq ft of RERA carpet area across Blocks A–J.",
-    keywords:
-      "luxury 4 BHK Nehrunagar, 4 BHK in Nehrunagar Ahmedabad, 4 BHK flats Nehru Nagar, buy 4 BHK Nehrunagar, premium 4 BHK Nehrunagar Ahmedabad",
-    breadcrumbLabel: "Luxury 4 BHK Nehrunagar",
-    faq: [
-      {
-        q: "What is the price of a luxury 4 BHK in Nehrunagar?",
-        a: "Premium 4 BHK residences at The Universe by Venus generally sit in the ₹5 Crore to ₹10 Crore band depending on block, floor, carpet area and view. Current pricing must be confirmed with the sales team.",
-      },
-      {
-        q: "How large is a 4 BHK in Nehrunagar at Venus Universe?",
-        a: "Brochure-listed 4 BHK RERA carpet areas range from approximately 1,546 to 2,459 sq ft, with utility, balcony and wash areas documented separately on each approved plan.",
-      },
-      {
-        q: "Why is Nehrunagar preferred for a luxury 4 BHK?",
-        a: "Nehrunagar is a low-density, established central address minutes from CG Road, Ashram Road, Paldi, IIM Ahmedabad, CEPT and leading hospitals — with almost no new luxury supply.",
-      },
-      {
-        q: "Is the Nehrunagar project RERA registered?",
-        a: "Yes. The Universe by Venus is a RERA-registered development; the registration number is published on the site footer and official brochure.",
-      },
-      {
-        q: "How do I enquire about a 4 BHK in Nehrunagar?",
-        a: "Request the approved plan, current availability and price sheet for your preferred block through the website.",
-      },
-    ],
-  },
-  "luxury-flats-in-ahmedabad": {
-    slug: "luxury-flats-in-ahmedabad",
-    title: "Luxury Flats in Ahmedabad | The Universe by Venus",
-    description:
-      "Luxury flats in Ahmedabad at The Universe by Venus, Nehrunagar — RERA-registered 4 BHK homes with carpet areas from 1,546 to 2,459 sq ft across Blocks A–J.",
-    h1: "Luxury Flats in Ahmedabad — Central, RERA-Registered, Ready to Book",
-    eyebrow: "Luxury Flats · Ahmedabad",
-    intro:
-      "If you are searching for luxury flats in Ahmedabad, the shortlist in the city centre is short. The Universe by Venus is a ten-block RERA-registered development in Nehrunagar with brochure-documented 4 BHK carpet areas from approximately 1,546 to 2,459 sq ft, architecture by Hafeez Contractor and interiors by Hirsch Bedner Associates.",
-    keywords:
-      "luxury flats in Ahmedabad, luxury apartments Ahmedabad, premium flats Ahmedabad, luxury 4 BHK flats Ahmedabad, high end flats Ahmedabad",
-    breadcrumbLabel: "Luxury Flats in Ahmedabad",
-    faq: [
-      {
-        q: "Which are the best luxury flats in Ahmedabad right now?",
-        a: "Central options are limited because Nehrunagar, CG Road and Ashram Road are largely built out. The Universe by Venus is one of the few new RERA-registered luxury developments in that belt, offering premium 4 BHK residences across ten blocks.",
-      },
-      {
-        q: "What is the price of luxury flats in Ahmedabad?",
-        a: "Genuinely premium flats in central Ahmedabad generally sit in the ₹5 Crore to ₹15 Crore band depending on carpet area, block, floor and view. Confirm current pricing on the official price sheet.",
-      },
-      {
-        q: "How much carpet area do these luxury flats offer?",
-        a: "Brochure-listed RERA carpet areas range from approximately 1,546 to 2,459 sq ft, with utility, wash and balcony areas stated separately on each approved plan.",
-      },
-      {
-        q: "Are the flats RERA registered?",
-        a: "Yes. The Universe by Venus is RERA registered and the registration number is published in the site footer and the official brochure.",
-      },
-      {
-        q: "How do I enquire about a luxury flat in Ahmedabad?",
-        a: "Request the approved plan, current price sheet and availability through the website before proceeding with the sales team.",
-      },
-    ],
-  },
-  "flats-for-sale-in-ahmedabad": {
-    slug: "flats-for-sale-in-ahmedabad",
-    title: "Flats for Sale in Ahmedabad | Venus Universe Nehrunagar",
-    description:
-      "Flats for sale in central Ahmedabad — new 4 BHK residences at The Universe by Venus, Nehrunagar, with RERA carpet areas, price bands and booking details.",
-    h1: "Flats for Sale in Ahmedabad — New 4 BHK Homes in Nehrunagar",
-    eyebrow: "Flats for Sale · Ahmedabad",
-    intro:
-      "Most flats for sale in Ahmedabad's centre are resale stock in older buildings. The Universe by Venus offers new construction in Nehrunagar: ten blocks, premium 4 BHK plans from about 1,546 to 2,459 sq ft of RERA carpet area, a landscaped podium and a resort-scale club, all within minutes of CG Road and Ashram Road.",
-    keywords:
-      "flats for sale in Ahmedabad, flats in Ahmedabad for sale, 4 BHK flats for sale Ahmedabad, new flats Ahmedabad, buy flat in Ahmedabad",
-    breadcrumbLabel: "Flats for Sale in Ahmedabad",
-    faq: [
-      {
-        q: "What types of flats are for sale at Venus Universe?",
-        a: "The approved brochure documents premium 4 BHK residences across Blocks A–J. Jodi, duplex and combined-unit formats are subject to current official availability.",
-      },
-      {
-        q: "Are these new flats or resale?",
-        a: "These are new, under-construction residences sold directly by the developer, not resale inventory.",
-      },
-      {
-        q: "What charges apply beyond the flat price?",
-        a: "Budget 4.9% stamp duty in Gujarat, 1% registration, 5% GST on under-construction property, plus parking, club membership, corpus and maintenance deposits.",
-      },
-      {
-        q: "Can I visit the site before booking?",
-        a: "Yes. Site visits can be scheduled with the sales team, and international buyers can request a video walkthrough instead.",
-      },
-    ],
-  },
   "under-construction-projects-ahmedabad": {
     slug: "under-construction-projects-ahmedabad",
     title: "Under Construction Projects in Ahmedabad | Venus Universe",
@@ -745,41 +401,6 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
       {
         q: "What is the payment structure at Venus Universe?",
         a: "The sales team shares the current price list and construction-linked payment schedule for the specific residence offered.",
-      },
-    ],
-  },
-  "nri-property-investment-ahmedabad": {
-    slug: "nri-property-investment-ahmedabad",
-    title: "NRI Property Investment in Ahmedabad: Rules, Payments, Tax",
-    description:
-      "NRI property investment in Ahmedabad — FEMA rules, NRE/NRO payments, TDS, Power of Attorney and why central Nehrunagar holds value. Venus Universe guide.",
-    h1: "NRI Property Investment in Ahmedabad — Rules, Payments and What to Buy",
-    eyebrow: "NRI Investment · Ahmedabad",
-    intro:
-      "NRIs and OCI cardholders can buy residential property in India without RBI permission under FEMA, funded through NRE, NRO or FCNR accounts. What decides the return is the address: a central, supply-starved micro-market like Nehrunagar behaves very differently from the city's outer corridors. The Universe by Venus sits in that centre, RERA registered and open for remote booking.",
-    keywords:
-      "NRI property investment Ahmedabad, NRI real estate investment India, NRI buy flat Ahmedabad, FEMA property rules NRI, NRE NRO property payment Ahmedabad",
-    breadcrumbLabel: "NRI Property Investment",
-    faq: [
-      {
-        q: "Can an NRI buy residential property in Ahmedabad?",
-        a: "Yes. NRIs and OCI cardholders may buy residential and commercial property in India under FEMA without RBI approval. Agricultural land, plantations and farmhouses cannot be purchased.",
-      },
-      {
-        q: "How should an NRI pay for property in India?",
-        a: "Payments must be made in Indian rupees through normal banking channels — an NRE, NRO or FCNR account, or inward remittance. Foreign currency cannot be paid directly to the developer.",
-      },
-      {
-        q: "Can an NRI take a home loan in India?",
-        a: "Yes. Indian banks and housing finance companies offer NRI home loans, disbursed and repaid in rupees through NRE or NRO accounts, subject to their income and documentation norms.",
-      },
-      {
-        q: "What tax applies when an NRI sells Indian property?",
-        a: "Capital gains tax applies, with TDS deducted at source by the buyer. Long-term gains may be reinvested under Sections 54 and 54EC. Confirm current rates with a chartered accountant.",
-      },
-      {
-        q: "Can the purchase be completed without flying to India?",
-        a: "Yes. Documentation can be executed digitally and registration completed through a registered Power of Attorney, with video walkthroughs offered before booking.",
       },
     ],
   },
@@ -814,37 +435,6 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
       },
     ],
   },
-  "nri-buy-property-ahmedabad-from-dubai": {
-    slug: "nri-buy-property-ahmedabad-from-dubai",
-    title: "Buy Property in Ahmedabad from Dubai | NRI Guide",
-    description:
-      "NRIs in Dubai and the UAE buying property in Ahmedabad — AED remittance, NRE/NRO accounts, Power of Attorney and remote booking at Venus Universe Nehrunagar.",
-    h1: "Buy Property in Ahmedabad from Dubai and the UAE",
-    eyebrow: "NRI · Dubai & UAE",
-    intro:
-      "Gujarati families across Dubai, Sharjah and Abu Dhabi remain among the most active buyers in Ahmedabad, and the process is straightforward: remit AED through banking channels into an NRE or NRO account, pay in rupees, and register through a Power of Attorney. The Universe by Venus offers UAE buyers approved plans, current pricing and video walkthroughs remotely.",
-    keywords:
-      "buy property in Ahmedabad from Dubai, NRI property investment UAE, buy flat in India from Dubai, Gujarati NRI Dubai property Ahmedabad, UAE NRI real estate India",
-    breadcrumbLabel: "Buy from Dubai",
-    faq: [
-      {
-        q: "Can a UAE-based NRI buy a flat in Ahmedabad?",
-        a: "Yes. NRIs and OCI cardholders resident in the UAE may buy residential property in India under FEMA, paying in rupees through an NRE, NRO or FCNR account.",
-      },
-      {
-        q: "How do I remit AED for a property purchase?",
-        a: "Transfer through your UAE bank or a regulated exchange house into your NRE or NRO account in India, then pay the developer in rupees against the agreed schedule.",
-      },
-      {
-        q: "Is a visit to Ahmedabad necessary?",
-        a: "No. Documentation can be handled digitally and registration completed via a registered Power of Attorney, with a site visit optional on your next trip.",
-      },
-      {
-        q: "Why do UAE buyers prefer central Ahmedabad?",
-        a: "Central micro-markets such as Nehrunagar have almost no new supply, strong rental demand and established social infrastructure — which supports long-term value better than peripheral corridors.",
-      },
-    ],
-  },
 };
 
 export const LANDING_SLUGS = Object.keys(LANDING_PAGES);
@@ -876,49 +466,13 @@ export const LANDING_BODIES: Record<string, string[]> = {
     "Very little new luxury inventory comes up this close to CG Road — the corridor is central Ahmedabad's most established commercial and lifestyle stretch, and it is largely built out. Venus Universe, in adjacent Nehrunagar, is one of the few new gated communities within an easy drive.",
     "Residents are minutes from CG Road's retail, dining and offices, as well as Ashram Road and Law Garden, while returning home to a green podium, a resort-scale club and residences designed by Hafeez Contractor.",
   ],
-  "luxury-apartments-ashram-road-ahmedabad": [
-    "The Ashram Road and Ellisbridge belt is one of Ahmedabad's most enduring premium corridors, anchored by the Sabarmati Riverfront and decades of civic and commercial life. New luxury supply here is rare — Venus Universe in nearby Nehrunagar is among the few landmark launches within minutes.",
-    "The development pairs that central connectivity with a landscaped podium, multi-level wellness amenities and premium 4 BHK residences by a globally credited design team.",
-  ],
-  "flats-near-iim-ahmedabad": [
-    "The IIM-A neighbourhood is one of Ahmedabad's most desirable and academically anchored pockets, close to CEPT, Ahmedabad University and NID. Homes of real scale near here are hard to find — Venus Universe in Nehrunagar sits a short drive away.",
-    "For faculty, professionals and families who value proximity to institutions and hospitals, it offers premium 4 BHK residences and landscaped amenity areas, with current pricing shared on request.",
-  ],
   "hafeez-contractor-project-ahmedabad": [
     "The Universe by Venus credits Hafeez Contractor for architecture across its 10 blocks. The brochure also credits SWA Group for principal landscape design, Hirsch Bedner Associates for interiors and LET Design, Dubai for lighting.",
     "That level of global collaboration is unusual for a single Ahmedabad address, and it shows in the details — from the podium gardens to the double-height arrival lobbies. For buyers who value architecture, it is a rare chance to own a home by this calibre of team in central Nehrunagar.",
   ],
-  "gated-community-ahmedabad": [
-    "As a gated community, Venus Universe is planned for security, calm and everyday convenience across its ten towers. A single controlled address brings together a landscaped podium, a two-level wellness club, a swimming pool, sports courts, children's zones and grade-level retail.",
-    "Circulation separates vehicles from the green podium, and amenities run from box cricket and pickleball to a garden theatre, café and co-working spaces — a self-contained way of life in the middle of Ahmedabad rather than on its edge.",
-  ],
-  "ultra-luxury-apartments-ahmedabad": [
-    "Luxury is defined by verified space, planning and design quality. The Universe by Venus offers brochure-backed premium 4 BHK plans across a 10-block landmark with landscaped amenity areas in central Nehrunagar.",
-    "With architecture by Hafeez Contractor, interiors by HBA and lighting by LET Dubai, the specification is globally benchmarked. For HNI families, business owners and NRIs, it is one of the few genuinely ultra-luxury addresses in the heart of Ahmedabad.",
-  ],
   "best-luxury-project-ahmedabad": [
     "Comparing the best luxury projects in Ahmedabad usually comes down to a few things: location, plot scale, the design team and open space. Venus Universe leads on each — a rare landmark plot in central Nehrunagar, ten towers around a green podium, and a design roster led by Hafeez Contractor.",
     "Add SWA landscape, HBA interiors, LET lighting and brochure-backed 4 BHK plans, and buyers have a clear set of facts to compare against other Ahmedabad projects.",
-  ],
-  "4bhk-nehrunagar-ahmedabad": [
-    "A 4 BHK in Nehrunagar puts you at the centre of Ahmedabad without stepping down in space. At Venus Universe, 4 BHK homes start around 1,546 sq ft of RERA carpet area and scale up with servant rooms, utilities and wide podium-facing balconies.",
-    "The location is the point: minutes from CG Road, Ashram Road, Paldi and IIM-A, in a gated community with a resort-scale amenity deck. For families who refuse to trade centrality for size, it is a rare fit; current availability is shared on request.",
-  ],
-  "luxury-apartments-central-ahmedabad": [
-    "Central Ahmedabad buyers often have to choose between an established location and a newly planned community. The Universe by Venus addresses that search from Nehrunagar with ten residential blocks arranged around landscaped amenity areas on a 7-acre site.",
-    "Its approved brochure documents premium 4 BHK plans across Blocks A–J. The design team combines architecture by Hafeez Contractor, principal landscape design by SWA Group and interiors by Hirsch Bedner Associates.",
-  ],
-  "large-carpet-area-flats-ahmedabad": [
-    "A meaningful size comparison starts with RERA carpet area, not a broad saleable-area number. The Universe by Venus brochure provides block-specific carpet figures, allowing buyers to compare approximately 1,546 to 2,459 sq ft across the documented 4 BHK plans.",
-    "Buyers should request the exact plan linked to the unit being offered and review carpet, balcony, wash, utility and other stated areas separately before making a booking decision.",
-  ],
-  "new-luxury-project-ahmedabad": [
-    "For buyers researching new luxury projects in Ahmedabad, verified project fundamentals matter: location, approved configuration, actual carpet area, design team and supporting documents. The Universe by Venus presents these through a brochure-backed 10-block plan in Nehrunagar.",
-    "Its confirmed residential offering is premium 4 BHK, while any jodi, duplex, penthouse or other larger format must be checked against current official availability and approved plans.",
-  ],
-  "nri-buy-property-ahmedabad": [
-    "A remote property decision should follow the same diligence as an in-person purchase. Overseas buyers can begin with the project brochure and a video walkthrough, then request the exact unit plan, RERA carpet statement, payment schedule and draft documents for professional review.",
-    "The project team can arrange an international callback and document coordination. Buyers remain responsible for obtaining independent advice on FEMA eligibility, taxation, funding routes, Power of Attorney, registration and any future repatriation of funds.",
   ],
   "luxury-apartments-shivranjani-ahmedabad": [
     "Shivranjani and Nehrunagar form part of an established central Ahmedabad residential and commercial belt. The Universe by Venus gives buyers searching this corridor a brochure-documented 4 BHK option in a 7-acre, 10-block community.",
@@ -937,43 +491,18 @@ export const LANDING_BODIES: Record<string, string[]> = {
     "Set in central Nehrunagar, residents enjoy immediate access to CG Road, Ashram Road, and IIM Ahmedabad while coming home to a 2.2-acre central amenity podium.",
   ],
   "property-in-ahmedabad-10-to-15-crore": [
-    "For ultra-high-net-worth individuals (UHNIs), business leaders, and top executives, properties in the ₹10 to ₹15 Crore bracket at Venus Universe include the larger 4 BHK plans, with RERA carpet areas up to approximately 2,459 sq ft. Jodi or duplex formats are subject to official availability and approved plans.",
+    "For ultra-high-net-worth individuals (UHNIs), business leaders, and top executives, properties in the ₹10 to ₹15 Crore bracket at Venus Universe include the larger 4 BHK plans, with RERA carpet areas up to approximately 2,459 sq ft, and private elevator lobbies. Jodi or duplex formats are subject to official availability and approved plans.",
     "Subject to official availability, jodi, duplex, and penthouse options allow for bespoke living spaces framed by international design partners.",
-  ],
-  "luxury-4bhk-nehrunagar": [
-    "Nehrunagar is effectively a finished neighbourhood, which is why a brand-new luxury 4 BHK here behaves differently from one on the outer corridors. Instead of waiting for social infrastructure to arrive, buyers move into a catchment that already has the hospitals, schools, offices and retail they use every week.",
-    "At The Universe by Venus, the brochure documents block-specific 4 BHK RERA carpet areas from about 1,546 to 2,459 sq ft, with utility, wash and balcony areas stated separately, so families can compare plans honestly rather than on super-built-up numbers. Homes sit inside a ten-block gated community with a 2.2-acre landscaped podium, resort-scale club and multi-level security.",
-    "For upgraders already living in west Ahmedabad and for NRIs buying a base in the city, the combination is unusual: a central Nehrunagar address, a globally credited design team led by Hafeez Contractor with SWA landscape and HBA interiors, and RERA-registered documentation. Current inventory and pricing are shared on request.",
-  ],
-  "luxury-flats-in-ahmedabad": [
-    "Searching for luxury flats in Ahmedabad usually ends in a trade-off: either a genuinely central address in an ageing building, or a new tower on a corridor where the schools, hospitals and offices are still years away. The Universe by Venus removes that trade-off by placing new RERA-registered residences inside Nehrunagar, a neighbourhood that is already complete.",
-    "The brochure documents block-specific 4 BHK RERA carpet areas from roughly 1,546 to 2,459 sq ft across Blocks A–J, with utility, wash and balcony areas listed separately so plans can be compared honestly instead of on super-built-up numbers. Architecture is by Hafeez Contractor, principal landscape design by SWA California and interiors by Hirsch Bedner Associates.",
-    "For buyers upgrading within west Ahmedabad and for NRIs establishing a base in the city, the sales team shares the approved plan, RERA carpet-area statement, current inventory and official price sheet for review.",
-  ],
-  "flats-for-sale-in-ahmedabad": [
-    "Most listings for flats for sale in Ahmedabad are resale stock, where carpet areas are inconsistent, parking is contested and the building's services are a decade or more old. A new RERA-registered project changes the diligence: approved plans, stated carpet areas and a documented payment schedule are all available before you commit.",
-    "At The Universe by Venus in Nehrunagar, ten blocks sit on a seven-acre parcel with a 2.2-acre landscaped podium, roughly 70% open space, a resort-scale club and multi-level security. Premium 4 BHK homes range from about 1,546 to 2,459 sq ft RERA carpet area, with larger jodi, duplex and penthouse configurations where officially applicable.",
-    "Ask for the block-wise price sheet, the RERA registration details and the current inventory list before proceeding. Confirm every commercial term in writing with the sales team.",
   ],
   "under-construction-projects-ahmedabad": [
     "Buyers choose under-construction projects in Ahmedabad for two reasons: entry pricing before completion, and the ability to select block, floor and view while inventory is still open. The trade-off is execution risk, which is why the developer's delivery record and the project's RERA registration matter more than the marketing.",
     "The Universe by Venus is a RERA-registered, under-construction landmark in central Nehrunagar from the Venus Group, with construction progress, approved plans and a stage-linked payment schedule available for review. Design is led by Hafeez Contractor, with SWA California landscape and HBA Singapore interiors.",
     "Before committing to any under-construction home, verify the RERA number and completion date, the block-specific carpet area, the payment milestones and what is included in the fit-out specification. The sales team shares all four on request.",
   ],
-  "nri-property-investment-ahmedabad": [
-    "For NRIs, property investment in Ahmedabad is straightforward under FEMA: an NRI or OCI may purchase residential property in India without RBI approval, funded through NRE, NRO or FCNR accounts or by inward remittance through normal banking channels. Agricultural land, plantations and farmhouses remain outside that permission.",
-    "Practical execution matters as much as eligibility. Most remote purchases are completed using a registered Power of Attorney held by a trusted family member, with digital sharing of the allotment letter, agreement and payment receipts. Stamp duty and registration are payable in Gujarat at prevailing rates, and TDS obligations apply on resale, so budget them into the total outlay.",
-    "The Universe by Venus supports this workflow with video walkthroughs of the sales gallery and plans, coordinated documentation, and international callbacks scheduled to your time zone. Confirm all tax, FEMA and repatriation questions with your own chartered accountant or legal advisor before transferring funds.",
-  ],
   "nri-buy-property-ahmedabad-from-usa": [
     "NRIs buying property in Ahmedabad from the USA generally fund the purchase by remitting from a US bank account into an NRE or NRO account, or directly through normal banking channels. Keep the remittance trail clean — bank advices and FIRCs make repatriation on a future sale far simpler.",
     "Because a US-based buyer rarely travels for each stage, the standard route is a registered Power of Attorney executed before an Indian consulate in the US or notarised and apostilled, then adjudicated in Gujarat. That single document lets a nominee sign the agreement, complete registration and take possession on your behalf.",
     "The Venus Universe sales team runs live video walkthroughs across US time zones and shares the approved plan, RERA carpet-area statement, current availability and price sheet digitally. US tax reporting on Indian assets should be reviewed with your own CPA.",
-  ],
-  "nri-buy-property-ahmedabad-from-dubai": [
-    "Buying property in Ahmedabad from Dubai is one of the most common NRI routes into Gujarat real estate, helped by direct flights, short time-zone difference and a large Gujarati community in the UAE. Funding is normally an AED remittance into an NRE or NRO account, or inward remittance through normal banking channels.",
-    "Many UAE-based buyers complete one short trip for site visit and registration and handle everything else remotely, using a consular or apostilled Power of Attorney for the stages they cannot attend. Retain the remittance advices — they support repatriation of sale proceeds later under FEMA limits.",
-    "At The Universe by Venus, Gulf Standard Time is only 90 minutes behind IST, so live walkthroughs, plan reviews and callbacks are easy to schedule while you verify the RERA registration, block-wise carpet areas and current price sheet with your advisor.",
   ],
 };
 

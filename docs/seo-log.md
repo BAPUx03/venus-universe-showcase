@@ -2,6 +2,15 @@
 
 Every SEO change is recorded here with the period to compare against and a date to check its effect. This file is public, so it never contains traffic figures. The weekly agent reads this file first, fills in results that are due, and adds new entries. Format: see `docs/SEO_AGENT.md`. Newest entries first.
 
+### 2026-12-22: 14 thin landing pages merged into stronger pages
+- **Pages:** 301 redirects from /luxury-flats-in-ahmedabad, /luxury-apartments-central-ahmedabad, /flats-for-sale-in-ahmedabad, /new-luxury-project-ahmedabad, /gated-community-ahmedabad and /ultra-luxury-apartments-ahmedabad to /; /4bhk-nehrunagar-ahmedabad and /luxury-4bhk-nehrunagar to /property-in-nehrunagar-ahmedabad; /large-carpet-area-flats-ahmedabad to /luxury-4bhk-ahmedabad; /flats-near-iim-ahmedabad and /luxury-apartments-ashram-road-ahmedabad to /locations/nehrunagar; /nri-buy-property-ahmedabad, /nri-property-investment-ahmedabad and /nri-buy-property-ahmedabad-from-dubai to /insights/nri-guide-buying-luxury-property-ahmedabad
+- **Change:** Each page rendered the full homepage with only a short unique intro. Their routes now redirect permanently, their entries left `landingPages.ts` and the sitemap, and the redirect lists in the audit and validation scripts include them. Also restored "private elevator lobbies" on /property-in-ahmedabad-10-to-15-crore, removed in error on 2026-12-22 (the team confirmed it).
+- **Why:** In Search Console over the last six months these pages together brought almost no clicks, mostly from beyond page one, and several were crawled but left out of the index. Each duplicated a stronger page for the same search. Merging concentrates links and relevance on the pages that already rank. The 15 landing pages that bring clicks or own a distinct search stay.
+- **Metric to watch:** Clicks and average position for the five target pages; index coverage of the remaining landing pages. Note: the /property-in-nehrunagar-ahmedabad title check due 2027-01-21 now also includes this merge.
+- **Baseline:** 2026-06-22 to 2026-12-21 in Search Console
+- **Check on:** 2027-01-23 (assumes publishing on 2026-12-23; move the date if it goes live later)
+- **Result:**
+
 ### 2026-12-22: Sky villa wording removed from the 10 to 15 Crore page
 - **Pages:** /property-in-ahmedabad-10-to-15-crore
 - **Change:** Removed "sky villas" and "sky residences" from the description, intro and first FAQ (a leftover mention in the longer body text, with "private elevator lobbies", was removed in a follow-up on 2026-12-22). They now describe the larger 4 BHK plans (up to approximately 2,459 sq ft RERA carpet) and say jodi or duplex formats depend on official availability. The description now says prices are on request.

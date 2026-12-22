@@ -17,6 +17,20 @@ const redirects = new Set([
   "/venus-projects-ahmedabad",
   "/5bhk-nehrunagar-ahmedabad",
   "/luxury-5bhk-nehrunagar",
+  "/luxury-flats-in-ahmedabad",
+  "/luxury-apartments-central-ahmedabad",
+  "/flats-for-sale-in-ahmedabad",
+  "/new-luxury-project-ahmedabad",
+  "/gated-community-ahmedabad",
+  "/ultra-luxury-apartments-ahmedabad",
+  "/4bhk-nehrunagar-ahmedabad",
+  "/luxury-4bhk-nehrunagar",
+  "/large-carpet-area-flats-ahmedabad",
+  "/flats-near-iim-ahmedabad",
+  "/luxury-apartments-ashram-road-ahmedabad",
+  "/nri-buy-property-ahmedabad",
+  "/nri-property-investment-ahmedabad",
+  "/nri-buy-property-ahmedabad-from-dubai",
 ]);
 const missing = new Map();
 for (const file of htmlFiles) {
