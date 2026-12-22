@@ -937,7 +937,7 @@ export const LANDING_BODIES: Record<string, string[]> = {
     "Set in central Nehrunagar, residents enjoy immediate access to CG Road, Ashram Road, and IIM Ahmedabad while coming home to a 2.2-acre central amenity podium.",
   ],
   "property-in-ahmedabad-10-to-15-crore": [
-    "For ultra-high-net-worth individuals (UHNIs), business leaders, and top executives, properties in the ₹10 to ₹15 Crore bracket at Venus Universe offer upper-level sky residences, custom floor options, and private elevator lobbies.",
+    "For ultra-high-net-worth individuals (UHNIs), business leaders, and top executives, properties in the ₹10 to ₹15 Crore bracket at Venus Universe include the larger 4 BHK plans, with RERA carpet areas up to approximately 2,459 sq ft. Jodi or duplex formats are subject to official availability and approved plans.",
     "Subject to official availability, jodi, duplex, and penthouse options allow for bespoke living spaces framed by international design partners.",
   ],
   "luxury-4bhk-nehrunagar": [
