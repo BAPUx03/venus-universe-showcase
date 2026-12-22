@@ -106,6 +106,23 @@ for (const [pathname, destination] of [
   ["/venus-projects-ahmedabad", "/projects"],
   ["/5bhk-nehrunagar-ahmedabad", "/luxury-5bhk-ahmedabad"],
   ["/luxury-5bhk-nehrunagar", "/luxury-5bhk-ahmedabad"],
+  ["/luxury-flats-in-ahmedabad", "/"],
+  ["/luxury-apartments-central-ahmedabad", "/"],
+  ["/flats-for-sale-in-ahmedabad", "/"],
+  ["/new-luxury-project-ahmedabad", "/"],
+  ["/gated-community-ahmedabad", "/"],
+  ["/ultra-luxury-apartments-ahmedabad", "/"],
+  ["/4bhk-nehrunagar-ahmedabad", "/property-in-nehrunagar-ahmedabad"],
+  ["/luxury-4bhk-nehrunagar", "/property-in-nehrunagar-ahmedabad"],
+  ["/large-carpet-area-flats-ahmedabad", "/luxury-4bhk-ahmedabad"],
+  ["/flats-near-iim-ahmedabad", "/locations/nehrunagar"],
+  ["/luxury-apartments-ashram-road-ahmedabad", "/locations/nehrunagar"],
+  ["/nri-buy-property-ahmedabad", "/insights/nri-guide-buying-luxury-property-ahmedabad"],
+  ["/nri-property-investment-ahmedabad", "/insights/nri-guide-buying-luxury-property-ahmedabad"],
+  [
+    "/nri-buy-property-ahmedabad-from-dubai",
+    "/insights/nri-guide-buying-luxury-property-ahmedabad",
+  ],
 ]) {
   const response = await get(pathname);
   if (![301, 308].includes(response.status))
