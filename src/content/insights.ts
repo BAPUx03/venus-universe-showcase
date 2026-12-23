@@ -6,6 +6,7 @@
  */
 
 import heroTower from "@/assets/hero-tower.webp";
+import { NRI_PAYMENT_PLAN, NRI_PAYMENT_PLAN_FAQ } from "@/lib/seo/venusProjects";
 import { RESEARCHED_INSIGHTS } from "./researchedInsights";
 
 export interface InsightBlock {
@@ -114,6 +115,7 @@ export const INSIGHTS: Record<string, InsightPost> = {
       "NRI buying property Ahmedabad, NRI property investment India, NRI home loan Ahmedabad, FEMA property rules NRI, buy luxury apartment Ahmedabad NRI",
     category: "NRI Guide",
     date: "2026-07-10",
+    updated: "2026-12-23",
     readMins: 8,
     excerpt:
       "Buying from abroad is more straightforward than most NRIs expect. Here's a practical walk-through of eligibility, paperwork, payments and the protections RERA gives you.",
@@ -125,6 +127,8 @@ export const INSIGHTS: Record<string, InsightPost> = {
       { type: "ul", items: ["Valid passport and, for OCIs, the OCI card", "PAN card (required for the transaction and for tax)", "Overseas and Indian address proof", "A Power of Attorney if you cannot be present for registration"] },
       { type: "h2", text: "How payments work" },
       { type: "p", text: "Purchases must be routed through banking channels using an NRE, NRO or FCNR account — never foreign currency in cash. Many NRIs fund the purchase from an NRE account for easier repatriation later. Indian banks also offer home loans to NRIs, typically with repayment from NRE/NRO income." },
+      { type: "h2", text: `${NRI_PAYMENT_PLAN.name} for NRIs` },
+      { type: "p", text: `${NRI_PAYMENT_PLAN.summary} ${NRI_PAYMENT_PLAN.terms}` },
       { type: "h2", text: "Why RERA matters for you" },
       { type: "p", text: "The Real Estate (Regulation and Development) Act is a significant protection for remote buyers. A RERA-registered project must disclose approvals, timelines and carpet areas, and hold buyer funds accountable. Always confirm the project's RERA registration before booking — Venus Universe is registered under RERA No. MAA17082/080726/311232." },
       { type: "h2", text: "Buying remotely" },
@@ -138,6 +142,7 @@ export const INSIGHTS: Record<string, InsightPost> = {
       { q: "Can NRIs buy an apartment in Ahmedabad?", a: "Yes. NRIs and OCIs can freely buy residential property such as apartments and penthouses in India under FEMA; only agricultural land, plantations and farmhouses are restricted." },
       { q: "How do NRIs pay for property in India?", a: "Payments must go through banking channels using an NRE, NRO or FCNR account. NRE funding makes later repatriation of sale proceeds simpler." },
       { q: "Can an NRI explore Venus Universe from abroad?", a: "Yes. Venus Universe supports remote enquiries with video walkthroughs and digital documentation; registration can be completed via Power of Attorney." },
+      NRI_PAYMENT_PLAN_FAQ,
     ],
   },
 

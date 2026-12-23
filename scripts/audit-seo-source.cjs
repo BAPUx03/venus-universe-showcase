@@ -40,11 +40,13 @@ const discovery = loadTypeScript("src/lib/seo/discoveryHubs.ts", {
 });
 const landings = loadTypeScript("src/lib/seo/landingPages.ts", {
   "@/lib/seo/socialImages": social,
+  "@/lib/seo/venusProjects": projects,
 });
 const researched = loadTypeScript("src/content/researchedInsights.ts");
 const insights = loadTypeScript("src/content/insights.ts", {
   "@/assets/hero-tower.webp": "/assets/hero-tower.webp",
   "./researchedInsights": researched,
+  "@/lib/seo/venusProjects": projects,
 });
 const categories = loadTypeScript("src/content/insightCategories.ts", {
   "./insights": insights,

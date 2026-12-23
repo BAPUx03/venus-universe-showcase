@@ -2,6 +2,15 @@
 
 Every SEO change is recorded here with the period to compare against and a date to check its effect. This file is public, so it never contains traffic figures. The weekly agent reads this file first, fills in results that are due, and adds new entries. Format: see `docs/SEO_AGENT.md`. Newest entries first.
 
+### 2026-12-23: NRI-only 20:80 payment plan added
+- **Pages:** /, /nri-investment-ahmedabad, /nri-buy-property-ahmedabad-from-usa, /insights/nri-guide-buying-luxury-property-ahmedabad, /projects/the-universe-by-venus-nehrunagar
+- **Change:** Added the Special 20:80 Payment Plan (20% first, 80% later, only for NRIs) as a highlighted card with an enquiry button in the NRI section of the homepage and the two NRI landing pages, a section on the project page, a section in the NRI guide, and one shared FAQ on all but the homepage. The wording lives once in `venusProjects.ts`.
+- **Why:** The team asked for it. venusinfra.in names a "Special 20:80 Plan" for The Universe; the team confirmed the split and that it is only for NRIs. Payment dates and conditions are not published, so the pages send buyers to the sales team for them. It gives NRI buyers a concrete reason to enquire.
+- **Metric to watch:** Enquiries from the NRI pages and `cta_click` events with cta `nri_20_80_plan`; impressions for NRI payment plan queries
+- **Baseline:** 2026-11-25 to 2026-12-22 in Search Console and GA4
+- **Check on:** 2027-01-24 (assumes publishing on 2026-12-24; move the date if it goes live later)
+- **Result:**
+
 ### 2026-12-22: 14 thin landing pages merged into stronger pages
 - **Pages:** 301 redirects from /luxury-flats-in-ahmedabad, /luxury-apartments-central-ahmedabad, /flats-for-sale-in-ahmedabad, /new-luxury-project-ahmedabad, /gated-community-ahmedabad and /ultra-luxury-apartments-ahmedabad to /; /4bhk-nehrunagar-ahmedabad and /luxury-4bhk-nehrunagar to /property-in-nehrunagar-ahmedabad; /large-carpet-area-flats-ahmedabad to /luxury-4bhk-ahmedabad; /flats-near-iim-ahmedabad and /luxury-apartments-ashram-road-ahmedabad to /locations/nehrunagar; /nri-buy-property-ahmedabad, /nri-property-investment-ahmedabad and /nri-buy-property-ahmedabad-from-dubai to /insights/nri-guide-buying-luxury-property-ahmedabad
 - **Change:** Each page rendered the full homepage with only a short unique intro. Their routes now redirect permanently, their entries left `landingPages.ts` and the sitemap, and the redirect lists in the audit and validation scripts include them. Also restored "private elevator lobbies" on /property-in-ahmedabad-10-to-15-crore, removed in error on 2026-12-22 (the team confirmed it).

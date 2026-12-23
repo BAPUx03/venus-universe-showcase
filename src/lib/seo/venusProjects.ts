@@ -9,6 +9,27 @@ import { PRIMARY_SOCIAL_IMAGE } from "@/lib/seo/socialImages";
 
 const BASE = "https://venusuniverse.in";
 
+/**
+ * NRI-only payment plan at The Universe by Venus. The name is published on
+ * venusinfra.in; the split and NRI-only eligibility were confirmed by the team
+ * on 2026-12-23. Payment dates and conditions are not published: do not add any
+ * without the team's confirmation.
+ */
+export const NRI_PAYMENT_PLAN = {
+  ratio: "20:80",
+  name: "Special 20:80 Payment Plan",
+  summary:
+    "NRI buyers at The Universe by Venus can pay 20% first and the remaining 80% later. This plan is only for NRIs.",
+  terms:
+    "Ask the sales team for the payment dates, eligibility and full terms in writing before booking.",
+};
+
+/** Same question and answer wherever the plan has an FAQ entry. */
+export const NRI_PAYMENT_PLAN_FAQ = {
+  q: "Is there a special payment plan for NRI buyers?",
+  a: `Yes. The ${NRI_PAYMENT_PLAN.name} is only for NRIs buying at The Universe by Venus: 20% is paid first and the remaining 80% later. ${NRI_PAYMENT_PLAN.terms}`,
+};
+
 export interface ProjectConfig {
   slug: string;
   name: string;
@@ -56,6 +77,8 @@ export interface ProjectConfig {
   content: Array<{ heading: string; paras: string[] }>;
   faq: Array<{ q: string; a: string }>;
   reraNumber?: string;
+  /** Shows the NRI-only 20:80 plan section on the project page. */
+  nriPaymentPlan?: boolean;
   images: Array<{ src: string; alt: string; caption: string }>;
   amenities: string[];
   /** Optional link to the dedicated project site/section */
@@ -87,6 +110,7 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
     relatedProjectSlugs: ["venus-pashmina-bodakdev", "stratum-venus-grounds-nehrunagar"],
     relatedArticleSlugs: [],
     reraNumber: "PR/GJ/AHMEDABAD/AHMEDABAD CITY/AUDA/MAA17082/080726/311232",
+    nriPaymentPlan: true,
     images: [
       {
         src: "/projects/universe-hero.webp",
@@ -173,6 +197,7 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
         q: "How can I check a specific apartment?",
         a: "Ask for its approved plan, RERA carpet statement, current inventory status, full price sheet and draft agreement before making a booking decision.",
       },
+      NRI_PAYMENT_PLAN_FAQ,
     ],
     internalLink: { label: "Explore the project", to: "/" },
   },
