@@ -359,7 +359,7 @@ function Index() {
         <Brochure data={content.brochure} />
         <Trust data={content.trust} />
         <DesignTeam />
-        <NriSection />
+        <NriSection showPaymentPlan />
         <FAQ />
         <PortfolioDiscovery />
         <InsightsTeaser />

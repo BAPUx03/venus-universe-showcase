@@ -89,7 +89,7 @@ export function LandingPage({ config }: { config: LandingConfig }) {
         <Location data={content.location} mapEmbed={content.contact.mapEmbed} />
         <Gallery items={content.gallery} />
         <DesignTeam />
-        <NriSection />
+        <NriSection showPaymentPlan={config.nriPaymentPlan} />
         <FAQ
           items={config.faq}
           title={<>{config.breadcrumbLabel} — Frequently Asked Questions</>}

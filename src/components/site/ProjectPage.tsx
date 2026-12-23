@@ -7,6 +7,7 @@ import { Footer } from "@/components/site/Footer";
 import { Contact } from "@/components/site/Contact";
 import { FAQ } from "@/components/site/FAQ";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
+import { NriPaymentPlan } from "@/components/site/NriPaymentPlan";
 import { PUBLISHED_PROJECTS, type ProjectConfig } from "@/lib/seo/venusProjects";
 import { INSIGHTS, INSIGHT_SLUGS } from "@/content/insights";
 import { trackEvent } from "@/lib/analytics";
@@ -141,6 +142,11 @@ export function ProjectPage({ config }: { config: ProjectConfig }) {
             <a href="#project-gallery" className="shrink-0 hover:text-gold">
               Gallery
             </a>
+            {config.nriPaymentPlan ? (
+              <a href="#nri-payment-plan" className="shrink-0 hover:text-gold">
+                NRI Plan
+              </a>
+            ) : null}
             <a href="#project-amenities" className="shrink-0 hover:text-gold">
               Amenities
             </a>
@@ -223,6 +229,17 @@ export function ProjectPage({ config }: { config: ProjectConfig }) {
             </div>
           </div>
         </section>
+
+        {config.nriPaymentPlan ? (
+          <section
+            id="nri-payment-plan"
+            className="scroll-mt-28 border-t border-white/10 bg-charcoal-deep py-14 md:py-16"
+          >
+            <div className="container-luxe">
+              <NriPaymentPlan headingLevel="h2" />
+            </div>
+          </section>
+        ) : null}
 
         <section
           id="project-amenities"

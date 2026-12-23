@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Globe2, Video, FileCheck2, PhoneCall, ArrowRight } from "lucide-react";
 import { Section } from "./Section";
+import { NriPaymentPlan } from "./NriPaymentPlan";
 
 const BENEFITS = [
   {
@@ -20,7 +21,7 @@ const BENEFITS = [
   },
 ];
 
-export function NriSection() {
+export function NriSection({ showPaymentPlan = false }: { showPaymentPlan?: boolean }) {
   return (
     <Section
       id="nri"
@@ -33,6 +34,11 @@ export function NriSection() {
       intro="A guided remote-buying journey for NRIs and OCIs considering a premium 4 BHK home in Ahmedabad. Legal, tax and FEMA decisions should be confirmed with your independent advisor."
       className="bg-charcoal"
     >
+      {showPaymentPlan ? (
+        <div className="mb-6">
+          <NriPaymentPlan />
+        </div>
+      ) : null}
       <div className="grid gap-4 md:grid-cols-3">
         {BENEFITS.map(({ icon: Icon, title, description }) => (
           <article key={title} className="luxe-border bg-card p-5 sm:p-6">

@@ -6,6 +6,7 @@
  */
 
 import { PRIMARY_SOCIAL_IMAGE } from "@/lib/seo/socialImages";
+import { NRI_PAYMENT_PLAN, NRI_PAYMENT_PLAN_FAQ } from "@/lib/seo/venusProjects";
 
 export interface LandingConfig {
   slug: string;
@@ -17,6 +18,8 @@ export interface LandingConfig {
   keywords: string;
   faq: Array<{ q: string; a: string }>;
   breadcrumbLabel: string;
+  /** Shows the NRI-only 20:80 plan card in the NRI section. */
+  nriPaymentPlan?: boolean;
 }
 
 const BASE = "https://venusuniverse.in";
@@ -115,6 +118,7 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
     keywords:
       "NRI investment Ahmedabad, NRI property Ahmedabad, NRI real estate Ahmedabad, buy property Ahmedabad NRI, luxury apartments for NRI Ahmedabad",
     breadcrumbLabel: "NRI Investment",
+    nriPaymentPlan: true,
     faq: [
       {
         q: "Why should NRIs invest in Ahmedabad property?",
@@ -128,6 +132,7 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
         q: "What is the ticket size for NRI investment at The Universe by Venus?",
         a: "Premium 4 BHK residences span multiple brochure-listed RERA carpet ranges. Ask sales for current inventory and pricing.",
       },
+      NRI_PAYMENT_PLAN_FAQ,
     ],
   },
   "venus-universe-nehrunagar": {
@@ -416,6 +421,7 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
     keywords:
       "buy property in Ahmedabad from USA, NRI property purchase from US, buy flat in India from America, NRI Ahmedabad real estate USA, remote property booking Ahmedabad",
     breadcrumbLabel: "Buy from USA",
+    nriPaymentPlan: true,
     faq: [
       {
         q: "How does an NRI in the USA transfer money to buy a flat in Ahmedabad?",
@@ -433,6 +439,7 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
         q: "How can I see the project from the USA?",
         a: "Request a scheduled video walkthrough, the approved plan set, RERA carpet-area statement and price sheet; international callbacks are arranged around US time zones.",
       },
+      NRI_PAYMENT_PLAN_FAQ,
     ],
   },
 };
@@ -457,6 +464,7 @@ export const LANDING_BODIES: Record<string, string[]> = {
   "nri-investment-ahmedabad": [
     "For NRIs, Ahmedabad combines a fast-growing economy with the reassurance of a home city, and Venus Universe is built for exactly this buyer. A central, appreciating Nehrunagar address, a globally recognised design team and RERA registration (No. MAA17082/080726/311232) make diligence from abroad straightforward.",
     "The sales team supports the full journey remotely — video walkthroughs, digital documentation, current price guidance and registration coordination by Power of Attorney.",
+    `${NRI_PAYMENT_PLAN.name}: ${NRI_PAYMENT_PLAN.summary} ${NRI_PAYMENT_PLAN.terms}`,
   ],
   "venus-universe-nehrunagar": [
     "The Universe by Venus is a new address in one of Ahmedabad's established micro-markets. Ten blocks are arranged around landscaped amenity areas, with brochure-listed 4 BHK RERA carpet areas from approximately 1,546 to 2,459 sq ft.",
@@ -503,6 +511,7 @@ export const LANDING_BODIES: Record<string, string[]> = {
     "NRIs buying property in Ahmedabad from the USA generally fund the purchase by remitting from a US bank account into an NRE or NRO account, or directly through normal banking channels. Keep the remittance trail clean — bank advices and FIRCs make repatriation on a future sale far simpler.",
     "Because a US-based buyer rarely travels for each stage, the standard route is a registered Power of Attorney executed before an Indian consulate in the US or notarised and apostilled, then adjudicated in Gujarat. That single document lets a nominee sign the agreement, complete registration and take possession on your behalf.",
     "The Venus Universe sales team runs live video walkthroughs across US time zones and shares the approved plan, RERA carpet-area statement, current availability and price sheet digitally. US tax reporting on Indian assets should be reviewed with your own CPA.",
+    `${NRI_PAYMENT_PLAN.name}: ${NRI_PAYMENT_PLAN.summary} ${NRI_PAYMENT_PLAN.terms}`,
   ],
 };
 
