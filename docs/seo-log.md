@@ -2,6 +2,42 @@
 
 Every SEO change is recorded here with the period to compare against and a date to check its effect. This file is public, so it never contains traffic figures. The weekly agent reads this file first, fills in results that are due, and adds new entries. Format: see `docs/SEO_AGENT.md`. Newest entries first.
 
+### 2026-12-28: FAQ answers visible in the page HTML on every page
+- **Pages:** every page with a visible FAQ section (homepage, landing pages, project pages, configuration and location hubs)
+- **Change:** The shared FAQ component used a script-driven accordion that left every answer out of the HTML sent to crawlers; only the questions were there, and the answers existed only in the FAQPage schema. It now uses native disclosure elements, so the answers are in the HTML and still open and close the same way.
+- **Why:** Google expects FAQPage answers to be visible on the page, and AI crawlers that do not run JavaScript could not read any answer. Found while diagnosing why /projects/venus-deshna-naranpura is reported as a soft 404.
+- **Metric to watch:** AI-assistant referrals in GA4; index status of /projects/venus-deshna-naranpura and /luxury-5bhk-ahmedabad; impressions for question-style queries
+- **Baseline:** 2026-11-28 to 2026-12-25 in Search Console and GA4
+- **Check on:** 2027-01-29 (assumes publishing on 2026-12-29; move the date if it goes live later)
+- **Result:**
+
+### 2026-12-28: Venus Deshna project page rebuilt to fix the soft 404
+- **Pages:** /projects/venus-deshna-naranpura
+- **Change:** Added an answer-first "at a glance" section with the towers, location and RERA number, a "what is confirmed and what to ask for" section, a Deshna vs The Planet comparison, an "arrange a visit" section and five buyer FAQs (location, RERA number, amenities, price and carpet area, site visits). New description and two highlights.
+- **Why:** Google crawled the page and reported it as a soft 404, so it cannot rank; the Deshna buyer guide ranks for "venus deshna" in its place. Portal pages that rank (Housiey, Vitalspace, PropertyPistol) give prices, sizes and possession dates that disagree with each other; this page gives the confirmed facts, the RERA record and a clear way to enquire and visit.
+- **Metric to watch:** Index status of /projects/venus-deshna-naranpura; impressions and clicks for "venus deshna" queries on the project page; enquiries from the page
+- **Baseline:** 2026-11-28 to 2026-12-25 in Search Console and GA4 (the page has no search data yet)
+- **Check on:** 2027-01-29 (assumes publishing on 2026-12-29; move the date if it goes live later)
+- **Result:**
+
+### 2026-12-28: Hafeez Contractor landing page answers its own search
+- **Pages:** /hafeez-contractor-project-ahmedabad
+- **Change:** Added four answer-first sections (which Hafeez Contractor project is in Ahmedabad, the rest of the design team, where the design shows in the master plan and the homes, how to judge the design before buying), a closing next step with enquiry and booking buttons, and two FAQs. Removed an unsourced "double-height arrival lobbies" claim and an unsupported comparison.
+- **Why:** The page brings clicks, mostly from brand searches, and owns the architect search in `SEO_KEYWORD_MAP.md`, but it was the homepage with a short intro. Searches for a Hafeez Contractor project in Ahmedabad return mostly portal listings that name the architect in one line and disagree on plot size, floors and price.
+- **Metric to watch:** Impressions, position and clicks for /hafeez-contractor-project-ahmedabad; enquiries from visitors landing there
+- **Baseline:** 2026-11-28 to 2026-12-25 in Search Console and GA4
+- **Check on:** 2027-01-29 (assumes publishing on 2026-12-29; move the date if it goes live later)
+- **Result:**
+
+### 2026-12-28: CG Road landing page answers distance and home-size questions
+- **Pages:** /luxury-apartments-cg-road-ahmedabad
+- **Change:** Added four answer-first sections (distance to CG Road, what else is nearby, which homes are available, what to check before buying), a closing next step with enquiry and booking buttons, and two FAQs. All travel times are the ones already on the homepage. Removed unsourced "best-in-city" and Law Garden claims.
+- **Why:** The page shows on page one, mostly for brand searches, and owns the CG Road search in `SEO_KEYWORD_MAP.md`, but it was the homepage with a short intro and gave no travel times. Square Yards' Nehru Nagar page, which ranks for the area, has a full section on what is around it.
+- **Metric to watch:** Impressions, position and clicks for /luxury-apartments-cg-road-ahmedabad; enquiries from visitors landing there
+- **Baseline:** 2026-11-28 to 2026-12-25 in Search Console and GA4
+- **Check on:** 2027-01-29 (assumes publishing on 2026-12-29; move the date if it goes live later)
+- **Result:**
+
 ### 2026-12-23: NRI-only 20:80 payment plan added
 - **Pages:** /, /nri-investment-ahmedabad, /nri-buy-property-ahmedabad-from-usa, /insights/nri-guide-buying-luxury-property-ahmedabad, /projects/the-universe-by-venus-nehrunagar
 - **Change:** Added the Special 20:80 Payment Plan (20% first, 80% later, only for NRIs) as a highlighted card with an enquiry button in the NRI section of the homepage and the two NRI landing pages, a section on the project page, a section in the NRI guide, and one shared FAQ on all but the homepage. The wording lives once in `venusProjects.ts`.

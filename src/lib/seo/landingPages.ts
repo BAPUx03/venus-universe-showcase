@@ -20,6 +20,10 @@ export interface LandingConfig {
   breadcrumbLabel: string;
   /** Shows the NRI-only 20:80 plan card in the NRI section. */
   nriPaymentPlan?: boolean;
+  /** Answer-first sections shown under the intro, one buyer question each. */
+  sections?: Array<{ heading: string; paras: string[] }>;
+  /** Closing paragraph that points to the enquiry options on the page. */
+  nextStep?: string;
 }
 
 const BASE = "https://venusuniverse.in";
@@ -174,18 +178,51 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
     keywords:
       "luxury apartments CG Road Ahmedabad, flats near CG Road, 4 BHK near CG Road Ahmedabad, premium apartments CG Road, The Universe by Venus CG Road",
     breadcrumbLabel: "Apartments near CG Road",
+    sections: [
+      {
+        heading: "How far is The Universe by Venus from CG Road?",
+        paras: [
+          "The Universe by Venus is in Nehrunagar, central Ahmedabad, and CG Road Market is about 10 minutes away by road. Nehrunagar BRTS bus stand is about 2 minutes away and IIM Ahmedabad about 5 minutes. These travel times are indicative, so drive the route at the time of day you would normally travel before you decide.",
+        ],
+      },
+      {
+        heading: "What else is within easy reach?",
+        paras: [
+          "About 10 minutes: Shalby and Sterling hospitals, Ahmedabad University, CEPT University, the National Institute of Design, ITC Narmada, Ahmedabad One Mall and S.G. Highway. About 20 minutes: CIMS Hospital, Hyatt Regency and the railway station. The airport is about 25 minutes away.",
+        ],
+      },
+      {
+        heading: "What homes are available near CG Road?",
+        paras: [
+          "The Universe by Venus is an under-construction community of premium 4 BHK homes in ten blocks across 7 acres, with RERA carpet areas from approximately 1,546 to 2,459 sq ft depending on the block. Blocks C and D include a utility and servant room, and Blocks E and F have two master suites and a family lounge. Prices are shared on request.",
+          "The project is RERA registered under MAA17082/080726/311232. Larger jodi, duplex or penthouse formats are subject to official availability, so ask which plans are currently offered.",
+        ],
+      },
+      {
+        heading: "What to check before buying near CG Road",
+        paras: [
+          "Compare RERA carpet area rather than saleable area, and ask for the approved plan of the exact block and floor. Check the route and parking entry at busy times, the construction-linked payment schedule, and the complete cost sheet including parking and statutory charges.",
+        ],
+      },
+    ],
+    nextStep:
+      "To compare homes near CG Road, send the enquiry form on this page, message the sales team on WhatsApp or call +91 99049 69298 for the block-wise plans and current prices. Site visits to the Nehrunagar sales gallery are arranged by appointment.",
     faq: [
       {
         q: "How close is Venus Universe to CG Road?",
-        a: "Venus Universe Nehrunagar is a short drive from CG Road — one of central Ahmedabad's most premium commercial and lifestyle stretches.",
+        a: "The Universe by Venus is in Nehrunagar, about 10 minutes by road from CG Road Market. Travel times are indicative, so check the route at the time you would usually travel.",
       },
       {
         q: "Are there new premium flats near CG Road?",
-        a: "The Universe by Venus is a live under-construction project offering premium 4 BHK residences near CG Road.",
+        a: "The Universe by Venus is a live under-construction project offering premium 4 BHK residences in Nehrunagar, near CG Road.",
       },
       {
-        q: "Why buy an apartment near CG Road?",
-        a: "CG Road is central Ahmedabad's premier corridor with best-in-city retail, F&B, hospitals and offices — new luxury inventory here is rare.",
+        q: "What sizes are the 4 BHK homes near CG Road?",
+        a: "The brochure lists block-specific RERA carpet areas from approximately 1,546 to 2,459 sq ft across Blocks A–J. Ask for the approved plan of the unit you are offered.",
+      },
+      {
+        q: "Can I visit the project?",
+        a: "Yes. Site visits to the Nehrunagar sales gallery are by appointment. Send an enquiry, message on WhatsApp or call +91 99049 69298 to arrange one.",
       },
     ],
   },
@@ -201,18 +238,51 @@ export const LANDING_PAGES: Record<string, LandingConfig> = {
     keywords:
       "Hafeez Contractor project Ahmedabad, Hafeez Contractor Nehrunagar, designer apartments Ahmedabad, architect luxury apartments Ahmedabad, SWA landscape Ahmedabad, HBA interiors Ahmedabad",
     breadcrumbLabel: "Hafeez Contractor Project",
+    sections: [
+      {
+        heading: "Which Hafeez Contractor project is in Ahmedabad?",
+        paras: [
+          "The Universe by Venus in Nehrunagar, central Ahmedabad, credits its architecture to Hafeez Contractor. It is an under-construction community of premium 4 BHK homes in ten blocks across 7 acres, with RERA carpet areas from approximately 1,546 to 2,459 sq ft. It is RERA registered under MAA17082/080726/311232, and prices are shared on request.",
+        ],
+      },
+      {
+        heading: "Who else is on the design team?",
+        paras: [
+          "Hafeez Contractor leads the architecture. Principal landscape design is by SWA Group, interiors are by Hirsch Bedner Associates (HBA), and LET Design, Dubai designs the façade and landscape lighting. The brochure credits all four consultants.",
+        ],
+      },
+      {
+        heading: "Where you can see the design",
+        paras: [
+          "The master plan spreads ten blocks over 7 acres with 70% open area, centred on a 2.2-acre landscaped podium. Towers are positioned for light, cross-ventilation and views over gardens, water features and a jogging track of under 1 km.",
+          "Inside, plans differ by block: Blocks A and B have four homes per typical floor, Blocks C and D add a utility and servant room, and Blocks E and F have two master suites and a family lounge. Ask for the plan of the exact block and floor, because the brochure renderings are illustrative.",
+        ],
+      },
+      {
+        heading: "How to judge the design before you buy",
+        paras: [
+          "Ask for the brochure and plan book, visit the sales gallery in Nehrunagar, and compare the RERA carpet area, light and ventilation of the specific unit rather than the architect's name alone. Check the registration and approved plans on the official Gujarat RERA portal.",
+        ],
+      },
+    ],
+    nextStep:
+      "To see the Hafeez Contractor plans for yourself, send the enquiry form on this page, message the sales team on WhatsApp or call +91 99049 69298 for the brochure, plan book and current prices. Site visits to the Nehrunagar sales gallery are arranged by appointment.",
     faq: [
       {
         q: "Which Hafeez Contractor project is in Ahmedabad?",
-        a: "Venus Universe Nehrunagar is designed by Hafeez Contractor — a 7-acre ultra-luxury landmark in central Ahmedabad.",
+        a: "The Universe by Venus in Nehrunagar is designed by Hafeez Contractor: a 7-acre, ten-block community of premium 4 BHK homes in central Ahmedabad, currently under construction.",
       },
       {
         q: "Who designed the landscape and interiors?",
         a: "Principal landscape design is by SWA Group, interiors by Hirsch Bedner Associates and lighting by LET Design, Dubai.",
       },
       {
+        q: "What sizes are the Hafeez Contractor-designed homes?",
+        a: "The brochure lists premium 4 BHK homes across Blocks A–J with RERA carpet areas from approximately 1,546 to 2,459 sq ft. Larger formats are subject to official availability.",
+      },
+      {
         q: "How can I enquire about a Hafeez Contractor apartment in Ahmedabad?",
-        a: "Request the current price list, floor plans and availability directly from the Venus Universe sales team.",
+        a: "Send the enquiry form, message on WhatsApp or call +91 99049 69298 for the current price list, floor plans and availability. Site visits to the Nehrunagar sales gallery are by appointment.",
       },
     ],
   },
@@ -471,12 +541,12 @@ export const LANDING_BODIES: Record<string, string[]> = {
     "Architecture is by Hafeez Contractor, principal landscape design by SWA Group, interiors by Hirsch Bedner Associates and lighting by LET Design, Dubai.",
   ],
   "luxury-apartments-cg-road-ahmedabad": [
-    "Very little new luxury inventory comes up this close to CG Road — the corridor is central Ahmedabad's most established commercial and lifestyle stretch, and it is largely built out. Venus Universe, in adjacent Nehrunagar, is one of the few new gated communities within an easy drive.",
-    "Residents are minutes from CG Road's retail, dining and offices, as well as Ashram Road and Law Garden, while returning home to a green podium, a resort-scale club and residences designed by Hafeez Contractor.",
+    "CG Road is one of central Ahmedabad's established commercial and lifestyle stretches, and the neighbourhoods around it are largely built out. The Universe by Venus, in Nehrunagar, is a new gated community about 10 minutes from CG Road Market.",
+    "Homes are planned around a 2.2-acre landscaped podium with 70% open area, and the architecture is by Hafeez Contractor.",
   ],
   "hafeez-contractor-project-ahmedabad": [
     "The Universe by Venus credits Hafeez Contractor for architecture across its 10 blocks. The brochure also credits SWA Group for principal landscape design, Hirsch Bedner Associates for interiors and LET Design, Dubai for lighting.",
-    "That level of global collaboration is unusual for a single Ahmedabad address, and it shows in the details — from the podium gardens to the double-height arrival lobbies. For buyers who value architecture, it is a rare chance to own a home by this calibre of team in central Nehrunagar.",
+    "For buyers who value architecture, the sections below explain where that design shows in the master plan and the homes, and how to check it for the unit you are offered.",
   ],
   "best-luxury-project-ahmedabad": [
     "Comparing the best luxury projects in Ahmedabad usually comes down to a few things: location, plot scale, the design team and open space. Venus Universe leads on each — a rare landmark plot in central Nehrunagar, ten towers around a green podium, and a design roster led by Hafeez Contractor.",
