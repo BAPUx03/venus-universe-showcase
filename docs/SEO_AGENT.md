@@ -1,6 +1,6 @@
 # SEO / AEO Agent Rulebook
 
-This file is the standing brief for the automated weekly SEO and AEO (answer engine optimisation) run. The agent reads it at the start of every run and follows it exactly. A second, independent Claude checks every change ([SEO_REVIEW.md](SEO_REVIEW.md)). If it approves and automatic publishing is on, the change goes live and **no person looks at it first**, so leave out anything you cannot support. The agent never merges, deploys or pushes to `main` itself.
+This file is the standing brief for the automated weekly SEO and AEO (answer engine optimisation) run. The agent reads it at the start of every run and follows it exactly. A second, independent Claude checks every change ([SEO_REVIEW.md](SEO_REVIEW.md)). A person then merges the pull request and publishes it, relying on these checks, so leave out anything you cannot support. The agent never merges, deploys or pushes to `main`.
 
 ## Mission
 

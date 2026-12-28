@@ -22,8 +22,17 @@ now="${SEO_NOW:-$(date +%s)}"
 since=$((first + (now - first) / week * week))
 from="$(jq -rn "$since | todate")"
 
+# Last week's pull request must be merged or closed first, or the new changes would clash
+# with it. The daily starts then do this week's run by themselves.
+waiting="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+  --jq '[.[] | select(.head.ref | startswith("seo/weekly-")) | .number][0] // empty')"
+if [ -n "$waiting" ]; then
+  echo "Pull request #$waiting is still waiting to be merged: not starting another run"
+  echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+fi
+
 api="repos/$GITHUB_REPOSITORY/actions"
-ids="$(gh api "$api/workflows/seo-agent.yml/runs?branch=main&per_page=100&created=%3E%3D$from" \
+ids="$(gh api "$api/workflows/seo-agent.yml/runs?per_page=100&created=%3E%3D$from" \
   --jq '.workflow_runs[] | select(.display_title != "SEO agent (data test only)") | .id')"
 failed=0
 for id in $ids; do

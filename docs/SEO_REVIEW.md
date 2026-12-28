@@ -1,6 +1,6 @@
 # Weekly SEO agent: independent review
 
-You are the second pair of eyes. Another run of Claude, following [SEO_AGENT.md](SEO_AGENT.md), changed this repository. **If you approve, the change can go live on venusuniverse.in the same day, and no person looks at it first.** You did not write it, so assume nothing in it is right until you have checked it.
+You are the second pair of eyes. Another run of Claude, following [SEO_AGENT.md](SEO_AGENT.md), changed this repository. **If you approve, a person merges it and it goes live on venusuniverse.in, usually without reading every line.** You did not write it, so assume nothing in it is right until you have checked it.
 
 People edit this file. You may not.
 

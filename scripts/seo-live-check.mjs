@@ -1,9 +1,10 @@
 // Checks the live website the way a visitor and Google receive it.
 //   node scripts/seo-live-check.mjs
 // Every sitemap page must load with a title, heading, canonical and analytics, and the
-// enquiry address must answer. Also reports when an approved change is still unpublished:
+// enquiry address must answer. Also reports when a merged change is still unpublished:
 // public/seo-version.txt on main names the newest one, and Lovable's Publish puts it live.
 
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 
 const SITE = process.env.SEO_SITE ?? "https://venusuniverse.in";
@@ -66,11 +67,12 @@ if (lead.status < 400 || lead.status >= 500 || lead.status === 404)
 
 if (existsSync(VERSION_FILE)) {
   const wanted = readFileSync(VERSION_FILE, "utf8").trim();
+  const merged = execFileSync("git", ["log", "-1", "-m", "--first-parent", "--format=%cI", "--", VERSION_FILE], { encoding: "utf8" }).trim();
   const live = (await get(`/seo-version.txt?${Date.now()}`)).text.trim();
-  const hours = (Date.now() - Date.parse(wanted.split(" ")[0])) / 3600000;
-  if (wanted === live) console.log("[live-check] the newest approved change is live");
-  else if (hours > HOURS_TO_PUBLISH) problems.push("an approved change is merged but not live: press Publish in Lovable");
-  else console.log("[live-check] an approved change is waiting to be published");
+  const hours = (Date.now() - Date.parse(merged)) / 3600000;
+  if (wanted === live) console.log("[live-check] the newest change is live");
+  else if (hours > HOURS_TO_PUBLISH) problems.push("a merged change is not live yet: click Publish in Lovable");
+  else console.log("[live-check] a merged change is waiting for Publish in Lovable");
 }
 
 if (problems.length) {

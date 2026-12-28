@@ -3,16 +3,12 @@ run-name: ${{ inputs.data_only && 'SEO agent (data test only)' || 'SEO agent (we
 
 # Every Monday: pull Search Console + GA4 data, let Claude analyse the site and make up
 # to 5 (exceptionally 6) SEO/AEO improvements following docs/SEO_AGENT.md, let a second
-# Claude check every line (docs/SEO_REVIEW.md), run every check again, and publish.
+# Claude check every line (docs/SEO_REVIEW.md), run every check again, and open a pull
+# request. A person merges it and then clicks Publish in Lovable, which hosts the live
+# site. Nothing is merged or published automatically.
 #
-# OFF SWITCH. A change is merged by itself only while the repository variable
-# SEO_AUTO_PUBLISH is "on" (Settings > Secrets and variables > Actions > Variables).
-# With any other value, or none, it stays an open pull request for a person. To stop the
-# agent completely: Actions > SEO agent (weekly) > ... > Disable workflow.
-#
-# The live site is hosted by Lovable. A merge goes live when somebody, or the Claude cloud
-# task that does this, publishes in Lovable. .github/workflows/seo-live-check.yml checks
-# the live site every day and opens an issue when it is broken or a change is not live.
+# .github/workflows/seo-live-check.yml checks the live site every day and opens an issue
+# when it is broken or a merged change was not published.
 #
 # This repository is public. The traffic data exists only on the first job's runner: it is
 # never committed, uploaded or printed. No job has more than it needs:
@@ -21,7 +17,6 @@ run-name: ${{ inputs.data_only && 'SEO agent (data test only)' || 'SEO agent (we
 #              hold the change. Cannot push.
 #   verify     re-runs every check on a clean checkout, with no secrets at all.
 #   propose    may push a branch and open a pull request.
-#   publish    may merge that exact commit.
 #   alert      opens an issue when anything above failed.
 #
 # Required repository secrets:
@@ -83,6 +78,7 @@ jobs:
     permissions:
       actions: read
       contents: read
+      pull-requests: read
     outputs:
       run: ${{ steps.check.outputs.run }}
     steps:
@@ -256,8 +252,8 @@ jobs:
           settings: '{"permissions": {"deny": ["Edit(scripts/**)", "Edit(.github/**)", "Edit(src/routes/api/**)", "Edit(src/integrations/**)", "Edit(docs/SEO_*.md)", "Edit(package.json)", "Edit(AGENTS.md)"]}, "env": {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": "900000"}}'
           prompt: |
             You are the independent reviewer of this week's SEO change for venusuniverse.in.
-            Read docs/SEO_REVIEW.md and follow it exactly. If you approve, the change goes
-            live and nobody looks at it first.
+            Read docs/SEO_REVIEW.md and follow it exactly. If you approve, a person
+            who relies on your check merges it without reading every line.
             Start with `git diff HEAD`, then .seo-run/review-notes.md.
             Finish by writing .seo-run/review.json and .seo-run/review.md.
           claude_args: >-
@@ -350,9 +346,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    outputs:
-      number: ${{ steps.open.outputs.number }}
-      sha: ${{ steps.open.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
 
@@ -385,7 +378,7 @@ jobs:
             printf '\n## Independent review: %s\n\n' "$([ "$VERDICT" = approve ] && echo approved || echo 'held for a person')"
             cat "$RUNNER_TEMP/handoff/review.md"
             printf '\n---\nBuild, SEO validation, SEO audit, safety guard and private-numbers check passed in [the agent run](%s).\n\n' "$RUN_URL"
-            printf 'An approved change is merged by the same run while automatic publishing is on; a held one waits for a person. A merged change goes live with the next Publish in Lovable.\n\n'
+            printf 'To put this live: 1. click Merge pull request here, 2. click Publish in Lovable once the merge shows in its chat.\n\n'
             printf '🤖 Generated with [Claude Code](https://claude.com/claude-code)\n'
           } > "$RUNNER_TEMP/pr-body.md"
           gh pr create --base "$BASE" --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/pr-body.md" || {
@@ -394,51 +387,10 @@ jobs:
           }
           # GitHub emails the person assigned. A failure here must not fail the run.
           gh pr edit "$branch" --add-assignee "$NOTIFY" || echo "::warning::Could not assign the pull request"
-          echo "number=$(gh pr view "$branch" --json number --jq .number)" >> "$GITHUB_OUTPUT"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-  publish:
-    name: Merge
-    needs: [review, propose]
-    # Only from main, only after a clear approval, and only while the owner wants it.
-    if: github.ref == 'refs/heads/main' && needs.review.outputs.verdict == 'approve' && vars.SEO_AUTO_PUBLISH == 'on'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-      pull-requests: write
-    outputs:
-      commit: ${{ steps.merge.outputs.commit }}
-    steps:
-      - name: Merge exactly the commit that was checked
-        id: merge
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          PR: ${{ needs.propose.outputs.number }}
-          SHA: ${{ needs.propose.outputs.sha }}
-        run: |
-          # If somebody changed the website during the run, the checks no longer
-          # cover the result.
-          if [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$GITHUB_SHA" ]; then
-            gh pr comment "$PR" --body "Approved, but the website was changed by someone else during this run, so this was not published. A person can merge it, or the agent will look again next week."
-            echo "::error::main moved during the run. Pull request #$PR stays open for a person."; exit 1
-          fi
-          state=UNKNOWN
-          for _ in 1 2 3 4 5 6; do
-            state="$(gh pr view "$PR" --json mergeable --jq .mergeable)"
-            [ "$state" = UNKNOWN ] || break
-            sleep 5
-          done
-          [ "$state" = MERGEABLE ] || { echo "::error::Pull request #$PR cannot be merged ($state). It stays open for a person."; exit 1; }
-          gh pr merge "$PR" --merge --match-head-commit "$SHA"
-          commit="$(gh pr view "$PR" --json mergeCommit --jq .mergeCommit.oid)"
-          [ -n "$commit" ] || { echo "::error::The merge commit was not found."; exit 1; }
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
 
   # Nobody should have to look at GitHub to find out that a run failed.
   alert:
-    needs: [due, seo-agent, review, verify, propose, publish]
+    needs: [due, seo-agent, review, verify, propose]
     if: ${{ failure() && !inputs.data_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

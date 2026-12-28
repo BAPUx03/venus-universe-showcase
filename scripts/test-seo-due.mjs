@@ -11,6 +11,7 @@ writeFileSync(
   `#!/usr/bin/env bash
 path="$2"; filter="$4"
 case "$path" in
+  */pulls*) echo "$PULLS" ;;
   */jobs) id="\${path%/jobs}"; id="\${id##*/}"
     jq -c --arg id "$id" '{jobs: [.[] | select((.id|tostring) == $id) | {name: "seo-agent", conclusion: .result, steps: (if .result == "skipped" then [] else [1] end)}]}' <<< "$FAKE" ;;
   *) from="\${path##*created=%3E%3D}"
@@ -34,11 +35,13 @@ const cases = [
   ["starts that did nothing do not count", "2027-01-04T06:00:00Z", [run(1, MONDAY, "skipped")], true],
   ["a data test does not count", "2027-01-04T06:00:00Z", [run(1, MONDAY, "success", "SEO agent (data test only)")], true],
   ["a start by hand always runs", "2027-01-04T06:00:00Z", [run(1, MONDAY, "success")], true, "workflow_dispatch"],
+  ["an unmerged weekly pull request blocks a new run", MONDAY, [], false, "schedule", "", "seo/weekly-2026-12-28-9"],
+  ["another open pull request does not", MONDAY, [], true, "schedule", "", "seo/other-work"],
   ["the backup start respects a finished run", "2027-01-04T06:00:00Z", [run(1, MONDAY, "success")], false, "workflow_dispatch", "true"],
 ];
 
 let bad = 0;
-for (const [name, now, runs, expected, event = "schedule", onlyIfDue = ""] of cases) {
+for (const [name, now, runs, expected, event = "schedule", onlyIfDue = "", pull = ""] of cases) {
   const output = join(dir, "output");
   writeFileSync(output, "");
   execFileSync("bash", ["scripts/seo-due.sh"], {
@@ -46,6 +49,7 @@ for (const [name, now, runs, expected, event = "schedule", onlyIfDue = ""] of ca
       ...process.env,
       PATH: `${dir}:${process.env.PATH}`,
       FAKE: JSON.stringify(runs),
+      PULLS: JSON.stringify(pull ? [{ number: 5, head: { ref: pull } }] : []),
       SEO_NOW: String(Date.parse(now) / 1000),
       GITHUB_EVENT_NAME: event,
       ONLY_IF_DUE: onlyIfDue,
