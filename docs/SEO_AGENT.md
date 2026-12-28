@@ -1,6 +1,6 @@
 # SEO / AEO Agent Rulebook
 
-This file is the standing brief for the automated weekly SEO and AEO (answer engine optimisation) run. The agent reads it at the start of every run and follows it exactly. A human reviews and merges every change; the agent never merges, deploys or pushes to `main`.
+This file is the standing brief for the automated weekly SEO and AEO (answer engine optimisation) run. The agent reads it at the start of every run and follows it exactly. A second, independent Claude checks every change ([SEO_REVIEW.md](SEO_REVIEW.md)). If it approves and automatic publishing is on, the change goes live and **no person looks at it first**, so leave out anything you cannot support. The agent never merges, deploys or pushes to `main` itself.
 
 ## Mission
 
@@ -80,7 +80,7 @@ Describe the evidence in words instead: "shown often but rarely clicked", "just 
    ```
    All three must pass with zero new warnings. If you cannot make them pass, undo that change rather than ship it.
 7. **Log.** Add one entry per change to `docs/seo-log.md` (format below).
-8. **Hand off.** Write the pull request title and body (format below), then run `node scripts/check-private-numbers.mjs` and reword anything it flags. Do not commit, push or open the PR yourself; the workflow does that after re-running the checks.
+8. **Hand off.** Write the pull request title and body (format below), then run `node scripts/check-private-numbers.mjs` and `node scripts/seo-guard.mjs` and fix anything they flag. The guard blocks forbidden files, deleted files, and any price, RERA number, carpet area or possession date that is not already on the site. Do not commit, push or open the PR yourself; the workflow does that after re-running the checks.
 
 Speed problems usually need code you may not touch. Report the worst ones under "Needs from the team" instead of working around them.
 
@@ -142,7 +142,7 @@ Write two files (the `.seo-run/` folder is git-ignored):
   1. **Summary:** what changed and the expected effect, in plain language for a non-technical reviewer.
   2. **Changes:** one bullet per change: page, what, why (in words, no figures), how it should lead to more enquiries, which rival pages were compared and what they do better, metric to watch.
   3. **Results of earlier changes:** what step 1 found.
-  4. **How to review:** which pages to check, locally (`npm run dev`) or on the Lovable preview before publishing. The live site is hosted on Lovable: merged changes go live only after someone clicks Publish in Lovable.
+  4. **How to review:** which pages to check, locally (`npm run dev`) or on the Lovable preview before publishing. The live site is hosted on Lovable: merged changes go live with the next Publish in Lovable.
   5. **Needs from the team:** facts, photos, approvals or decisions the agent could not get.
   6. **Data used:** date range of the data, or a note that no data was available.
 
