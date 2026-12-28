@@ -34,7 +34,14 @@ on:
     # GitHub can start scheduled runs hours late or drop them, so there are many starts,
     # at quiet minutes. The `due` job lets only the first one each week do the work; the
     # rest stop within seconds.
-    - cron: "17 0 * * 1" # Mondays 05:47 IST
+    #
+    # Starts were measured 6 to 7 hours late in December 2026, so they begin right after
+    # the week does (Monday 00:00 IST, still Sunday in UTC) to finish on Monday morning.
+    - cron: "37 18 * * 0" # Mondays 00:07 IST
+    - cron: "43 19 * * 0" # 01:13 IST
+    - cron: "11 21 * * 0" # 02:41 IST
+    - cron: "47 22 * * 0" # 04:17 IST
+    - cron: "17 0 * * 1" # 05:47 IST
     - cron: "41 1 * * 1" # 07:11 IST
     - cron: "23 3 * * 1" # 08:53 IST
     - cron: "53 5 * * 1" # 11:23 IST
