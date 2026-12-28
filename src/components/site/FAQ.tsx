@@ -1,11 +1,6 @@
 import type { ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import { Section } from "./Section";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
 const faqs = [
   {
@@ -38,28 +33,46 @@ const faqs = [
   },
 ];
 
-export function FAQ({ items, title, intro, ctaLabel = "Book Your Site Visit · Limited Pre-Booking Slots" }: { items?: { q: string; a: string }[]; title?: ReactNode; intro?: string; ctaLabel?: string } = {}) {
+export function FAQ({
+  items,
+  title,
+  intro,
+  ctaLabel = "Book Your Site Visit · Limited Pre-Booking Slots",
+}: {
+  items?: { q: string; a: string }[];
+  title?: ReactNode;
+  intro?: string;
+  ctaLabel?: string;
+} = {}) {
   const list = items && items.length ? items : faqs;
   return (
     <Section
       id="faq"
       eyebrow="Frequently Asked"
       title={title ?? <>The Universe by Venus — Frequently Asked Questions</>}
-      intro={intro ?? "Verified project information about the premium 4 BHK residences at The Universe by Venus in Nehrunagar, Ahmedabad."}
+      intro={
+        intro ??
+        "Verified project information about the premium 4 BHK residences at The Universe by Venus in Nehrunagar, Ahmedabad."
+      }
     >
       <div className="mt-8 max-w-3xl mx-auto">
-        <Accordion type="single" collapsible className="w-full">
+        {/* Native disclosure elements keep every answer in the server-rendered
+            HTML, so crawlers and AI assistants that do not run JavaScript read
+            the same answers as the FAQPage schema. */}
+        <div className="w-full">
           {list.map((f, i) => (
-            <AccordionItem key={i} value={`item-${i}`}>
-              <AccordionTrigger className="text-left text-base md:text-lg font-medium">
+            <details key={i} className="group border-b">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-base font-medium transition-all hover:underline md:text-lg [&::-webkit-details-marker]:hidden">
                 {f.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground text-base leading-relaxed">
-                {f.a}
-              </AccordionContent>
-            </AccordionItem>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+                />
+              </summary>
+              <div className="pb-4 pt-0 text-base leading-relaxed text-muted-foreground">{f.a}</div>
+            </details>
           ))}
-        </Accordion>
+        </div>
 
         <div className="mt-10 text-center">
           <a

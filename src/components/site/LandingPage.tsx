@@ -81,6 +81,48 @@ export function LandingPage({ config }: { config: LandingConfig }) {
           </div>
         </section>
 
+        {config.sections?.length ? (
+          <section className="py-14 md:py-16 bg-background border-t border-white/5">
+            <div className="container-luxe">
+              <div className="grid gap-10 lg:grid-cols-2">
+                {config.sections.map((block) => (
+                  <article key={block.heading}>
+                    <h2 className="font-display text-2xl md:text-3xl text-ivory leading-tight">
+                      {block.heading}
+                    </h2>
+                    <div className="gold-divider my-5" />
+                    {block.paras.map((para, i) => (
+                      <p key={i} className="mt-3 text-[15px] text-muted-foreground leading-relaxed">
+                        {para}
+                      </p>
+                    ))}
+                  </article>
+                ))}
+              </div>
+              {config.nextStep ? (
+                <div className="mt-12 max-w-3xl border-t border-white/10 pt-8">
+                  <p className="text-[15px] text-ivory/90 leading-relaxed">{config.nextStep}</p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a
+                      href="#contact"
+                      className="px-6 py-3 rounded-md text-black font-semibold text-[13px] shadow-gold hover:brightness-110 transition"
+                      style={{ background: "var(--accent-red)" }}
+                    >
+                      Send an Enquiry
+                    </a>
+                    <Link
+                      to="/eoi"
+                      className="px-6 py-3 rounded-md bg-white/10 border border-white/25 text-white font-medium text-[13px] hover:bg-white/20 transition"
+                    >
+                      Book Your Unit
+                    </Link>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
+
         <Hero hero={content.hero} headingLevel="h2" />
         <About about={content.about} />
         <Highlights items={content.highlights} />

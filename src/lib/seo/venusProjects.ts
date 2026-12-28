@@ -402,7 +402,7 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
     ogImage: "/projects/deshna-hero.webp",
     title: "Venus Deshna, Naranpura | 3 BHK Flats in Ahmedabad",
     description:
-      "Venus Deshna is an under-construction 3 BHK project in Naranpura, west Ahmedabad, near schools, clubs and metro. Plans, carpet areas and prices on request.",
+      "Venus Deshna, Naranpura: under-construction 3 BHK homes in two 13-storey towers near Mirambica School Road. RERA number, amenities and site visits.",
     h1: "Venus Deshna, Naranpura — 3 BHK Premium Residences Under Construction",
     eyebrow: "Under Construction · Naranpura",
     location: "Naranpura, Ahmedabad",
@@ -416,44 +416,86 @@ export const VENUS_PROJECTS: Record<string, ProjectConfig> = {
       "Ongoing 3 Bed residential project in Naranpura",
       "Naranpura — mature, family-oriented west Ahmedabad locality",
       "Purely residential community near Mirambica School Road",
+      "Two towers in a 13-storey development, as described by the developer",
       "Clubhouse, gym, play areas and gathering lawn",
+      "RERA registered — No. RAA13916/310724/311228",
     ],
     content: [
+      {
+        heading: "Venus Deshna at a glance",
+        paras: [
+          "Venus Deshna is an under-construction project of 3 BHK homes in Naranpura, west Ahmedabad, near Mirambica School Road and AEC Char Rasta. The developer describes two towers in a 13-storey, purely residential development. It is registered with Gujarat RERA under PR/GJ/AHMEDABAD/AHMEDABAD CITY/Ahmedabad Municipal Corporation/RAA13916/310724/311228.",
+          "The developer's overview emphasises natural light, ventilation, parking and gated security. Listed amenities include an air-conditioned clubhouse, gym, children's and open-to-sky play areas, indoor games, a gathering lawn, gated entry with CCTV and piped gas. Search the RERA number on the official Gujarat RERA portal to see the promoter, approved plans and declared timeline.",
+        ],
+      },
       {
         heading: "Venus Deshna and the Naranpura address",
         paras: [
           "Naranpura is one of those Ahmedabad localities where demand is driven almost entirely by end-users rather than speculation. Families who grew up here tend to buy again here, close to the same schools, clubs, temples and markets — and because the area is largely built out, genuinely new premium supply is limited.",
-          "Venus Deshna answers that demand with 3 BHK premium residences currently under construction, aimed at buyers who want a new building without leaving a neighbourhood they already trust.",
+          "Venus Deshna answers that demand with 3 BHK premium residences currently under construction, aimed at buyers who want a new building without leaving a neighbourhood they already trust. The developer places it near Mirambica School Road, AEC Char Rasta, Jain Derasar and Upashray, so walk the street and check the gate and parking entry during school hours.",
         ],
       },
       {
-        heading: "What to verify before booking",
+        heading: "What is confirmed, and what to ask for",
         paras: [
-          "Ask for the RERA registration details, the block-wise carpet-area statement, the construction-linked payment plan and the expected possession timeline. Compare the carpet area rather than the saleable figure when shortlisting against other Naranpura options.",
-          "If you are comparing a larger, ultra-luxury format instead, The Universe by Venus in Nehru Nagar documents premium 4 BHK plans with a global design team.",
+          "This page publishes only what the developer has confirmed: 3 BHK homes, the two-tower, 13-storey residential plan, the Naranpura location, the under-construction status, the amenity list and the RERA number. The project images are architectural renditions, so judge the home from current drawings and site progress.",
+          "Plan-wise RERA carpet area, unit counts, the proposed possession date and prices are not published here. If a property portal shows a size, price or possession date for Deshna, check it against the RERA record and the developer's written cost sheet for the exact unit. Compare RERA carpet area rather than a saleable figure when you shortlist.",
+        ],
+      },
+      {
+        heading: "Venus Deshna or The Planet?",
+        paras: [
+          "They are the two published Venus 3 BHK projects, and both are under construction. Venus Deshna is purely residential and sits inside established Naranpura, where schools, clubs, temples and markets are already in place.",
+          "The Planet by Venus is on Club O7 Road off S.P. Ring Road in Shela, and combines homes with shops, a banquet and multipurpose hall, a library and a central garden. Choose Deshna if you want a new home in a mature neighbourhood you already know; choose The Planet if the Shela corridor suits your daily routes. If you need a larger, ultra-luxury 4 BHK instead, compare The Universe by Venus in Nehru Nagar.",
+        ],
+      },
+      {
+        heading: "Arrange a Venus Deshna visit",
+        paras: [
+          "Site visits are by appointment and are arranged after your enquiry. Use the enquiry form on this page, WhatsApp, or call +91 99049 69298, and ask for the unit plan, RERA carpet-area statement, current construction update and complete cost sheet for the homes you are considering, so you can compare them before you visit.",
         ],
       },
     ],
     faq: [
       {
         q: "What is the status of Venus Deshna?",
-        a: "Venus Deshna is under construction in Naranpura, Ahmedabad.",
+        a: "Venus Deshna is under construction in Naranpura, Ahmedabad. It is not ready to move, so ask for the current construction update, the proposed possession schedule and the payment milestones before booking.",
       },
       {
         q: "What configuration is available at Venus Deshna?",
         a: "It is planned as 3 BHK premium residences. Exact carpet areas and pricing should be confirmed with the sales team.",
       },
       {
-        q: "Is Naranpura a good area to buy in Ahmedabad?",
-        a: "Naranpura is a mature, end-user driven west Ahmedabad neighbourhood with metro access, schools and daily retail, and limited new premium supply.",
-      },
-      {
         q: "How many towers are planned at Venus Deshna?",
         a: "The developer describes two towers in a 13-storey, purely residential development.",
       },
       {
-        q: "What should I request for a Deshna apartment?",
-        a: "Request the unit-specific approved plan, area statement, current construction schedule, complete cost sheet and parking allocation.",
+        q: "Where exactly is Venus Deshna?",
+        a: "The developer places Venus Deshna in Naranpura, west Ahmedabad, near Mirambica School Road, AEC Char Rasta, Jain Derasar and Upashray. Visit the actual gate and parking entry, especially during school hours.",
+      },
+      {
+        q: "What is Venus Deshna's RERA number?",
+        a: "The developer lists PR/GJ/AHMEDABAD/AHMEDABAD CITY/Ahmedabad Municipal Corporation/RAA13916/310724/311228. Search it on the official Gujarat RERA portal to check the promoter, approved plans and declared timeline before you pay a booking amount.",
+      },
+      {
+        q: "What amenities are planned at Venus Deshna?",
+        a: "The amenity list includes an air-conditioned clubhouse, gym, children's play area, open-to-sky play area, indoor games, a gathering lawn, gated entry with CCTV and piped gas supply. Ask for the approved amenity schedule for your tower.",
+      },
+      {
+        q: "What is the price and carpet area of a 3 BHK at Venus Deshna?",
+        a: "Prices and plan-wise RERA carpet areas are shared on request for the specific unit. Ask for the approved plan, carpet-area statement and complete cost sheet, and check any portal figure against them.",
+      },
+      {
+        q: "Can I visit Venus Deshna?",
+        a: "Yes. Site visits are by appointment and are arranged after your enquiry. Send the enquiry form on this page, message on WhatsApp or call +91 99049 69298.",
+      },
+      {
+        q: "Should I choose Venus Deshna or The Planet for a 3 BHK?",
+        a: "Venus Deshna suits buyers who want a purely residential project in established Naranpura. The Planet by Venus suits buyers who prefer the Club O7 Road and S.P. Ring Road corridor in Shela and a mixed homes-and-shops project.",
+      },
+      {
+        q: "Is Naranpura a good area to buy in Ahmedabad?",
+        a: "Naranpura is a mature, end-user driven west Ahmedabad neighbourhood with metro access, schools and daily retail, and limited new premium supply.",
       },
     ],
   },
